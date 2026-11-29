@@ -5,6 +5,12 @@
 
 export const SITE_VERSION = '1.0.0.1';
 
+export const POSITIONING =
+  'We are a digital agency. We deliver software, web design, branding, SEO, and digital marketing for businesses in the United States and worldwide.';
+
+export const HOME_POSITIONING =
+  'A remote-first digital marketing agency headquartered in Karachi, Pakistan, working with businesses across the United States.';
+
 export const COMPANY = {
   legalName: 'ZeeShad (Private) Limited',
   shortName: 'ZeeShad',
@@ -18,8 +24,8 @@ export const COMPANY = {
   ],
   hours: 'Monday–Friday, 9 AM to 6 PM PKT. Calls booked in US business hours.',
   incorporationNote: 'Incorporated under the Companies Act, 2017. All rights reserved.',
-  positioning:
-    'A remote-first digital marketing agency headquartered in Karachi, Pakistan, working with businesses across the United States.',
+  positioning: POSITIONING,
+  homePositioning: HOME_POSITIONING,
 } as const;
 
 /** From ZeeShad_Website.pdf — home hero */
@@ -230,7 +236,7 @@ export const HEADER_NAV = [
 ] as const;
 
 export const HEADER_COMPANY_LINKS = [
-  { href: '/about', title: 'About ZeeShad', desc: 'The company and the accounts that shaped it' },
+  { href: '/about', title: 'About ZeeShad', desc: 'Software, web design, branding, SEO, and digital marketing' },
   { href: '/approach', title: 'Approach', desc: 'Scope, setup, execute, report' },
   { href: '/why-zeeshad', title: 'Why ZeeShad', desc: 'The option between hiring and an agency' },
   { href: '/resources', title: 'Resources', desc: 'Guides, case studies and news' },
@@ -254,18 +260,18 @@ export const CONTACT_INTERESTS = [
 ] as const;
 
 export const COMPANY_OVERVIEW = {
-  headline: 'A marketing department you can subscribe to.',
+  headline: 'A digital agency for software, design, and marketing.',
   paragraphs: [
-    'ZeeShad (Private) Limited is a remote-first digital marketing agency headquartered in Karachi, Pakistan, working with businesses across the United States.',
-    'We plan, build and run marketing for owners and small teams who need the output of a marketing department without the payroll, the term contract or the management overhead.',
-    'Our clients are in the United States. Calls are booked in US business hours, all work and communication is in English and in writing, and your account lead replies within one business day, Monday to Friday.',
+    POSITIONING,
+    'Owners come to us for the work itself, not a deck about the work.',
+    'Clients are in the United States and worldwide. Calls for US clients are booked in US business hours. Work and communication are in English and in writing, and your account lead replies within one business day, Monday to Friday.',
   ],
 } as const;
 
 export const ENTERPRISE_PAGE = {
   headline: 'Technology delivery for enterprise and institutional needs.',
   intro:
-    'Corporate and institutional buyers can request a discussion of scope, delivery approach and a corporate capability statement. We do not claim prequalification for any specific tender unless documentary proof is provided separately.',
+    `${POSITIONING} Corporate and institutional buyers can request a discussion of scope, delivery approach, and a corporate capability statement. We do not claim prequalification for any specific tender unless documentary proof is provided separately.`,
   capabilities: [
     'Custom business software and systems integration',
     'ERP-style operations, portals and workflow software',
@@ -283,7 +289,7 @@ export const ENTERPRISE_PAGE = {
 
 export const CASE_STUDIES_INTRO = {
   headline: 'Delivery you can evaluate—without invented proof.',
-  body: 'Approved case studies will be published here as clients permit. Until then, this page explains how we deliver so you can judge the approach, not marketing claims.',
+  body: `${POSITIONING} Approved case studies are published here when clients permit it. Until then, this page shows how we deliver, so you can judge the approach.`,
 } as const;
 
 /** Live proof from ZeeShad_Website.pdf (named accounts with spend attached). */
@@ -305,7 +311,7 @@ export const PROOF_RECOGNITIONS = [
 export const PROOF_TESTIMONIALS = [
   {
     quote:
-      'Vibe Metal runs Google Ads with ZeeShad on $1,500 a month of ad spend: 25 to 35 inbound calls a day and 5 to 8 qualified quote requests a day.',
+      'Vibe Metal runs Google Ads with us on $1,500 a month of ad spend: 25 to 35 inbound calls a day and 5 to 8 qualified quote requests a day.',
     name: 'Vibe Metal',
     role: 'US metal supply and fabrication',
     result: 'Under $10 per qualified lead',

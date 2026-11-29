@@ -148,8 +148,21 @@ button {
   }
 }
 
-.zs-marquee--dark .zs-marquee__track {
-  animation-duration: 40s;
+.zs-clients-marquee .zs-marquee__track {
+  animation: zs-marquee-right 72s linear infinite;
+}
+
+.zs-clients-marquee.zs-clients-marquee--alt .zs-marquee__track {
+  animation: zs-marquee 88s linear infinite;
+}
+
+@keyframes zs-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .zs-h-scroll {

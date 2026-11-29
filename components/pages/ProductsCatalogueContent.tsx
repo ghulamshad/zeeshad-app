@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowForward, Launch } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
-import { PRODUCTS } from '@/lib/content/site';
+import { POSITIONING, PRODUCTS } from '@/lib/content/site';
 
 export default function ProductsCatalogueContent() {
   return (
@@ -27,8 +27,8 @@ export default function ProductsCatalogueContent() {
             >
               Products and delivery frameworks
             </Typography>
-            <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', maxWidth: 560, lineHeight: 1.7 }}>
-              Only items we can support are listed. Status labels distinguish commercial products from
+            <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', maxWidth: 640, lineHeight: 1.7 }}>
+              {POSITIONING} Only items we can support are listed. Status labels distinguish commercial products from
               internal frameworks used on client builds.
             </Typography>
           </Container>

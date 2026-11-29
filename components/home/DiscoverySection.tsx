@@ -175,7 +175,7 @@ export default function DiscoverySection() {
                 {SCOPING_QUIZ.ctaOpen}
               </Button>
 
-              <Typography sx={{ fontFamily: WS.fontBody, color: WS.slate, fontSize: '14px', mt: 3, lineHeight: 1.6 }}>
+              <Typography component="div" sx={{ fontFamily: WS.fontBody, color: WS.slate, fontSize: '14px', mt: 3, lineHeight: 1.6 }}>
                 Or reach us at{' '}
                 <MuiLink href={`mailto:${COMPANY.email}`} sx={{ fontWeight: 700, color: WS.cyan }}>
                   {COMPANY.email}

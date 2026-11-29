@@ -12,6 +12,7 @@ import {
   COMBINED_PAGE,
   FULL_HANDOFF_PAGE,
 } from '@/lib/content/marketing';
+import { POSITIONING } from '@/lib/content/site';
 
 const cardSx = {
   p: 3,
@@ -47,6 +48,9 @@ export default function ServiceTierContent({ tier }: ServiceTierContentProps) {
               }}
             >
               {tier.hero}
+            </Typography>
+            <Typography sx={{ color: 'text.secondary', fontSize: '1.05rem', maxWidth: 640, mb: 2, lineHeight: 1.75 }}>
+              {POSITIONING}
             </Typography>
             <Typography sx={{ color: 'text.secondary', fontSize: '1.05rem', maxWidth: 640, mb: 2, lineHeight: 1.75 }}>
               {tier.heroBody}

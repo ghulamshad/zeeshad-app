@@ -46,7 +46,7 @@ const DiscoverySection = dynamic(() => import('@/components/home/DiscoverySectio
 });
 
 export const metadata = {
-  title: HOME_META.title,
+  title: { absolute: HOME_META.title },
   description: HOME_META.description,
 };
 
@@ -62,7 +62,7 @@ export default function Home() {
     legalName: COMPANY.legalName,
     url: canonicalUrl,
     logo: `${canonicalUrl}/header-logo.png`,
-    description: COMPANY.positioning,
+    description: COMPANY.homePositioning,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'D-17 Ground Floor, Gulistan Society',

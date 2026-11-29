@@ -167,6 +167,7 @@ export default function Header() {
         elevation={0}
         onMouseLeave={scheduleClose}
         sx={{
+          top: 'var(--zs-announce-h, 0px)',
           zIndex: (t) => t.zIndex.appBar,
           bgcolor: 'rgba(255,255,255,0.92)',
           backdropFilter: 'blur(12px)',

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowBack, ArrowForward, Launch } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
-import type { ProductRecord } from '@/lib/content/site';
+import { POSITIONING, type ProductRecord } from '@/lib/content/site';
 
 export default function ProductDetailContent({ product }: { product: ProductRecord }) {
   return (
@@ -27,6 +27,9 @@ export default function ProductDetailContent({ product }: { product: ProductReco
             }}
           >
             {product.name}
+          </Typography>
+          <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', mb: 2, lineHeight: 1.75 }}>
+            {POSITIONING}
           </Typography>
           <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', mb: 3, lineHeight: 1.75 }}>
             {product.purpose}

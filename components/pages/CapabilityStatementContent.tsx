@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
-import { COMPANY } from '@/lib/content/site';
+import { COMPANY, POSITIONING } from '@/lib/content/site';
 
 /**
  * Landing for buyers requesting a corporate capability statement.
@@ -30,7 +30,7 @@ export default function CapabilityStatementContent() {
             Request a corporate capability statement
           </Typography>
           <Typography sx={{ color: 'text.secondary', fontSize: '1.05rem', lineHeight: 1.75, mb: 3 }}>
-            Institutional and enterprise buyers can request a written capability overview for a
+            {POSITIONING} Institutional and enterprise buyers can request a written capability overview for a
             specific opportunity. We do not publish registration numbers, tender credentials, or a
             public PDF on this website. Sensitive documents are shared only through a controlled
             process when a legitimate buyer requests them.

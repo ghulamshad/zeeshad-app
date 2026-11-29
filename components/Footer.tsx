@@ -9,10 +9,13 @@ import {
 } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { COMPANY, NAV_PRIMARY, SITE_VERSION } from '@/lib/content/site';
 
 export default function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+  const positioning = pathname === '/' ? COMPANY.homePositioning : COMPANY.positioning;
 
   const explore = NAV_PRIMARY.filter((item) => item.href !== '/');
   const quickLinks = [
@@ -70,7 +73,7 @@ export default function Footer() {
               </Box>
             </Box>
             <Typography sx={{ fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 280 }}>
-              {COMPANY.positioning}
+              {positioning}
             </Typography>
           </Box>
 

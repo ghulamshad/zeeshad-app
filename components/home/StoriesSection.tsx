@@ -45,7 +45,7 @@ export default function StoriesSection() {
               {INSPIRED_CASES.eyebrow}
             </Typography>
             <Typography component="h2" sx={{ ...wsH2LightSx, mb: 3.5, maxWidth: 380 }}>
-              Dive into ZeeShad{' '}
+              Dive into Our{' '}
               <Box component="span" sx={{ color: WS.cyan }}>
                 Remarkable Portfolio
               </Box>

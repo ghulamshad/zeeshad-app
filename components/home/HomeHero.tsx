@@ -1,124 +1,75 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Box, Container, Typography, Button } from '@mui/material';
 import Link from 'next/link';
 import { NorthEast, KeyboardArrowDown } from '@mui/icons-material';
 import { ASSETS, INSPIRED_HERO } from '@/lib/content/inspiredHome';
 
-const YT_ID = INSPIRED_HERO.youtubeId;
-const PLAYBACK_RATE = 1.5;
+const PLAYBACK_RATE = 2;
 
-type YTPlayer = {
-  destroy: () => void;
-  mute: () => void;
-  playVideo: () => void;
-  setPlaybackRate: (rate: number) => void;
-};
-
-type YTNamespace = {
-  Player: new (
-    el: string | HTMLElement,
-    opts: {
-      videoId: string;
-      playerVars?: Record<string, number | string>;
-      events?: {
-        onReady?: (e: { target: YTPlayer }) => void;
-        onStateChange?: (e: { data: number; target: YTPlayer }) => void;
-      };
-    }
-  ) => YTPlayer;
-  PlayerState: { ENDED: number; PLAYING: number };
-};
-
-declare global {
-  interface Window {
-    YT?: YTNamespace;
-    onYouTubeIframeAPIReady?: () => void;
+function applyPlaybackRate(video: HTMLVideoElement) {
+  if (video.playbackRate !== PLAYBACK_RATE) {
+    video.playbackRate = PLAYBACK_RATE;
   }
 }
 
-function loadYouTubeApi(): Promise<YTNamespace> {
-  if (typeof window === 'undefined') return Promise.reject(new Error('ssr'));
-  if (window.YT?.Player) return Promise.resolve(window.YT);
+function useTypedWord(words: readonly string[]) {
+  const [text, setText] = useState(words[0] ?? '');
 
-  return new Promise((resolve) => {
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      prev?.();
-      if (window.YT) resolve(window.YT);
+  useEffect(() => {
+    if (!words.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let wordIndex = 0;
+    let count = words[0].length;
+    let deleting = false;
+    let timer = 0;
+
+    const tick = () => {
+      const word = words[wordIndex];
+      if (!deleting) {
+        count += 1;
+        setText(word.slice(0, count));
+        if (count >= word.length) {
+          deleting = true;
+          timer = window.setTimeout(tick, 1400);
+          return;
+        }
+        timer = window.setTimeout(tick, 85);
+        return;
+      }
+      count -= 1;
+      setText(word.slice(0, Math.max(count, 0)));
+      if (count <= 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        timer = window.setTimeout(tick, 280);
+        return;
+      }
+      timer = window.setTimeout(tick, 45);
     };
 
-    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(tag);
-    } else if (window.YT?.Player) {
-      resolve(window.YT);
-    }
-  });
+    timer = window.setTimeout(tick, 1100);
+    return () => window.clearTimeout(timer);
+  }, [words]);
+
+  return text;
 }
 
 export default function HomeHero() {
-  const reactId = useId().replace(/:/g, '');
-  const playerElId = `zs-hero-yt-${reactId}`;
-  const playerRef = useRef<YTPlayer | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const typedWord = useTypedWord(INSPIRED_HERO.h1Words);
 
   useEffect(() => {
-    let cancelled = false;
-
-    loadYouTubeApi().then((YT) => {
-      if (cancelled) return;
-      const mount = document.getElementById(playerElId);
-      if (!mount) return;
-
-      playerRef.current = new YT.Player(playerElId, {
-        videoId: YT_ID,
-        playerVars: {
-          autoplay: 1,
-          mute: 1,
-          controls: 0,
-          rel: 0,
-          modestbranding: 1,
-          playsinline: 1,
-          loop: 1,
-          playlist: YT_ID,
-          showinfo: 0,
-          fs: 0,
-          iv_load_policy: 3,
-          disablekb: 1,
-        },
-        events: {
-          onReady: (e) => {
-            e.target.mute();
-            e.target.setPlaybackRate(PLAYBACK_RATE);
-            e.target.playVideo();
-          },
-          onStateChange: (e) => {
-            // Keep 1.5x if YouTube resets rate on loop
-            if (e.data === YT.PlayerState.PLAYING) {
-              e.target.setPlaybackRate(PLAYBACK_RATE);
-            }
-          },
-        },
-      });
-    });
-
-    return () => {
-      cancelled = true;
-      try {
-        playerRef.current?.destroy();
-      } catch {
-        /* ignore */
-      }
-      playerRef.current = null;
-    };
-  }, [playerElId]);
+    const video = videoRef.current;
+    if (video) applyPlaybackRate(video);
+  }, []);
 
   return (
     <Box component="section" className="zs-home-hero" sx={{ position: 'relative', bgcolor: '#050A18', overflow: 'hidden' }}>
       <Box sx={{ position: 'relative', minHeight: { xs: 'auto', md: 'min(92vh, 900px)' }, overflow: 'hidden' }}>
-        {/* Half-screen YouTube (design) */}
+        {/* Half-screen hero video */}
         <Box
           sx={{
             position: { xs: 'relative', md: 'absolute' },
@@ -144,16 +95,27 @@ export default function HomeHero() {
               minWidth: '100%',
               minHeight: '100%',
               pointerEvents: 'none',
-              '& iframe': {
+              '& video': {
                 border: 0,
                 width: '100%',
                 height: '100%',
+                objectFit: 'cover',
                 display: 'block',
                 pointerEvents: 'none',
               },
             }}
           >
-            <div id={playerElId} />
+            <video
+              ref={videoRef}
+              src={INSPIRED_HERO.videoSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              onLoadedMetadata={(e) => applyPlaybackRate(e.currentTarget)}
+              onCanPlay={(e) => applyPlaybackRate(e.currentTarget)}
+              onPlay={(e) => applyPlaybackRate(e.currentTarget)}
+            />
           </Box>
         </Box>
 
@@ -194,8 +156,33 @@ export default function HomeHero() {
                 }}
               >
                 {INSPIRED_HERO.h1}{' '}
-                <Box component="span" sx={{ color: '#2457F5' }}>
-                  {INSPIRED_HERO.h1Accent}
+                <Box
+                  component="span"
+                  sx={{
+                    color: '#2457F5',
+                    display: 'inline-block',
+                    minWidth: '9.5ch',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {typedWord}
+                  <Box
+                    component="span"
+                    aria-hidden
+                    sx={{
+                      display: 'inline-block',
+                      width: '2px',
+                      height: '0.85em',
+                      ml: '2px',
+                      bgcolor: '#2457F5',
+                      verticalAlign: '-0.05em',
+                      animation: 'zs-caret 0.9s step-end infinite',
+                      '@keyframes zs-caret': {
+                        '0%, 100%': { opacity: 1 },
+                        '50%': { opacity: 0 },
+                      },
+                    }}
+                  />
                 </Box>
               </Typography>
 

@@ -1,3 +1,5 @@
+import { POSITIONING } from '@/lib/content/site';
+
 export type SubService = {
   name: string;
   summary: string;
@@ -26,14 +28,14 @@ export type ProblemCard = {
 export const SOLUTIONS_SEO = {
   title: 'Custom Software, AI and Automation | ZeeShad',
   description:
-    'Enterprise business systems, custom software and SaaS, and AI automation from ZeeShad—with written scope before build starts.',
+    'Enterprise business systems, custom software and SaaS, and AI automation, with a written scope before build starts.',
 };
 
 export const SOLUTIONS_HERO = {
   eyebrow: 'Business Solutions',
   h1: 'Systems that run the business, built around how it actually works',
   subhead:
-    'When off-the-shelf tools fall short, we build the software, AI and automation that fit—with a written scope before build starts.',
+    `${POSITIONING} When off-the-shelf tools fall short, we build the software, AI, and automation that fit, with a written scope before the build starts.`,
   primaryCta: 'Discuss Your Project',
   secondaryCta: 'Explore products',
 };
@@ -354,5 +356,4 @@ export const MAIN_SERVICES = [
   },
 ];
 
-export const COMPANY_ONE_LINER =
-  'ZeeShad (Private) Limited is a remote-first digital marketing agency headquartered in Karachi, Pakistan, working with businesses across the United States.';
+export const COMPANY_ONE_LINER = POSITIONING;

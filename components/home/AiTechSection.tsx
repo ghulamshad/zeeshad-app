@@ -1,11 +1,19 @@
 'use client';
 
 import { Box, Container, Typography } from '@mui/material';
+import { Star } from '@mui/icons-material';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Reveal } from '@/components/Motion';
-import { ASSETS, INSPIRED_AI } from '@/lib/content/inspiredHome';
+import { ASSETS, INSPIRED_AI, INSPIRED_STATS } from '@/lib/content/inspiredHome';
 import { WS, wsCommonBtnSx, wsH2Sx, wsToptitleSx } from '@/lib/wsDesign';
+
+const AI_AVATARS = [ASSETS.aiAvatar2, ASSETS.aiCustomer, ASSETS.aiAvatar3] as const;
+
+function executedProjectCount() {
+  const raw = INSPIRED_STATS.cards.find((card) => card.label === 'Projects Executed')?.value ?? '+40';
+  return `${raw.replace(/\D/g, '')}+`;
+}
 
 export default function AiTechSection() {
   return (
@@ -71,35 +79,105 @@ export default function AiTechSection() {
             alignItems: 'center',
           }}
         >
-          <Box sx={{ position: 'relative', minHeight: { xs: 380, md: 500 }, width: '100%', maxWidth: 540, mx: { xs: 'auto', lg: 0 } }}>
-            <Box sx={{ position: 'absolute', left: { xs: 0, md: 10 }, top: { xs: 40, md: 60 }, width: { xs: 150, md: 200 }, height: { xs: 150, md: 200 }, borderRadius: '50%', overflow: 'hidden', zIndex: 3, boxShadow: '0 20px 50px rgba(0,0,0,0.15)' }}>
-              <Image src={ASSETS.aiCustomer} alt="Happy customer" fill unoptimized style={{ objectFit: 'cover' }} />
-            </Box>
-            <Box sx={{ position: 'absolute', right: 0, top: 0, width: { xs: '72%', md: 360 }, height: { xs: 240, md: 320 }, borderRadius: 3, overflow: 'hidden', zIndex: 1 }}>
+          <Box sx={{ position: 'relative', minHeight: { xs: 430, md: 540 }, width: '100%', maxWidth: 520, mx: { xs: 'auto', lg: 0 } }}>
+            <Box aria-hidden sx={{ position: 'absolute', left: -24, bottom: 18, width: { xs: 120, md: 168 }, height: { xs: 120, md: 168 }, borderRadius: '50%', bgcolor: 'rgba(36,87,245,0.12)', zIndex: 0 }} />
+            <Box
+              sx={{
+                position: 'relative',
+                zIndex: 1,
+                width: { xs: '88%', md: '84%' },
+                ml: 'auto',
+                aspectRatio: '1 / 1.02',
+                borderRadius: '28px',
+                overflow: 'hidden',
+                boxShadow: '0 24px 60px rgba(15,23,42,0.14)',
+              }}
+            >
               <Image src={ASSETS.aiMain} alt="" fill unoptimized style={{ objectFit: 'cover' }} />
             </Box>
-            <Box sx={{ position: 'absolute', right: { xs: 24, md: 60 }, bottom: { xs: 30, md: 50 }, width: { xs: 150, md: 200 }, height: { xs: 110, md: 145 }, borderRadius: 2, overflow: 'hidden', border: '4px solid #fff', zIndex: 4, boxShadow: '0 16px 40px rgba(0,0,0,0.2)' }}>
-              <Image src={ASSETS.aiSmall} alt="" fill unoptimized style={{ objectFit: 'cover' }} />
+            <Box
+              aria-hidden
+              sx={{
+                position: 'absolute',
+                right: { xs: 4, md: 10 },
+                top: '38%',
+                zIndex: 2,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(4, 6px)',
+                gap: '7px',
+              }}
+            >
+              {Array.from({ length: 16 }).map((_, i) => (
+                <Box key={i} sx={{ width: 5, height: 5, borderRadius: '50%', bgcolor: 'rgba(36,87,245,0.4)' }} />
+              ))}
             </Box>
-            <Box aria-hidden sx={{ position: 'absolute', left: { md: 180 }, bottom: { md: 100 }, width: 140, height: 140, display: { xs: 'none', md: 'block' }, zIndex: 2 }}>
-              <Image src={ASSETS.aiRound} alt="" fill unoptimized style={{ objectFit: 'contain' }} />
-            </Box>
-            <Box aria-hidden component="img" src={ASSETS.aiBlueDot} alt="" sx={{ position: 'absolute', right: 30, top: 140, width: 36, display: { xs: 'none', md: 'block' }, zIndex: 2 }} />
             <Box
               sx={{
                 position: 'absolute',
-                left: { xs: 8, md: 30 },
-                bottom: 8,
-                bgcolor: WS.white,
-                borderRadius: 2,
-                px: 2,
-                py: 1.25,
-                zIndex: 5,
-                boxShadow: '0 12px 30px rgba(0,0,0,0.12)',
+                left: { xs: 0, md: -6 },
+                top: { xs: '16%', md: '20%' },
+                zIndex: 4,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1.15,
+                bgcolor: '#fff',
+                borderRadius: '16px',
+                pl: 1,
+                pr: 1.75,
+                py: 0.9,
+                boxShadow: '0 16px 40px rgba(15,23,42,0.12)',
               }}
             >
-              <Typography sx={{ fontFamily: WS.fontBody, fontWeight: 700, fontSize: '0.9rem', color: WS.cyan }}>
-                {INSPIRED_AI.projectsNote}
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                {AI_AVATARS.map((src, i) => (
+                  <Box
+                    key={src}
+                    sx={{
+                      position: 'relative',
+                      width: 34,
+                      height: 34,
+                      borderRadius: '50%',
+                      overflow: 'hidden',
+                      border: '2px solid #fff',
+                      ml: i === 0 ? 0 : -1.15,
+                    }}
+                  >
+                    <Image src={src} alt="" fill unoptimized style={{ objectFit: 'cover', objectPosition: 'center 18%' }} />
+                  </Box>
+                ))}
+              </Box>
+              <Box>
+                <Box sx={{ display: 'flex', color: '#F5B301', lineHeight: 1 }}>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} sx={{ fontSize: 15 }} />
+                  ))}
+                </Box>
+                <Typography sx={{ fontFamily: WS.fontBody, fontWeight: 800, fontSize: '0.86rem', color: '#1C2434', lineHeight: 1.15, mt: 0.2 }}>
+                  Happy Customers
+                </Typography>
+              </Box>
+            </Box>
+            <Box
+              sx={{
+                position: 'absolute',
+                right: { xs: 4, md: 0 },
+                bottom: { xs: 8, md: 18 },
+                width: { xs: 188, md: 228 },
+                bgcolor: '#fff',
+                borderRadius: '18px',
+                p: 0.85,
+                zIndex: 5,
+                boxShadow: '0 18px 44px rgba(15,23,42,0.16)',
+              }}
+            >
+              <Box sx={{ position: 'relative', height: { xs: 96, md: 116 }, borderRadius: '12px', overflow: 'hidden' }}>
+                <Image src={ASSETS.aiSmall} alt="Artificial intelligence" fill unoptimized style={{ objectFit: 'cover', objectPosition: '72% center' }} />
+              </Box>
+              <Typography sx={{ fontFamily: WS.fontBody, textAlign: 'center', fontWeight: 700, fontSize: { xs: '0.92rem', md: '1rem' }, color: '#334155', py: 1 }}>
+                <Box component="span" sx={{ color: WS.cyan, fontWeight: 800 }}>
+                  {executedProjectCount()}
+                </Box>{' '}
+                Successful Projects
               </Typography>
             </Box>
           </Box>

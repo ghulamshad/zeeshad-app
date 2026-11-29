@@ -5,7 +5,7 @@ import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
 import MarketingClosing from '@/components/pages/MarketingClosing';
-import { ABOUT_PAGE, HQ, SCOPING_CTA, WHERE_WE_WORK } from '@/lib/content/marketing';
+import { ABOUT_PAGE, HQ, SCOPING_CTA } from '@/lib/content/marketing';
 
 const cardSx = {
   p: 3,
@@ -22,7 +22,7 @@ export default function AboutMarketingContent() {
         <Box sx={{ bgcolor: 'background.paper', borderBottom: '1px solid', borderColor: 'divider' }}>
           <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
             <Typography variant="overline" sx={{ color: 'primary.main', mb: 1.5, display: 'block' }}>
-              About
+              {ABOUT_PAGE.eyebrow}
             </Typography>
             <Typography
               variant="h1"
@@ -43,74 +43,30 @@ export default function AboutMarketingContent() {
         </Box>
 
         <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-              gap: 3,
-              mb: 5,
-            }}
-          >
-            <Box sx={cardSx}>
-              <Typography sx={{ fontWeight: 700, mb: 2 }}>Legal identity</Typography>
-              <Typography sx={{ color: 'text.secondary', mb: 1, lineHeight: 1.65 }}>{HQ.legalName}</Typography>
-              <Typography sx={{ color: 'text.secondary', mb: 1, lineHeight: 1.65 }}>{HQ.blurb}</Typography>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{HQ.address}</Typography>
-            </Box>
-            <Box sx={cardSx}>
-              <Typography sx={{ fontWeight: 700, mb: 2 }}>Contact</Typography>
-              <Typography sx={{ color: 'text.secondary', mb: 1 }}>
-                Email:{' '}
-                <Box component={Link} href={`mailto:${HQ.email}`} sx={{ color: 'primary.main' }}>
-                  {HQ.email}
-                </Box>
-              </Typography>
-              <Typography sx={{ color: 'text.secondary', mb: 1 }}>
-                Phone:{' '}
-                <Box component={Link} href={`tel:${HQ.phone.replace(/\s/g, '')}`} sx={{ color: 'primary.main' }}>
-                  {HQ.phone}
-                </Box>
-              </Typography>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{HQ.site}</Typography>
-            </Box>
-          </Box>
-
-          <Box sx={{ ...cardSx, mb: 5 }}>
-            <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{WHERE_WE_WORK.title}</Typography>
-            <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{WHERE_WE_WORK.body}</Typography>
-          </Box>
-
-          <Typography variant="h2" component="h2" sx={{ fontSize: '1.35rem', mb: 2 }}>
-            Accounts that shaped how we work
+          <Typography variant="h2" component="h2" sx={{ fontSize: { xs: '1.5rem', md: '1.85rem' }, mb: 1.5 }}>
+            {ABOUT_PAGE.storyTitle}
           </Typography>
-          <Box sx={{ display: 'grid', gap: 3, mb: 5 }}>
-            {ABOUT_PAGE.accounts.map((account) => (
-              <Box key={account.title} sx={cardSx}>
-                <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{account.title}</Typography>
-                <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{account.body}</Typography>
+          <Typography sx={{ color: 'text.secondary', maxWidth: 720, mb: 3, lineHeight: 1.75 }}>
+            {ABOUT_PAGE.storyLead}
+          </Typography>
+          <Box sx={{ display: 'grid', gap: 3, mb: 6 }}>
+            {ABOUT_PAGE.story.map((chapter) => (
+              <Box key={chapter.title} sx={cardSx}>
+                <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{chapter.title}</Typography>
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{chapter.body}</Typography>
               </Box>
             ))}
           </Box>
 
-          <Box sx={{ mb: 5, maxWidth: 720 }}>
-            <Typography variant="h2" component="h2" sx={{ fontSize: '1.35rem', mb: 2 }}>
-              {ABOUT_PAGE.existsTitle}
-            </Typography>
-            <Typography sx={{ color: 'text.secondary', mb: 3, lineHeight: 1.75 }}>{ABOUT_PAGE.existsBody}</Typography>
-            <Box sx={cardSx}>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{ABOUT_PAGE.stat}</Typography>
-            </Box>
-          </Box>
-
-          <Typography variant="h2" component="h2" sx={{ fontSize: '1.35rem', mb: 2 }}>
-            What we hold ourselves to
+          <Typography variant="h2" component="h2" sx={{ fontSize: { xs: '1.5rem', md: '1.85rem' }, mb: 2 }}>
+            {ABOUT_PAGE.whyTitle}
           </Typography>
           <Box
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
               gap: 3,
-              mb: 5,
+              mb: 6,
             }}
           >
             {ABOUT_PAGE.values.map((value) => (
@@ -121,9 +77,32 @@ export default function AboutMarketingContent() {
             ))}
           </Box>
 
-          <Box sx={{ ...cardSx, mb: 5 }}>
-            <Typography sx={{ fontWeight: 700, mb: 1.5 }}>Careers</Typography>
-            <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{ABOUT_PAGE.careers}</Typography>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1.2fr 0.8fr' },
+              gap: 3,
+              mb: 5,
+            }}
+          >
+            <Box sx={cardSx}>
+              <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{ABOUT_PAGE.placeTitle}</Typography>
+              <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{ABOUT_PAGE.placeBody}</Typography>
+            </Box>
+            <Box sx={cardSx}>
+              <Typography sx={{ fontWeight: 700, mb: 2 }}>{HQ.legalName}</Typography>
+              <Typography sx={{ color: 'text.secondary', mb: 1, lineHeight: 1.65 }}>{HQ.address}</Typography>
+              <Typography sx={{ color: 'text.secondary', mb: 1 }}>
+                <Box component={Link} href={`mailto:${HQ.email}`} sx={{ color: 'primary.main' }}>
+                  {HQ.email}
+                </Box>
+              </Typography>
+              <Typography sx={{ color: 'text.secondary' }}>
+                <Box component={Link} href={`tel:${HQ.phone.replace(/\s/g, '')}`} sx={{ color: 'primary.main' }}>
+                  {HQ.phone}
+                </Box>
+              </Typography>
+            </Box>
           </Box>
 
           <Button component={Link} href={SCOPING_CTA.href} variant="contained" endIcon={<ArrowForward />}>

@@ -25,10 +25,12 @@ export const ASSETS = {
   servGlow: `${TH}/serv-right-glow.png`,
   servBtm: `${TH}/serv-btm-net.webp`,
   servBtmGlow: `${TH}/serv-btm-glow.webp`,
-  aiCustomer: `${TH}/lets-talk-ai-customar-img.webp`,
+  aiCustomer: '/images/ai/customer.jpg',
+  aiAvatar2: '/images/ai/avatar-2.jpg',
+  aiAvatar3: '/images/ai/avatar-3.jpg',
   aiRound: `${TH}/lets-talk-ai-round-shp.svg`,
   aiMain: `${UP}/2025/10/leta-talk-ai-img.webp`,
-  aiSmall: `${UP}/2025/10/lets-talk-ai-small-img.webp`,
+  aiSmall: '/images/ai/ai-work.jpg',
   aiGlow: `${TH}/lets-talk-ai-glow.webp`,
   aiBlueDot: `${TH}/blue-dot.svg`,
   aiBlueMerge: `${TH}/blue-marge-dot.svg`,
@@ -69,9 +71,10 @@ export const INSPIRED_ANNOUNCE = [
 export const INSPIRED_HERO = {
   h1: 'Transforming Ideas Into Cutting-Edge',
   h1Accent: 'Digital Solutions',
+  h1Words: ['Software', 'Websites', 'Marketing'],
   body: 'Creating innovative, high-impact web-design and digital solutions that accelerate growth and redefine your business online',
   cta: { label: 'Schedule a Call', href: '/contact' },
-  youtubeId: 'Jf1BB4EN36g',
+  videoSrc: 'https://codieshub.com/videos/hero.webm',
 } as const;
 
 export const INSPIRED_STATS = {
@@ -82,7 +85,7 @@ export const INSPIRED_STATS = {
   cards: [
     { value: '25+', label: 'Clients Worldwide' },
     { value: '+10', label: 'Professionals' },
-    { value: '98.5%', label: 'Retention Rate' },
+    { value: '98%', label: 'Retention Rate' },
     { value: '+40', label: 'Projects Executed' },
   ],
   awardLogos: [
@@ -129,30 +132,30 @@ export const INSPIRED_CLIENTS = {
   eyebrow: 'Clients We Have Worked With',
   title: 'Driving Digital Transformation for Global Leaders',
   logos: [
-    `${UP}/2026/05/Group-1707492159.png`,
-    `${UP}/2026/05/newlogosmaller-1.png`,
-    `${UP}/2026/05/SRX-Logo-1.png`,
-    `${UP}/2026/05/Group-1707492160.png`,
-    `${UP}/2026/05/tmp88viuzep-1.png`,
-    `${UP}/2025/11/client1.png`,
-    `${UP}/2025/11/client2.png`,
-    `${UP}/2025/11/client3.png`,
-    `${UP}/2025/11/client5.png`,
-    `${UP}/2025/11/client6.png`,
-    `${UP}/2025/11/client7.png`,
-    `${UP}/2025/11/client9.png`,
-    `${UP}/2025/11/client12.png`,
-    `${UP}/2025/11/client-logo10-2.png`,
-    `${UP}/2025/11/client-logo14-2.png`,
-    `${UP}/2025/11/esteemed-client-img2.png`,
-    `${UP}/2025/11/esteemed-client-img4.png`,
-    `${UP}/2025/11/esteemed-client-img6.png`,
-    `${UP}/2025/11/esteemed-client-img8.png`,
-    `${UP}/2026/05/Lumion-1.png`,
-    `${UP}/2025/11/new-logo1.png`,
-    `${UP}/2026/05/mainLogo-1.png`,
-    `${UP}/2026/05/headerlogo1-1.png`,
-    `${UP}/2026/05/Asset2-1.png`,
+    { src: '/images/clients/vibemetal.png', alt: 'Vibe Metal' },
+    { src: '/images/clients/happy-little-paws.png', alt: 'Happy Little Paws' },
+    { src: '/images/clients/dyag-east.png', alt: 'Dyag East' },
+    { src: '/images/clients/hando-health.svg', alt: 'Hando Health' },
+    { src: '/images/clients/dr-shahrukh-memon.png', alt: 'Dr. Shahrukh Memon' },
+    { src: '/images/clients/vppss.webp', alt: 'Vigilant Pro Private Security Services' },
+    { src: '/images/clients/ame-electrical.png', alt: 'AME Electrical' },
+    { src: '/images/clients/ascent365.png', alt: 'Ascent Innovations' },
+    { src: `${UP}/2026/05/Group-1707492159.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/newlogosmaller-1.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/SRX-Logo-1.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/Group-1707492160.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/tmp88viuzep-1.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/client-logo10-2.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/client-logo14-2.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/esteemed-client-img2.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/esteemed-client-img4.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/esteemed-client-img6.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/esteemed-client-img8.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/Lumion-1.png`, alt: 'Client logo' },
+    { src: `${UP}/2025/11/new-logo1.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/mainLogo-1.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/headerlogo1-1.png`, alt: 'Client logo' },
+    { src: `${UP}/2026/05/Asset2-1.png`, alt: 'Client logo' },
   ],
 } as const;
 
@@ -173,7 +176,7 @@ export const INSPIRED_AI = {
 
 export const INSPIRED_CASES = {
   eyebrow: 'case studies',
-  title: 'Dive into ZeeShad Remarkable Portfolio',
+  title: 'Dive into Our Remarkable Portfolio',
   cta: { label: 'View All Case Studies', href: '/resources' },
   items: [
     {
@@ -408,7 +411,7 @@ export const INSPIRED_FAQ = {
     },
     {
       q: 'What kind of support do you offer after project completion?',
-      a: 'At ZeeShad, an award-winning digital marketing company, we ensure extensive post-launch support. For instance, we offer comprehensive maintenance, updates, and troubleshooting to ensure your digital solutions remain effective.',
+      a: 'At ZeeShad, we ensure extensive post-launch support. For instance, we offer comprehensive maintenance, updates, and troubleshooting to ensure your digital solutions remain effective.',
     },
     {
       q: 'What software development services do you offer?',

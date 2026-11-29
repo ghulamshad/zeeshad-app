@@ -289,7 +289,7 @@ export default function Contact({ embedded = false }: ContactProps) {
             />
           }
           label={
-            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+            <Typography component="span" variant="body2" sx={{ color: 'text.secondary' }}>
               I agree to the processing of my details as described in the{' '}
               <MuiLink component={Link} href="/privacy" underline="hover" color="primary">
                 Privacy Policy

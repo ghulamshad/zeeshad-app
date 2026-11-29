@@ -3,6 +3,8 @@
  * Confirm-marked items kept as stated in the brief.
  */
 
+import { POSITIONING } from '@/lib/content/site';
+
 export const SCOPING_CTA = {
   label: 'Book a Scoping Call',
   href: '/contact',
@@ -23,8 +25,7 @@ export const CLOSING_BLOCK = {
 
 export const HQ = {
   legalName: 'ZeeShad (Private) Limited',
-  blurb:
-    'A remote-first digital marketing agency headquartered in Karachi, Pakistan, working with businesses across the United States.',
+  blurb: POSITIONING,
   address: 'D-17 Ground Floor, Gulistan Society, Quaidabad, Karachi, Pakistan',
   phone: '+92 304 0058323',
   email: 'info@zeeshad.com',
@@ -32,12 +33,12 @@ export const HQ = {
 } as const;
 
 export const WHERE_WE_WORK = {
-  title: 'Built for US businesses, run from Karachi',
-  body: 'Our clients are in the United States. Calls are booked in US business hours, all work and communication is in English and in writing, and your account lead replies within one business day, Monday to Friday.',
+  title: 'For businesses in the US and worldwide',
+  body: 'We work with businesses in the United States and worldwide. Calls for US clients are booked in US business hours. Work and communication are in English and in writing, and your account lead replies within one business day, Monday to Friday. We are headquartered in Karachi, Pakistan.',
 } as const;
 
 export const HOME_META = {
-  title: 'Done-for-You Digital Marketing Agency for US Businesses',
+  title: 'BEST Software Solutions & Digital Marketing Agency in US',
   description:
     'ZeeShad runs your ads, social, email and SEO and reports every Friday on what came in. One written scope, one account lead, month to month.',
 } as const;
@@ -91,7 +92,7 @@ export const SERVICE_TIERS = [
     fee: 'From $499 per month',
     hero: 'One channel. One scope. One number to move.',
     heroBody:
-      'Pick the channel that reaches your buyers and hand it over. ZeeShad plans it, builds it, runs it and reports on it every Friday. Most clients start here, and most add a second channel once the first is running.',
+      'Pick the channel that reaches your buyers and hand it over. We plan it, build it, run it, and report on it every Friday. Most clients start here, and most add a second channel once the first is running.',
     metaTitle: 'Single-Channel Marketing Management from $499/mo',
     metaDescription:
       'Paid ads, social, email, SEO or lead generation run end to end against one target. Written scope first, Friday note every week.',
@@ -117,25 +118,25 @@ export const SERVICE_TIERS = [
     title: 'Full handoff',
     href: '/services/full-handoff',
     homeBlurb:
-      'ZeeShad becomes the marketing department: planning, production, publishing, reporting and the weekly decisions in between. You approve the plan and read the note.',
+      'We become the marketing department: planning, production, publishing, reporting, and the weekly decisions in between. You approve the plan and read the note.',
     bestFor: 'No one owns marketing and you want that to stop',
     channels: 'Every channel in the scope',
     fee: 'From $1,497 per month',
     hero: 'Your marketing department, without the payroll.',
     heroBody:
-      'ZeeShad takes the whole function: the quarterly plan, every channel in it, the creative, the publishing, the tracking, the reporting and the weekly decisions in between. You approve the plan once a quarter and read the Friday note. That is the job.',
+      'We take the whole function: the quarterly plan, every channel in it, the creative, the publishing, the tracking, the reporting, and the weekly decisions in between. You approve the plan once a quarter and read the Friday note. That is the job.',
     metaTitle: 'Outsourced Marketing Department for US Businesses',
     metaDescription:
-      'ZeeShad runs the whole marketing function: quarterly plan, every channel, weekly notes, monthly reports. Month to month, from $1,497.',
+      'We run the whole marketing function: quarterly plan, every channel, weekly notes, monthly reports. Month to month, from $1,497.',
   },
 ] as const;
 
 export const SERVICES_OVERVIEW = {
-  hero: 'Done-for-you digital marketing, three ways in.',
-  body: 'Every ZeeShad engagement is done for you. The difference between the three options is how much of your marketing you hand over, and that is the only thing that changes the price. The scope, the account lead, the Friday note and the month-to-month terms are the same on all three.',
-  metaTitle: 'Digital Marketing Services for Small Business | ZeeShad',
+  hero: 'Software, web design, branding, SEO, and digital marketing.',
+  body: `${POSITIONING} Marketing can be handed over in three ways. What changes the price is how much of it you hand over. The scope, the account lead, the Friday note, and the month-to-month terms stay the same.`,
+  metaTitle: 'Software, Design, and Marketing Services | ZeeShad',
   metaDescription:
-    'Hand over one channel, combine two or three, or the whole function. Every engagement scoped in writing, priced per channel, month to month.',
+    'Software solutions, web design, branding, SEO, and digital marketing for businesses in the US and worldwide. Marketing scoped in writing, priced per channel, month to month.',
   priceNote: 'Prices assume $499 per channel. Confirm the figure; it appears on every service page.',
 } as const;
 
@@ -167,7 +168,7 @@ export const ONE_CHANNEL_PAGE = {
   ],
   cost: 'From $499 per month management fee, plus a one-time setup fee stated on your scope. Ad spend is paid by you directly to Google or Meta and never passes through us. Month to month, 30 days written notice.',
   proof:
-    'Vibe Metal, a US metal supply and fabrication business, runs Google Ads with ZeeShad on $1,500 a month of ad spend. The account produces 25 to 35 inbound calls a day and 5 to 8 qualified quote requests a day, at under $10 per qualified lead.',
+    'Vibe Metal, a US metal supply and fabrication business, runs Google Ads with us on $1,500 a month of ad spend. The account produces 25 to 35 inbound calls a day and 5 to 8 qualified quote requests a day, at under $10 per qualified lead.',
 } as const;
 
 export const COMBINED_PAGE = {
@@ -196,7 +197,7 @@ export const COMBINED_PAGE = {
   ],
   cost: 'From $998 per month for two channels and $1,497 for three, plus a one-time setup fee stated on your scope. Ad spend is separate and paid by you to the platforms. Month to month, 30 days written notice.',
   proof:
-    'Ascent Innovations, a B2B software company and Microsoft Dynamics partner, runs Google Ads with ZeeShad into a lead capture and follow-up setup. Over three months, $1,600 of ad spend produced 46 qualified leads, about $35 each.',
+    'Ascent Innovations, a B2B software company and Microsoft Dynamics partner, runs Google Ads with us into a lead capture and follow-up setup. Over three months, $1,600 of ad spend produced 46 qualified leads, about $35 each.',
 } as const;
 
 export const FULL_HANDOFF_PAGE = {
@@ -234,7 +235,7 @@ export const FULL_HANDOFF_PAGE = {
       ends: 'Term lock-in, accounts often held',
     },
     {
-      label: 'ZeeShad full handoff',
+      label: 'Our full handoff',
       monthly: 'From $1,497, month to month',
       who: 'One account lead plus specialists',
       see: 'A note every Friday, in writing',
@@ -275,7 +276,7 @@ export const PROOF_ACCOUNTS = [
 ] as const;
 
 export const PROOF_DISCLAIMER =
-  "Figures from each client's ad account reporting as of October 2026. Spend is the client's media budget and is separate from ZeeShad's management fee. Results describe these accounts, not a forecast for yours. Confirm: Lantis installs (an earlier note recorded 4 to 5 installs on this spend).";
+  "Figures from each client's ad account reporting as of October 2026. Spend is the client's media budget and is separate from our management fee. Results describe these accounts, not a forecast for yours. Confirm: Lantis installs (an earlier note recorded 4 to 5 installs on this spend).";
 
 export const TRUSTED_BY = [
   'Vibe Metal',
@@ -289,7 +290,7 @@ export const TRUSTED_BY = [
 
 export const APPROACH_PAGE = {
   hero: 'Everything we will do for you fits on one page. Then we do it, every week.',
-  body: "ZeeShad's approach comes from running ad accounts, inboxes and content calendars for owners who did not have time to manage any of them. It is built to be written down before it is paid for, visible while it is happening, and easy to leave if it stops working.",
+  body: `${POSITIONING} The work is written down before it is paid for, visible while it is happening, and easy to leave if it stops earning its place.`,
   metaTitle: 'How ZeeShad Works: Scope, Setup, Execute, Report',
   metaDescription:
     'Five steps, you show up for two. Written scope in three business days, output visible every Friday, your accounts stay yours.',
@@ -321,17 +322,17 @@ export const APPROACH_PAGE = {
     {
       step: '3. Setup',
       what: 'We collect access, set up conversion tracking, record baseline numbers and gather creative assets. Usually the first week.',
-      who: 'ZeeShad',
+      who: 'We',
     },
     {
       step: '4. Execution',
       what: 'We plan, build and run the agreed work. Every Friday a short note on what shipped and what came in.',
-      who: 'ZeeShad',
+      who: 'We',
     },
     {
       step: '5. Review',
       what: 'A monthly report with the numbers against the target in your scope, what we learned, and what changes next month.',
-      who: 'ZeeShad',
+      who: 'We',
     },
   ],
   proof:
@@ -341,7 +342,7 @@ export const APPROACH_PAGE = {
 export const WHY_PAGE = {
   introTitle: 'Why ZeeShad?',
   intro:
-    'Because the two usual options for a growing US business are both expensive in a way that is hard to see. Hiring takes months and locks in a salary before anything has worked. Agencies lock in a term and hold your accounts. ZeeShad is the third option: the work of a marketing department, on the terms of a subscription.',
+    `${POSITIONING} Hiring locks in a salary before anything has shipped. A typical agency locks in a term and holds the accounts. We do the work on a written scope you can leave.`,
   metaTitle: 'Why ZeeShad: The Option Between Hiring and an Agency',
   metaDescription:
     'Specialist breadth without the payroll, agency output without the term. Six things you can hold us to, and a FAQ.',
@@ -389,7 +390,7 @@ export const WHY_PAGE = {
       accounts: 'Often held by the agency',
     },
     {
-      label: 'ZeeShad',
+      label: 'Us',
       time: 'Scope in 3 business days, live within 2 weeks',
       commit: 'Month to month, 30 days',
       breadth: 'Specialists in ads, design, copy and SEO, one account lead',
@@ -477,48 +478,56 @@ export const WHY_PAGE = {
 } as const;
 
 export const ABOUT_PAGE = {
-  hero: 'A marketing department you can subscribe to.',
-  body: 'ZeeShad (Private) Limited is a remote-first digital marketing agency headquartered in Karachi, Pakistan, working with businesses across the United States. We plan, build and run marketing for owners and small teams who need the output of a marketing department without the payroll, the term contract or the management overhead.',
-  metaTitle: 'About ZeeShad, Done-for-You Marketing Agency',
+  eyebrow: 'About Us',
+  hero: 'Software, design, and marketing from one team',
+  body: 'We are a digital agency for business owners, founders, and leadership teams in the United States and worldwide. Custom software, web design, branding, SEO, and digital marketing sit with the same people, so the product you launch is the one customers can find and buy.',
+  metaTitle: 'About Us',
   metaDescription:
-    'A Karachi-based team running digital marketing for US businesses, the accounts that shaped how we work, and what we hold ourselves to.',
-  accounts: [
+    'A digital agency for business owners and companies in the US and worldwide. Software, web design, branding, SEO, and digital marketing from one team.',
+  storyTitle: 'Our story',
+  storyLead:
+    'We started because the website, the brand, and the marketing were being handed to different people, and the customer fell through the gap. Today we keep that work in one place.',
+  story: [
     {
-      title: 'The fabricator that needed calls, not clicks',
-      body: 'A US metal supply and fabrication business came to us with ad spend that produced traffic and no quotes. We rebuilt the Google Ads account around the searches that end in a phone call, put call and form tracking in place, and set the target at cost per qualified quote request. On $1,500 a month the account now takes 25 to 35 inbound calls a day. That account is where the Friday note started: the owner wanted to know what had changed each week, so we wrote it down.',
+      title: 'The gap',
+      body: 'A business owner would hire one person to build the site, another to design the brand, and a third to run the ads. Each piece looked finished. The number in the middle did not move.',
     },
     {
-      title: 'The software partner that needed qualified, not many',
-      body: 'A Microsoft Dynamics partner needed B2B leads that its sales team would call back. We cut the campaigns to the searches a buyer makes late in a decision and accepted fewer leads for better ones. $1,600 over three months produced 46 qualified leads, about $35 each. That account is where the target line on the scope comes from.',
+      title: 'One scope',
+      body: 'We put software, web design, branding, SEO, and marketing on a single written scope. You see the work, the dates, and the price before anything is invoiced.',
     },
     {
-      title: 'The clinic that needed bookings on a small budget',
-      body: 'An aesthetic clinic had almost no ad budget and a WhatsApp number. We ran Meta lead campaigns straight into WhatsApp and counted booked patients rather than messages. PKR 25,000 of spend, about $90, produced 150 conversations and 50 booked patients. That account is why we price per channel: a small, well-run scope can outperform a large unfocused one.',
+      title: 'The same team, after launch',
+      body: 'The people who build the product stay on it when the traffic starts. Every Friday you get what shipped and what came in, in writing.',
     },
   ],
-  existsTitle: 'Owners knew they needed marketing. Nobody would just do it.',
-  existsBody:
-    'ZeeShad grew out of the same conversation, repeated: an owner who knew marketing mattered, had tried a freelancer or an agency, and was now doing it in the evenings. The advice was never the problem. The execution was. So we built an agency around execution you can see: a scope you approve, a note every Friday, numbers in your own accounts, and the right to leave with everything in 30 days.',
-  stat: 'Nearly half of businesses, 47 percent, have no digital marketing strategy at all, and only around one in five has a defined one, according to Smart Insights, citing the Managing the Future of Digital Marketing research report. If you are in the first group, the scoping call is where the strategy gets written down.',
+  whyTitle: 'Why clients stay',
   values: [
-    { title: 'Written', body: 'If it is not on the scope, it is not promised. If it is on the scope, it ships.' },
-    { title: 'Weekly', body: 'Every Friday, in writing, whether the week was good or not.' },
     {
-      title: 'Measured',
-      body: 'Every target is a number you can check in your own account. We do not report what you cannot verify.',
+      title: 'One partner, not five vendors',
+      body: 'Brand, build, and acquisition are planned together. You are not translating the same brief to a new freelancer every month.',
     },
     {
-      title: 'Portable',
-      body: 'Everything in your name from the first week. We keep clients by doing the work, not by holding the logins.',
+      title: 'Close to the work',
+      body: 'From the first call to delivery, a named lead stays on the account and replies within one business day, Monday to Friday.',
+    },
+    {
+      title: 'Numbers you can open',
+      body: 'The target lives in your own accounts. We report what you can check, not a slide you have to take on trust.',
+    },
+    {
+      title: 'The work stays yours',
+      body: 'Code, files, ad accounts, and logins are in your name. We keep the relationship by doing the work, not by holding the keys.',
     },
   ],
-  careers:
-    'We hire specialists in paid media, email, SEO, design and copy, and account leads who can run a scope end to end and write a clear Friday note. Send your resume and three lines on which client account on this site you would want to run, and why, to info@zeeshad.com. Follow us on LinkedIn for open roles.',
+  placeTitle: 'Karachi, working with the US and the world',
+  placeBody:
+    'We are headquartered in Karachi, Pakistan. Our clients are business owners and companies in the United States and worldwide. Calls for US clients are booked in US business hours, and the work is in English and in writing.',
 } as const;
 
 export const CONTACT_PAGE = {
   hero: 'Tell us what needs handling.',
-  body: 'One campaign or the whole marketing function, the first step is the same. Fill in the short form or book the call directly. Within one business day you will hear from an account lead, and within three business days of the call you will have a one-page scope with a price.',
+  body: `${POSITIONING} Software, a website, a brand, SEO, or the marketing: the first step is the same. Send the short form or book the call. An account lead replies within one business day, and within three business days of the call you have a one-page scope with a price.`,
   metaTitle: 'Book a Scoping Call with ZeeShad',
   metaDescription:
     'Tell us what needs handling. A 30-minute call and a one-page scope with a price within three business days.',
@@ -545,7 +554,7 @@ export const CONTACT_PAGE = {
 
 export const RESOURCES_PAGE = {
   hero: 'Notes for owners, not marketers.',
-  body: 'What we are seeing in client accounts, written so you can act on it without hiring anyone. Filter by Guides, Case studies and News.',
+  body: `${POSITIONING} These notes come from live client work, written so you can act on them. Filter by Guides, Case studies, and News.`,
   metaTitle: 'Marketing Notes for Owners | ZeeShad',
   metaDescription:
     'Case studies with the spend attached and guides on scopes, cost per lead and choosing an agency.',
@@ -581,8 +590,8 @@ export const RESOURCES_PAGE = {
     },
     {
       type: 'News' as const,
-      title: 'ZeeShad opens to US clients',
-      summary: 'What changed, who it is for, and the terms: scope first, month to month, your accounts stay yours.',
+      title: 'Now open to US clients',
+      summary: 'Who it is for, and the terms: scope first, month to month, your accounts stay yours.',
     },
   ],
   note: 'Case studies need written client permission before publishing. The Dr Shahrukh Memon and Lantis accounts follow in month two.',

@@ -24,11 +24,11 @@ export default function ClientsLogosSection() {
         </Reveal>
       </Container>
 
-      <Box className="zs-marquee" sx={{ overflow: 'hidden', mb: 2.5 }}>
+      <Box className="zs-marquee zs-clients-marquee" sx={{ overflow: 'hidden', mb: 2.5 }}>
         <Box className="zs-marquee__track" sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          {row.map((src, i) => (
+          {row.map((logo, i) => (
             <Box
-              key={`a-${src}-${i}`}
+              key={`a-${logo.src}-${i}`}
               sx={{
                 flexShrink: 0,
                 width: 150,
@@ -42,17 +42,17 @@ export default function ClientsLogosSection() {
               }}
             >
               <Box sx={{ position: 'relative', width: '100%', height: 44 }}>
-                <Image src={src} alt="Client Logo" fill unoptimized style={{ objectFit: 'contain' }} />
+                <Image src={logo.src} alt={logo.alt} fill unoptimized style={{ objectFit: 'contain' }} />
               </Box>
             </Box>
           ))}
         </Box>
       </Box>
-      <Box className="zs-marquee zs-marquee--dark" sx={{ overflow: 'hidden' }}>
-        <Box className="zs-marquee__track" sx={{ display: 'flex', alignItems: 'center', gap: 2, animationDirection: 'reverse' as const }}>
-          {[...row].reverse().map((src, i) => (
+      <Box className="zs-marquee zs-clients-marquee zs-clients-marquee--alt" sx={{ overflow: 'hidden' }}>
+        <Box className="zs-marquee__track" sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+          {[...row].reverse().map((logo, i) => (
             <Box
-              key={`b-${src}-${i}`}
+              key={`b-${logo.src}-${i}`}
               sx={{
                 flexShrink: 0,
                 width: 150,
@@ -66,7 +66,7 @@ export default function ClientsLogosSection() {
               }}
             >
               <Box sx={{ position: 'relative', width: '100%', height: 44 }}>
-                <Image src={src} alt="Client Logo" fill unoptimized style={{ objectFit: 'contain' }} />
+                <Image src={logo.src} alt={logo.alt} fill unoptimized style={{ objectFit: 'contain' }} />
               </Box>
             </Box>
           ))}

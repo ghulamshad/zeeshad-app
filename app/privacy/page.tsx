@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             </Typography>
             <Typography sx={{ mb: 2 }}>
               {HQ.legalName} (&quot;ZeeShad&quot;, &quot;we&quot;, &quot;us&quot;) operates {HQ.site}. Registered office:{' '}
-              {HQ.address}. Contact: {HQ.email} · {HQ.phone}.
+              {HQ.address}. Contact: {HQ.email} · {HQ.phone}. {HQ.blurb}
             </Typography>
 
             {PRIVACY_PAGE.sections.map((section) => (
