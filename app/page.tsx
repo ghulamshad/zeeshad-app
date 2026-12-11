@@ -28,6 +28,9 @@ const AiTechSection = dynamic(() => import('@/components/home/AiTechSection'), {
 const StoriesSection = dynamic(() => import('@/components/home/StoriesSection'), {
   loading: sectionLoading,
 });
+const TestimonialsSection = dynamic(() => import('@/components/home/TestimonialsSection'), {
+  loading: sectionLoading,
+});
 const DeliveryCompareSection = dynamic(() => import('@/components/home/DeliveryCompareSection'), {
   loading: sectionLoading,
 });
@@ -137,7 +140,10 @@ export default function Home() {
       <AiTechSection />
       {/* 6 Case studies */}
       <StoriesSection />
-      {/* 7 Testimonials — hidden */}
+      {/* 7 Testimonials — hidden, still on the page */}
+      <div hidden>
+        <TestimonialsSection />
+      </div>
       {/* 8 ROI */}
       <DeliveryCompareSection />
       {/* 9 CEO */}
