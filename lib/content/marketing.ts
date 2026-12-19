@@ -38,7 +38,7 @@ export const WHERE_WE_WORK = {
 } as const;
 
 export const HOME_META = {
-  title: '2027 BEST Digital Marketing & Solutions Provding Agency in US',
+  title: 'BEST Digital Marketing & Solutions Provding Agency in US',
   description:
     'ZeeShad runs your ads, social, email and SEO and reports every Friday on what came in. One written scope, one account lead, month to month.',
 } as const;

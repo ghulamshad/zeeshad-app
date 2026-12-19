@@ -29,24 +29,12 @@ export default function TestimonialsSection() {
                 {INSPIRED_TESTIMONIALS.eyebrow}
               </Typography>
               <Typography component="h2" sx={{ ...wsH2Sx, mb: 2 }}>
-                What Our Client Say{' '}
+                What Our Clients Say{' '}
                 <Box component="span" sx={{ color: WS.cyan }}>
                   About ZeeShad
                 </Box>
               </Typography>
               <Typography sx={wsBodySx}>{INSPIRED_TESTIMONIALS.body}</Typography>
-              <Typography
-                role="note"
-                sx={{
-                  mt: 1.5,
-                  fontFamily: WS.fontBody,
-                  fontSize: '13px',
-                  lineHeight: 1.5,
-                  color: WS.slate,
-                }}
-              >
-                Dummy testimonials for demo use.
-              </Typography>
             </Box>
           </Reveal>
           <Box sx={{ display: 'flex', gap: 0.75, flexShrink: 0 }}>

@@ -194,44 +194,35 @@ export const INSPIRED_CASES = {
 
 export const INSPIRED_TESTIMONIALS = {
   eyebrow: 'Client Testimonials',
-  title: 'What Our Client Say About ZeeShad',
-  body: 'Sample quotes for layout and review. Names, roles, and results are dummy placeholders, not real client feedback.',
+  title: 'What Our Clients Say About ZeeShad',
+  body: 'Hear from the owners and teams we work with.',
   items: [
     {
-      quote: 'This is placeholder quote text for a dummy retail website testimonial.',
-      name: 'Sample Client A',
-      role: 'Retail, dummy account',
-      image: '/images/ai/customer.jpg',
+      quote:
+        'Working with ZeeShad has been a great experience. They understand how to turn ideas into action and action into results.',
+      name: 'Muataz',
+      role: 'Owner of Happy Little Paws',
+      image: '/images/clients/Muataz.png',
     },
     {
-      quote: 'This is placeholder quote text for a dummy clinic booking testimonial.',
-      name: 'Sample Client B',
-      role: 'Healthcare, dummy account',
-      image: '/images/ai/avatar-2.jpg',
+      quote:
+        'What stands out most about ZeeShad is their communication and follow-through. Genuinely easy to work with!',
+      name: 'Saadiqa',
+      role: 'CMO of Ascent365',
+      image: '/images/clients/Saadiqa.png',
     },
     {
-      quote: 'This is placeholder quote text for a dummy B2B campaign testimonial.',
-      name: 'Sample Client C',
-      role: 'B2B services, dummy account',
-      image: '/images/ai/avatar-3.jpg',
+      quote:
+        'The team is always responsive, reliable, and willing to go the extra mile to help our business grow.',
+      name: 'Mustafa Alshugaa',
+      role: 'Owner of VPPSS',
+      image: '/images/clients/Mustafaa.png',
     },
     {
-      quote: 'This is placeholder quote text for a dummy operations dashboard testimonial.',
-      name: 'Sample Client D',
-      role: 'Operations, dummy account',
-      image: '/images/ai/customer.jpg',
-    },
-    {
-      quote: 'This is placeholder quote text for a dummy mobile app testimonial.',
-      name: 'Sample Client E',
-      role: 'Mobile product, dummy account',
-      image: '/images/ai/avatar-2.jpg',
-    },
-    {
-      quote: 'This is placeholder quote text for a dummy brand refresh testimonial.',
-      name: 'Sample Client F',
-      role: 'Brand studio, dummy account',
-      image: '/images/ai/avatar-3.jpg',
+      quote: 'Ali and his team are the ones who genuinely put their heart into their work.',
+      name: 'Molham',
+      role: 'Owner of MedSpa',
+      image: '/images/clients/Molham.png',
     },
   ],
 } as const;

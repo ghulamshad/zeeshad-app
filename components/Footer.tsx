@@ -66,9 +66,15 @@ export default function Footer() {
                 <Image
                   src="/logo.png"
                   alt="ZeeShad"
-                  fill
-                  sizes="72px"
-                  style={{ objectFit: 'contain', objectPosition: 'left center' }}
+                  width={512}
+                  height={407}
+                  unoptimized
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    objectPosition: 'left center',
+                  }}
                 />
               </Box>
             </Box>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowForward, Launch } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
-import { POSITIONING, PRODUCTS } from '@/lib/content/site';
+import { PRODUCTS } from '@/lib/content/site';
 
 export default function ProductsCatalogueContent() {
   return (
@@ -13,7 +13,7 @@ export default function ProductsCatalogueContent() {
         <Box sx={{ bgcolor: 'background.paper', borderBottom: '1px solid', borderColor: 'divider' }}>
           <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
             <Typography variant="overline" sx={{ color: 'products.main', mb: 1.5, display: 'block' }}>
-              Product catalogue
+              Products
             </Typography>
             <Typography
               variant="h1"
@@ -25,11 +25,10 @@ export default function ProductsCatalogueContent() {
                 maxWidth: 640,
               }}
             >
-              Products and delivery frameworks
+              ZeeShad products
             </Typography>
             <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', maxWidth: 640, lineHeight: 1.7 }}>
-              {POSITIONING} Only items we can support are listed. Status labels distinguish commercial products from
-              internal frameworks used on client builds.
+              ZeeShad Desk, Z-ERP, and Z-POS. Open a product for the details, or talk to us about a build.
             </Typography>
           </Container>
         </Box>

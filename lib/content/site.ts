@@ -157,7 +157,7 @@ export const PRODUCTS: ProductRecord[] = [
   },
   {
     slug: 'z-erp-framework',
-    name: 'Z-ERP framework',
+    name: 'Z-ERP',
     status: 'Internal delivery framework',
     purpose:
       'An internal ERP delivery framework used on client projects for finance, inventory, HR and reporting modules. Not a public SaaS product.',
@@ -173,7 +173,7 @@ export const PRODUCTS: ProductRecord[] = [
   },
   {
     slug: 'z-pos-framework',
-    name: 'Z-POS framework',
+    name: 'Z-POS',
     status: 'Internal delivery framework',
     purpose:
       'A POS-oriented delivery framework adapted for retail and hospitality projects. Not a public SaaS product.',
@@ -229,8 +229,8 @@ export const NAV_PRIMARY = [
 /** Header IA — Webskitters-style top nav (no Explore with AI) */
 export const HEADER_NAV = [
   { id: 'about', label: 'About', href: '/about', mega: null },
-  { id: 'services', label: 'Services', href: '/services', mega: 'services' as const },
-  { id: 'solutions', label: 'Solutions', href: '/approach', mega: null },
+  { id: 'services', label: 'Services', href: '/services', mega: null },
+  { id: 'products', label: 'Products', href: '/products', mega: null },
   { id: 'case-studies', label: 'Case Studies', href: '/#portfolio', mega: null },
   { id: 'blog', label: 'Blog', href: '/resources', mega: null },
 ] as const;

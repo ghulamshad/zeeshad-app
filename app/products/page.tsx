@@ -4,12 +4,12 @@ import ProductsCatalogueContent from '@/components/pages/ProductsCatalogueConten
 export const metadata: Metadata = {
   title: 'Products',
   description:
-    'ZeeShad Desk and internal delivery frameworks—labelled by commercial status.',
+    'ZeeShad Desk, Z-ERP, and Z-POS from ZeeShad.',
   alternates: { canonical: '/products' },
   openGraph: {
     title: 'Products | ZeeShad',
     description:
-      'ZeeShad Desk and internal delivery frameworks—labelled by commercial status.',
+      'ZeeShad Desk, Z-ERP, and Z-POS from ZeeShad.',
     url: '/products',
   },
 };
