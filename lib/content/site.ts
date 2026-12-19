@@ -245,7 +245,7 @@ export const HEADER_COMPANY_LINKS = [
 ] as const;
 
 export const HEADER_CTAS = {
-  secondary: { label: 'See how it works', href: '/approach' },
+  secondary: { label: 'See Our Case Studies', href: '/case-studies' },
   primary: { label: 'Hire Us', href: '/contact' },
 } as const;
 

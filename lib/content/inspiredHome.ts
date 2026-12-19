@@ -103,21 +103,21 @@ export const INSPIRED_SERVICES = {
   items: [
     {
       title: 'Digital Marketing',
-      body: 'Campaigns and channels that bring in visibility, enquiries, and booked work.',
+      body: 'As a results-driven digital marketing agency, we help your business gain visibility and drive targeted traffic.',
       href: '/services/digital-marketing',
       image: `${UP}/2025/10/digital-mark-img.png`,
     },
     {
-      title: 'Business Solutions',
-      body: 'Websites, apps, and custom software built around how the business actually works.',
-      href: '/services/digital-solutions',
+      title: 'Website Development',
+      body: 'We deliver scalable and robust website development services tailored to your business goals.',
+      href: '/services/website-development',
       image: `${UP}/2025/10/web-development-img.webp`,
     },
     {
-      title: 'Business Consultancy',
-      body: 'Standalone advisory on scope, priorities, and the next step before any build or campaign starts.',
-      href: '/services/business-consultancy',
-      image: '/images/ai/handshake.jpg',
+      title: 'Mobile App Development',
+      body: 'Our mobile applications are optimized for flawless performance and superior user experiences.',
+      href: '/services/mobile-app-development',
+      image: `${UP}/2025/10/mobile-app-dev.webp`,
     },
   ],
 } as const;

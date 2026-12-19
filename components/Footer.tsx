@@ -10,7 +10,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { COMPANY, NAV_PRIMARY, SITE_VERSION } from '@/lib/content/site';
+import { COMPANY, NAV_PRIMARY } from '@/lib/content/site';
 
 export default function Footer() {
   const pathname = usePathname();
@@ -139,7 +139,7 @@ export default function Footer() {
           }}
         >
           <Typography sx={{ fontSize: '0.85rem' }}>
-            © {currentYear} {COMPANY.legalName}. All rights reserved. · v{SITE_VERSION}
+            © {currentYear} {COMPANY.legalName}. All rights reserved.
           </Typography>
           <Typography sx={{ fontSize: '0.85rem' }}>{COMPANY.incorporationNote}</Typography>
         </Box>

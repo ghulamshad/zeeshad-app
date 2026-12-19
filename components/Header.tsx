@@ -287,8 +287,6 @@ export default function Header() {
               <Button
                 component={Link}
                 href={HEADER_CTAS.secondary.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 size="small"
                 variant="outlined"
                 endIcon={<NorthEast sx={{ fontSize: 14 }} />}
@@ -685,8 +683,6 @@ export default function Header() {
           <Button
             component={Link}
             href={HEADER_CTAS.secondary.href}
-            target="_blank"
-            rel="noopener noreferrer"
             variant="outlined"
             fullWidth
             onClick={() => setMobileOpen(false)}
