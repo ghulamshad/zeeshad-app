@@ -36,7 +36,7 @@ export default function CaseStudiesContent() {
 
         <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
           <Typography variant="h2" component="h2" sx={{ mb: 3, fontSize: '1.5rem' }}>
-            Published case studies
+            Sample case studies
           </Typography>
           {PUBLISHED_CASE_STUDIES.length === 0 ? (
             <Box
@@ -49,11 +49,9 @@ export default function CaseStudiesContent() {
                 mb: 6,
               }}
             >
-              <Typography sx={{ fontWeight: 700, mb: 1 }}>None published yet</Typography>
+              <Typography sx={{ fontWeight: 700, mb: 1 }}>No sample studies yet</Typography>
               <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>
-                Approved client case studies will appear here when clients permit publication. We do
-                not invent names, logos, quotes, or results. Until then, use the delivery approach
-                below to evaluate how we work.
+                Dummy case studies will appear here when they are added.
               </Typography>
             </Box>
           ) : (

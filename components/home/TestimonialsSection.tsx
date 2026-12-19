@@ -15,7 +15,7 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <Box component="section" sx={{ pt: { xs: 8, md: '100px' }, pb: { xs: 8, md: 10 }, bgcolor: WS.white, position: 'relative', overflow: 'hidden', fontFamily: WS.fontBody }}>
+    <Box component="section" id="testimonials" sx={{ pt: { xs: 8, md: '100px' }, pb: { xs: 8, md: 10 }, bgcolor: WS.white, position: 'relative', overflow: 'hidden', fontFamily: WS.fontBody }}>
       <Box aria-hidden component="img" src={ASSETS.testimonialGlow} alt="" sx={{ position: 'absolute', left: -120, top: 0, width: { xs: 280, md: 460 }, opacity: 0.5, pointerEvents: 'none' }} />
       <Box aria-hidden sx={{ position: 'absolute', right: -30, bottom: 60, width: 200, height: 200, opacity: 0.4, display: { xs: 'none', md: 'block' } }}>
         <Image src={ASSETS.testimonialRound} alt="" fill unoptimized style={{ objectFit: 'contain' }} />
@@ -35,6 +35,18 @@ export default function TestimonialsSection() {
                 </Box>
               </Typography>
               <Typography sx={wsBodySx}>{INSPIRED_TESTIMONIALS.body}</Typography>
+              <Typography
+                role="note"
+                sx={{
+                  mt: 1.5,
+                  fontFamily: WS.fontBody,
+                  fontSize: '13px',
+                  lineHeight: 1.5,
+                  color: WS.slate,
+                }}
+              >
+                Dummy testimonials for demo use.
+              </Typography>
             </Box>
           </Reveal>
           <Box sx={{ display: 'flex', gap: 0.75, flexShrink: 0 }}>

@@ -2,24 +2,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'www.webskitters.com',
-        pathname: '/wp-content/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'assets.goodfirms.co',
-        pathname: '/**',
-      },
-    ],
-  },
   async redirects() {
     return [
       { source: '/company', destination: '/about', permanent: true },
       { source: '/privacy-policy', destination: '/privacy', permanent: true },
+      { source: '/services/one-channel', destination: '/services', permanent: true },
+      { source: '/services/combined-channels', destination: '/services', permanent: true },
+      { source: '/services/full-handoff', destination: '/services', permanent: true },
     ];
   },
   async headers() {

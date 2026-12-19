@@ -3,7 +3,8 @@ import AnnouncementBar from '@/components/AnnouncementBar';
 import Header from '@/components/Header';
 import HomeHero from '@/components/home/HomeHero';
 import Footer from '@/components/Footer';
-import { HOME_META, SERVICE_TIERS } from '@/lib/content/marketing';
+import { HOME_META } from '@/lib/content/marketing';
+import { SERVICE_GROUPS } from '@/lib/content/serviceCatalog';
 import { COMPANY } from '@/lib/content/site';
 import { INSPIRED_FAQ } from '@/lib/content/inspiredHome';
 
@@ -61,7 +62,7 @@ export default function Home() {
     name: COMPANY.legalName,
     legalName: COMPANY.legalName,
     url: canonicalUrl,
-    logo: `${canonicalUrl}/header-logo.png`,
+    logo: `${canonicalUrl}/logo.png`,
     description: COMPANY.homePositioning,
     address: {
       '@type': 'PostalAddress',
@@ -80,13 +81,13 @@ export default function Home() {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'ZeeShad marketing services',
-      itemListElement: SERVICE_TIERS.map((tier) => ({
+      name: 'ZeeShad services',
+      itemListElement: SERVICE_GROUPS.map((group) => ({
         '@type': 'Offer' as const,
         itemOffered: {
           '@type': 'Service' as const,
-          name: tier.title,
-          description: tier.homeBlurb,
+          name: group.title,
+          description: group.body,
         },
       })),
     },
@@ -140,10 +141,8 @@ export default function Home() {
       <AiTechSection />
       {/* 6 Case studies */}
       <StoriesSection />
-      {/* 7 Testimonials — hidden, still on the page */}
-      <div hidden>
-        <TestimonialsSection />
-      </div>
+      {/* 7 Testimonials */}
+      <TestimonialsSection />
       {/* 8 ROI */}
       <DeliveryCompareSection />
       {/* 9 CEO */}

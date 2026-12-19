@@ -38,7 +38,7 @@ export const WHERE_WE_WORK = {
 } as const;
 
 export const HOME_META = {
-  title: 'BEST Software Solutions & Digital Marketing Agency in US',
+  title: '2027 BEST Digital Marketing & Solutions Provding Agency in US',
   description:
     'ZeeShad runs your ads, social, email and SEO and reports every Friday on what came in. One written scope, one account lead, month to month.',
 } as const;
@@ -132,11 +132,11 @@ export const SERVICE_TIERS = [
 ] as const;
 
 export const SERVICES_OVERVIEW = {
-  hero: 'Software, web design, branding, SEO, and digital marketing.',
-  body: `${POSITIONING} Marketing can be handed over in three ways. What changes the price is how much of it you hand over. The scope, the account lead, the Friday note, and the month-to-month terms stay the same.`,
-  metaTitle: 'Software, Design, and Marketing Services | ZeeShad',
+  hero: 'Digital marketing, digital solutions, and business consultancy.',
+  body: `${POSITIONING} Start with digital marketing, digital solutions, or standalone business consultancy. Each service has its own page, a written scope, and a clear next step.`,
+  metaTitle: 'Digital Marketing, Digital Solutions, and Consultancy | ZeeShad',
   metaDescription:
-    'Software solutions, web design, branding, SEO, and digital marketing for businesses in the US and worldwide. Marketing scoped in writing, priced per channel, month to month.',
+    'Digital marketing, website and app development, custom software, and business consultancy for businesses in the US and worldwide.',
   priceNote: 'Prices assume $499 per channel. Confirm the figure; it appears on every service page.',
 } as const;
 
@@ -561,15 +561,15 @@ export const RESOURCES_PAGE = {
   items: [
     {
       type: 'Case study' as const,
-      title: 'Vibe Metal: 25 to 35 calls a day on $1,500 a month',
+      title: 'Sample Client A: retail website rebuild',
       summary:
-        "How a US fabricator's Google Ads account was rebuilt around the searches that end in a phone call, with the tracking, the targets and the weekly changes.",
+        'Dummy case study. Placeholder summary of a sample storefront redesign, catalog cleanup, and enquiry flow.',
     },
     {
       type: 'Case study' as const,
-      title: 'Ascent Innovations: 46 qualified B2B leads on $1,600',
+      title: 'Sample Client C: B2B lead campaign',
       summary:
-        'Why fewer, later-stage searches beat broad ones for a Microsoft Dynamics partner, and how qualified was defined and counted.',
+        'Dummy case study. Placeholder summary of a sample search campaign, landing page, and weekly lead report.',
     },
     {
       type: 'Guide' as const,
@@ -594,7 +594,7 @@ export const RESOURCES_PAGE = {
       summary: 'Who it is for, and the terms: scope first, month to month, your accounts stay yours.',
     },
   ],
-  note: 'Case studies need written client permission before publishing. The Dr Shahrukh Memon and Lantis accounts follow in month two.',
+  note: 'Case studies on this page are dummy placeholders for layout. They are not real client results.',
 } as const;
 
 export const PRIVACY_PAGE = {

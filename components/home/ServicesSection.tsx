@@ -236,7 +236,7 @@ export default function ServicesSection() {
             >
               {INSPIRED_SERVICES.items.map((item, i) => (
                 <Box
-                  key={item.image}
+                  key={item.title}
                   sx={{
                     position: 'absolute',
                     inset: 0,

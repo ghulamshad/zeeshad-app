@@ -62,12 +62,12 @@ export default function Footer() {
                 textDecoration: 'none',
               }}
             >
-              <Box sx={{ position: 'relative', width: { xs: 148, md: 168 }, height: { xs: 50, md: 56 } }}>
+              <Box sx={{ position: 'relative', width: { xs: 64, md: 72 }, height: { xs: 50, md: 56 } }}>
                 <Image
-                  src="/footer-logo.png"
+                  src="/logo.png"
                   alt="ZeeShad"
                   fill
-                  sizes="168px"
+                  sizes="72px"
                   style={{ objectFit: 'contain', objectPosition: 'left center' }}
                 />
               </Box>

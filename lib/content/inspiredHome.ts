@@ -1,11 +1,5 @@
-/**
- * Homepage mirrored from webskitters.com (design + assets),
- * with ZeeShad branding swaps where specified.
- */
-
-const WS = 'https://www.webskitters.com/wp-content';
-const TH = `${WS}/themes/webskitters/images`;
-const UP = `${WS}/uploads`;
+const TH = '/images/theme';
+const UP = '/images/uploads';
 
 export const ASSETS = {
   heroGrid: `${TH}/home-banner-grid.webp`,
@@ -74,7 +68,7 @@ export const INSPIRED_HERO = {
   h1Words: ['Software', 'Websites', 'Marketing'],
   body: 'Creating innovative, high-impact web-design and digital solutions that accelerate growth and redefine your business online',
   cta: { label: 'Schedule a Call', href: '/contact' },
-  videoSrc: 'https://codieshub.com/videos/hero.webm',
+  videoSrc: '/videos/hero.mp4',
 } as const;
 
 export const INSPIRED_STATS = {
@@ -109,21 +103,21 @@ export const INSPIRED_SERVICES = {
   items: [
     {
       title: 'Digital Marketing',
-      body: 'As a results-driven digital marketing agency, we help your business gain visibility and drive targeted traffic.',
-      href: '/services',
+      body: 'Campaigns and channels that bring in visibility, enquiries, and booked work.',
+      href: '/services/digital-marketing',
       image: `${UP}/2025/10/digital-mark-img.png`,
     },
     {
-      title: 'Website Development',
-      body: 'We deliver scalable and robust website development services tailored to your business goals.',
-      href: '/services',
+      title: 'Business Solutions',
+      body: 'Websites, apps, and custom software built around how the business actually works.',
+      href: '/services/digital-solutions',
       image: `${UP}/2025/10/web-development-img.webp`,
     },
     {
-      title: 'Mobile App Development',
-      body: 'Our mobile applications are optimized for flawless performance and superior user experiences.',
-      href: '/services',
-      image: `${UP}/2025/10/mobile-app-dev.webp`,
+      title: 'Business Consultancy',
+      body: 'Standalone advisory on scope, priorities, and the next step before any build or campaign starts.',
+      href: '/services/business-consultancy',
+      image: '/images/ai/handshake.jpg',
     },
   ],
 } as const;
@@ -140,22 +134,6 @@ export const INSPIRED_CLIENTS = {
     { src: '/images/clients/vppss.webp', alt: 'Vigilant Pro Private Security Services' },
     { src: '/images/clients/ame-electrical.png', alt: 'AME Electrical' },
     { src: '/images/clients/ascent365.png', alt: 'Ascent Innovations' },
-    { src: `${UP}/2026/05/Group-1707492159.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/newlogosmaller-1.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/SRX-Logo-1.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/Group-1707492160.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/tmp88viuzep-1.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/client-logo10-2.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/client-logo14-2.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/esteemed-client-img2.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/esteemed-client-img4.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/esteemed-client-img6.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/esteemed-client-img8.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/Lumion-1.png`, alt: 'Client logo' },
-    { src: `${UP}/2025/11/new-logo1.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/mainLogo-1.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/headerlogo1-1.png`, alt: 'Client logo' },
-    { src: `${UP}/2026/05/Asset2-1.png`, alt: 'Client logo' },
   ],
 } as const;
 
@@ -177,79 +155,39 @@ export const INSPIRED_AI = {
 export const INSPIRED_CASES = {
   eyebrow: 'case studies',
   title: 'Dive into Our Remarkable Portfolio',
-  cta: { label: 'View All Case Studies', href: '/resources' },
+  cta: { label: 'View All Case Studies', href: '/case-studies' },
   items: [
     {
-      title: "Driving Brand's Growth with a Powerful Web & Mobile Presence",
-      image: `${UP}/2026/02/studio11thumbnail-1024x562.png`,
+      title: 'Sample project: Retail website rebuild',
+      image: '/images/webdevelopment.png',
     },
     {
-      title: 'Data-Driven Local SEO Solved Low Footfall, Boosting Bangalore Salon Visits by 55%',
-      image: `${UP}/2025/11/ganesh-2.jpg`,
+      title: 'Sample project: Mobile booking app',
+      image: '/images/MobileApp.png',
     },
     {
-      title: 'Australia-Based Business Experienced High-Intent Traffic Through PPC for E-Commerce',
-      image: `${UP}/2026/01/fimage-1024x443.jpg`,
+      title: 'Sample project: Paid social campaign',
+      image: '/images/FacebookAds.png',
     },
     {
-      title: 'A Dynamic Pay-Per-Click Marketing Campaign for a UK-based Waste Management Company',
-      image: `${UP}/2025/12/dnewcase-1024x443.jpg`,
+      title: 'Sample project: Brand studio refresh',
+      image: '/images/brand/studio-desk.jpg',
     },
     {
-      title: 'A High-Performance Fashion PPC Strategy Crafted By ZeeShad',
-      image: `${UP}/2025/11/image-869.png`,
+      title: 'Sample project: Operations dashboard',
+      image: '/images/brand/systems-modules.jpg',
     },
     {
-      title: 'Revolutionizing Mental Healthcare Through Seamless Digital Transformation',
-      image: `${UP}/2025/11/mishaa.jpg`,
+      title: 'Sample project: AI support assistant',
+      image: '/images/ai/ai-work.jpg',
     },
     {
-      title: 'Embrace the Extraordinary Automotive Website Design for Mercedes with ZeeShad',
-      image: `${UP}/2025/11/Mercedes-1024x564.jpg`,
+      title: 'Sample project: Service business landing pages',
+      image: '/images/slide-1.png',
     },
     {
-      title: "Elevating LuvLap's Ecommerce Presence With Strategic Shopify Development",
-      image: `${UP}/2025/11/LuvLap-1-1024x564.jpg`,
-    },
-    {
-      title: 'Revamping Liori Diamonds: Elevating E-commerce Success with Shopify',
-      image: `${UP}/2025/11/liori-diamond-banner-bg-e1751439433629-1024x468.jpg`,
-    },
-    {
-      title: 'Elevating Golf Precision With An Innovative Mobile App Experience',
-      image: `${UP}/2025/10/Radgolf-list-page-image-1-1024x818.jpg`,
-    },
-    {
-      title: 'Crafting A Dynamic Digital Platform To Boost Sales For An FMCG Brand',
-      image: `${UP}/2025/11/alocozy-1.jpg`,
-    },
-    {
-      title: 'Maximizing Real Estate Leads with Cost-Effective PPC Strategies',
-      image: `${UP}/2025/11/burj-banner-bg-1024x427.webp`,
-    },
-    {
-      title: 'Fueling Fundraising Success With Data-driven, High-impact SEO Tactics',
-      image: `${UP}/2025/11/mid.jpg`,
-    },
-    {
-      title: 'Boosting Organic Growth for a Pet Brand with Smart SEO Strategies',
-      image: `${UP}/2025/11/dogistry-bnr-mobile-1.webp`,
-    },
-    {
-      title: "Strategic Website Revamp Empowering FazWaz's Real Estate Visions",
-      image: `${UP}/2025/10/farwaz-case-studies-banner-bg.jpg-1-1024x427.jpeg`,
-    },
-    {
-      title: 'Boosting Online Sales for a Fashion Brand with Smart PPC Campaigns',
-      image: `${UP}/2025/10/bloom-bnnr-img-1-1024x427.webp`,
-    },
-    {
-      title: "Swing, Score, Scale: BlueTees Golf's Mobile App Journey with ZeeShad",
-      image: `${UP}/2025/10/about-blue-tees-golf-img-1.jpg`,
-    },
-    {
-      title: "Elevating Rad Golf's Mobile App: A Success Story by ZeeShad",
-      image: `${UP}/2025/10/Radgolf-list-page-image-1-1024x818.jpg`,
+      title: 'Sample project: Clinic appointment flow',
+      image: '/images/slide-2.png',
     },
   ],
 } as const;
@@ -257,79 +195,43 @@ export const INSPIRED_CASES = {
 export const INSPIRED_TESTIMONIALS = {
   eyebrow: 'Client Testimonials',
   title: 'What Our Client Say About ZeeShad',
-  body: 'We go beyond maintaining operations we empower businesses with data, insights, and best practices to stay ahead in an ever-evolving digital landscape.',
+  body: 'Sample quotes for layout and review. Names, roles, and results are dummy placeholders, not real client feedback.',
   items: [
     {
-      quote: 'ZeeShad boosted traffic, engagement, and sales with a user-friendly, appealing website design.',
-      name: 'Pinki Patel',
-      role: 'President, Vasanti Cosmetics',
-      image: `${UP}/2025/10/Pinki-Patel.webp`,
+      quote: 'This is placeholder quote text for a dummy retail website testimonial.',
+      name: 'Sample Client A',
+      role: 'Retail, dummy account',
+      image: '/images/ai/customer.jpg',
     },
     {
-      quote: 'Their focus on data security and client privacy was paramount throughout the project.',
-      name: 'Ilaria Russo',
-      role: 'Director, Unigestion',
-      image: `${UP}/2025/10/Ilaria-Russo.webp`,
+      quote: 'This is placeholder quote text for a dummy clinic booking testimonial.',
+      name: 'Sample Client B',
+      role: 'Healthcare, dummy account',
+      image: '/images/ai/avatar-2.jpg',
     },
     {
-      quote: 'They knew their stuff, and it was refreshing to be involved with such a good company.',
-      name: 'Kel Dickson',
-      role: 'Owner, The Big Giraffe',
-      image: `${UP}/2025/10/Kel-Dickson.webp`,
+      quote: 'This is placeholder quote text for a dummy B2B campaign testimonial.',
+      name: 'Sample Client C',
+      role: 'B2B services, dummy account',
+      image: '/images/ai/avatar-3.jpg',
     },
     {
-      quote: 'The final result is elegant, professional, and exactly what I envisioned. I highly recommend them!',
-      name: 'Arjun Vijeth',
-      role: 'Peak Performance Coach',
-      image: `${UP}/2025/10/Arjun-Vijeth.jpg`,
+      quote: 'This is placeholder quote text for a dummy operations dashboard testimonial.',
+      name: 'Sample Client D',
+      role: 'Operations, dummy account',
+      image: '/images/ai/customer.jpg',
     },
     {
-      quote: 'Their industry expertise, hands-on approach, and dedication to excellence set them apart.',
-      name: 'Andrew Ranck',
-      role: 'IT Developer, Professional Staffing Careers',
-      image: `${UP}/2025/10/Andrew-Ranck.webp`,
+      quote: 'This is placeholder quote text for a dummy mobile app testimonial.',
+      name: 'Sample Client E',
+      role: 'Mobile product, dummy account',
+      image: '/images/ai/avatar-2.jpg',
     },
     {
-      quote: 'ZeeShad delivered everything we requested, remaining accommodating across the entire project.',
-      name: 'Wondwossen Gebreyes',
-      role: 'Founder, One Health Global Alliance',
-      image: `${UP}/2025/10/Wondwossen-Gebreyes.webp`,
-    },
-    {
-      quote: 'They got work done quickly and efficiently. The team adhered to weekly deadlines and was responsive to needs.',
-      name: 'Uri Burger',
-      role: 'Managing Partner, SRA Screening',
-      image: `${UP}/2025/10/Uri-Webskitters-Client.jpg`,
-    },
-    {
-      quote: 'The team did well, and I was very pleased with how fast and efficient they were.',
-      name: 'Biju Pandit',
-      role: 'Owner, Abrohn Creative',
-      image: `${UP}/2025/10/Biju-Pandit.jpeg`,
-    },
-    {
-      quote: "The quality of ZeeShad's work was top-notch. ZeeShad ensured every detail met the client's expectations.",
-      name: 'Stathis Konstantinidis',
-      role: 'CEO, 5opm',
-      image: `${UP}/2025/10/Stathis-Konstantinidis.jpeg`,
-    },
-    {
-      quote: "Thanks to ZeeShad's team, our conversion rate doubled within a week of launching the new site.",
-      name: 'Sarah Liu',
-      role: 'CMO, TOPL ltd',
-      image: `${UP}/2025/10/Sarah-Liu.jpeg`,
-    },
-    {
-      quote: 'Their response time was a perfect 10/10, and they were consistently available whenever we needed.',
-      name: 'Malcolm Riley',
-      role: 'Founder & CEO, The Golfers App',
-      image: `${UP}/2025/10/Malcolm-Riley.webp`,
-    },
-    {
-      quote: 'ZeeShad successfully completed design and build, migrated data, and delivered a fully functional backend.',
-      name: 'Adam Hiner',
-      role: 'Owner, Acrolove',
-      image: `${UP}/2025/10/Adam-Hiner.webp`,
+      quote: 'This is placeholder quote text for a dummy brand refresh testimonial.',
+      name: 'Sample Client F',
+      role: 'Brand studio, dummy account',
+      image: '/images/ai/avatar-3.jpg',
     },
   ],
 } as const;
@@ -428,10 +330,10 @@ export const INSPIRED_CONTACT = {
   title: "Let's Build Something Extraordinary Together!",
   body: 'Get a wide range of expert services from web development, software solutions, and digital strategies that drive measurable business growth.',
   stats: [
-    { value: '30+', label: 'In house Experts', icon: `${UP}/2025/10/house-exprticon.svg` },
-    { value: '25+', label: 'Awards Across the Globe', icon: `${UP}/2025/10/awardicon.svg` },
-    { value: '35+', label: 'Customers Worldwide', icon: `${UP}/2025/10/worldwideicon.svg` },
-    { value: '4500+', label: '5 Star Reviews', icon: `${UP}/2025/10/revw-icon.svg` },
+    { value: '25+', label: 'Clients Worldwide', icon: `${UP}/2025/10/worldwideicon.svg` },
+    { value: '+10', label: 'Professionals', icon: `${UP}/2025/10/house-exprticon.svg` },
+    { value: '98%', label: 'Retention Rate', icon: `${UP}/2025/10/awardicon.svg` },
+    { value: '+40', label: 'Projects Executed', icon: `${UP}/2025/10/revw-icon.svg` },
   ],
   note: "What's Next? Our Consultants will reply back to you within 7 hours or less",
   ready: "Ready to get started? Share your goals, and we'll help you design the right digital path.",

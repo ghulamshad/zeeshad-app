@@ -26,7 +26,7 @@ import {
   HEADER_CTAS,
   HEADER_NAV,
 } from '@/lib/content/site';
-import { SERVICE_TIERS } from '@/lib/content/marketing';
+import { SERVICE_GROUPS } from '@/lib/content/serviceCatalog';
 
 type MegaId = 'services' | 'company';
 
@@ -201,16 +201,16 @@ export default function Header() {
               <Box
                 sx={{
                   position: 'relative',
-                  width: { xs: 132, sm: 152, lg: 168 },
+                  width: { xs: 56, sm: 64, lg: 72 },
                   height: { xs: 44, sm: 50, lg: 56 },
                 }}
               >
                 <Image
-                  src="/header-logo.png"
+                  src="/logo.png"
                   alt="ZeeShad"
                   fill
                   priority
-                  sizes="168px"
+                  sizes="72px"
                   style={{ objectFit: 'contain', objectPosition: 'left center' }}
                 />
               </Box>
@@ -350,12 +350,9 @@ export default function Header() {
                 gap: 2,
               }}
             >
-              {SERVICE_TIERS.map((tier, i) => (
+              {SERVICE_GROUPS.map((group, i) => (
                 <Box
-                  key={tier.slug}
-                  component={Link}
-                  href={tier.href}
-                  onClick={() => setOpenMega(null)}
+                  key={group.slug}
                   sx={{
                     display: 'flex',
                     flexDirection: 'column',
@@ -363,14 +360,7 @@ export default function Header() {
                     borderRadius: 2,
                     bgcolor: '#fff',
                     border: '1px solid #E8E8E8',
-                    textDecoration: 'none',
-                    color: 'inherit',
                     minHeight: 220,
-                    transition: 'border-color 0.15s, box-shadow 0.15s',
-                    '&:hover': {
-                      borderColor: 'primary.light',
-                      boxShadow: '0 8px 24px rgba(36,87,245,0.08)',
-                    },
                   }}
                 >
                   <Typography
@@ -384,15 +374,45 @@ export default function Header() {
                   >
                     SERVICE {String(i + 1).padStart(2, '0')}_
                   </Typography>
-                  <Typography sx={{ fontWeight: 800, color: '#0E251D', mb: 1, fontSize: '1.05rem' }}>
-                    {tier.title}
+                  <Box
+                    component={Link}
+                    href={group.href}
+                    onClick={() => setOpenMega(null)}
+                    sx={{
+                      fontWeight: 800,
+                      color: '#0E251D',
+                      mb: 1,
+                      fontSize: '1.05rem',
+                      textDecoration: 'none',
+                      '&:hover': { color: 'primary.main' },
+                    }}
+                  >
+                    {group.title}
+                  </Box>
+                  <Typography sx={{ color: '#505050', fontSize: '0.875rem', lineHeight: 1.6, mb: group.children.length ? 1.5 : 0 }}>
+                    {group.body}
                   </Typography>
-                  <Typography sx={{ color: '#505050', fontSize: '0.875rem', lineHeight: 1.6, flexGrow: 1 }}>
-                    {tier.homeBlurb}
-                  </Typography>
-                  <Typography sx={{ color: 'text.secondary', fontSize: '0.75rem', mt: 2, lineHeight: 1.5 }}>
-                    {tier.fee}
-                  </Typography>
+                  {group.children.length > 0 && (
+                    <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexDirection: 'column', gap: 0.6 }}>
+                      {group.children.map((child) => (
+                        <Box component="li" key={child.slug}>
+                          <Box
+                            component={Link}
+                            href={child.href}
+                            onClick={() => setOpenMega(null)}
+                            sx={{
+                              color: '#505050',
+                              fontSize: '0.85rem',
+                              textDecoration: 'none',
+                              '&:hover': { color: 'primary.main' },
+                            }}
+                          >
+                            {child.title}
+                          </Box>
+                        </Box>
+                      ))}
+                    </Box>
+                  )}
                 </Box>
               ))}
               <Box
@@ -568,12 +588,12 @@ export default function Header() {
         sx={{ display: { lg: 'none' } }}
       >
         <Box sx={{ p: 2.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Box sx={{ position: 'relative', width: 140, height: 46 }}>
+          <Box sx={{ position: 'relative', width: 64, height: 50 }}>
             <Image
-              src="/header-logo.png"
+              src="/logo.png"
               alt="ZeeShad"
               fill
-              sizes="140px"
+              sizes="64px"
               style={{ objectFit: 'contain', objectPosition: 'left center' }}
             />
           </Box>
@@ -621,16 +641,31 @@ export default function Header() {
               {item.mega === 'services' && (
                 <Collapse in={mobileExpand === 'services'}>
                   <List disablePadding sx={{ pl: 1, pb: 1 }}>
-                    {SERVICE_TIERS.map((p) => (
-                      <ListItemButton
-                        key={p.slug}
-                        component={Link}
-                        href={p.href}
-                        onClick={() => setMobileOpen(false)}
-                        sx={{ borderRadius: 1.5 }}
-                      >
-                        <ListItemText primary={p.title} primaryTypographyProps={{ fontSize: '0.9rem' }} />
-                      </ListItemButton>
+                    {SERVICE_GROUPS.map((group) => (
+                      <Box key={group.slug} sx={{ mb: 0.5 }}>
+                        <ListItemButton
+                          component={Link}
+                          href={group.href}
+                          onClick={() => setMobileOpen(false)}
+                          sx={{ borderRadius: 1.5 }}
+                        >
+                          <ListItemText
+                            primary={group.title}
+                            primaryTypographyProps={{ fontSize: '0.9rem', fontWeight: 700 }}
+                          />
+                        </ListItemButton>
+                        {group.children.map((child) => (
+                          <ListItemButton
+                            key={child.slug}
+                            component={Link}
+                            href={child.href}
+                            onClick={() => setMobileOpen(false)}
+                            sx={{ borderRadius: 1.5, pl: 4 }}
+                          >
+                            <ListItemText primary={child.title} primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                          </ListItemButton>
+                        ))}
+                      </Box>
                     ))}
                     <ListItemButton
                       component={Link}

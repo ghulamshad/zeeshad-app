@@ -5,7 +5,8 @@ import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
 import MarketingClosing from '@/components/pages/MarketingClosing';
-import { SCOPING_CTA, SERVICE_TIERS, SERVICES_OVERVIEW } from '@/lib/content/marketing';
+import { SCOPING_CTA, SERVICES_OVERVIEW } from '@/lib/content/marketing';
+import { SERVICE_GROUPS } from '@/lib/content/serviceCatalog';
 
 const cardSx = {
   p: 3,
@@ -54,22 +55,30 @@ export default function ServicesOverviewContent() {
               mb: 5,
             }}
           >
-            {SERVICE_TIERS.map((tier) => (
-              <Box key={tier.slug} sx={cardSx}>
-                <Typography sx={{ fontWeight: 700, mb: 1.5, fontSize: '1.15rem' }}>{tier.title}</Typography>
+            {SERVICE_GROUPS.map((group) => (
+              <Box key={group.slug} sx={cardSx}>
+                <Typography sx={{ fontWeight: 700, mb: 1.5, fontSize: '1.15rem' }}>{group.title}</Typography>
                 <Typography sx={{ color: 'text.secondary', mb: 2, lineHeight: 1.65, flexGrow: 1 }}>
-                  {tier.homeBlurb}
+                  {group.body}
                 </Typography>
-                <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem', mb: 0.5 }}>
-                  Best for: {tier.bestFor}
-                </Typography>
-                <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem', mb: 0.5 }}>
-                  Channels: {tier.channels}
-                </Typography>
-                <Typography sx={{ fontWeight: 600, mb: 2.5 }}>{tier.fee}</Typography>
+                {group.children.length > 0 && (
+                  <Box component="ul" sx={{ m: 0, mb: 2.5, pl: 2.25, color: 'text.secondary' }}>
+                    {group.children.map((child) => (
+                      <Box component="li" key={child.slug} sx={{ mb: 0.75 }}>
+                        <Box
+                          component={Link}
+                          href={child.href}
+                          sx={{ color: 'inherit', textDecoration: 'none', '&:hover': { color: 'primary.main' } }}
+                        >
+                          {child.title}
+                        </Box>
+                      </Box>
+                    ))}
+                  </Box>
+                )}
                 <Button
                   component={Link}
-                  href={tier.href}
+                  href={group.href}
                   variant="outlined"
                   endIcon={<ArrowForward />}
                   sx={{ alignSelf: 'flex-start' }}

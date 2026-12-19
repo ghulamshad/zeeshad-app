@@ -68,16 +68,16 @@ export default function HomeHero() {
 
   return (
     <Box component="section" className="zs-home-hero" sx={{ position: 'relative', bgcolor: '#050A18', overflow: 'hidden' }}>
-      <Box sx={{ position: 'relative', minHeight: { xs: 'auto', md: 'min(92vh, 900px)' }, overflow: 'hidden' }}>
-        {/* Half-screen hero video */}
+      <Box sx={{ position: 'relative', minHeight: { xs: 640, sm: 700, md: 'min(92vh, 900px)' }, overflow: 'hidden' }}>
+        {/* Hero video */}
         <Box
           sx={{
-            position: { xs: 'relative', md: 'absolute' },
-            inset: { md: 0 },
+            position: 'absolute',
+            inset: 0,
             width: { xs: '100%', md: '62%' },
-            left: { md: 'auto' },
-            right: { md: 0 },
-            minHeight: { xs: 280, sm: 360, md: '100%' },
+            left: { xs: 0, md: 'auto' },
+            right: 0,
+            minHeight: '100%',
             zIndex: 0,
             clipPath: { xs: 'none', md: 'polygon(14% 0, 100% 0, 100% 100%, 0 100%)' },
             overflow: 'hidden',
@@ -90,7 +90,7 @@ export default function HomeHero() {
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              width: { xs: '177.78%', md: '140%' },
+              width: { xs: '100%', md: '140%' },
               height: { xs: '100%', md: '140%' },
               minWidth: '100%',
               minHeight: '100%',
@@ -115,28 +115,39 @@ export default function HomeHero() {
               onLoadedMetadata={(e) => applyPlaybackRate(e.currentTarget)}
               onCanPlay={(e) => applyPlaybackRate(e.currentTarget)}
               onPlay={(e) => applyPlaybackRate(e.currentTarget)}
-            />
+            >
+              <source src={INSPIRED_HERO.videoSrc} type="video/mp4" />
+            </video>
           </Box>
         </Box>
 
         {/* Decorative layers */}
-        <Box aria-hidden sx={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none', display: { xs: 'none', md: 'block' } }}>
-          <Box sx={{ position: 'absolute', inset: 0, backgroundImage: `url(${ASSETS.heroGrid})`, backgroundSize: 'cover', opacity: 0.35, maskImage: 'linear-gradient(90deg,#000 30%,transparent 72%)' }} />
-          <Box sx={{ position: 'absolute', left: 0, top: 0, width: '58%', height: '100%', backgroundImage: `url(${ASSETS.heroHalf})`, backgroundSize: 'cover', backgroundPosition: 'left center', opacity: 0.9 }} />
-          <Box sx={{ position: 'absolute', left: '35%', top: '10%', width: 420, height: 280, backgroundImage: `url(${ASSETS.heroGlow})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', opacity: 0.55 }} />
-          <Box sx={{ position: 'absolute', left: 0, top: 0, right: '40%', height: 70, backgroundImage: `url(${ASSETS.heroTopGrad})`, backgroundSize: 'cover', opacity: 0.8 }} />
-          <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg, #050A18 0%, #050A18 40%, rgba(5,10,24,0.88) 52%, rgba(5,10,24,0.35) 68%, transparent 82%)' }} />
+        <Box aria-hidden sx={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none' }}>
+          <Box sx={{ position: 'absolute', inset: 0, backgroundImage: `url(${ASSETS.heroGrid})`, backgroundSize: 'cover', opacity: { xs: 0.22, md: 0.35 }, maskImage: { xs: 'linear-gradient(180deg,transparent 0%,#000 55%)', md: 'linear-gradient(90deg,#000 30%,transparent 72%)' } }} />
+          <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', left: 0, top: 0, width: '58%', height: '100%', backgroundImage: `url(${ASSETS.heroHalf})`, backgroundSize: 'cover', backgroundPosition: 'left center', opacity: 0.9 }} />
+          <Box sx={{ position: 'absolute', left: { xs: '10%', md: '35%' }, top: { xs: '8%', md: '10%' }, width: { xs: 240, md: 420 }, height: { xs: 160, md: 280 }, backgroundImage: `url(${ASSETS.heroGlow})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', opacity: { xs: 0.35, md: 0.55 } }} />
+          <Box sx={{ position: 'absolute', left: 0, top: 0, right: { xs: 0, md: '40%' }, height: 70, backgroundImage: `url(${ASSETS.heroTopGrad})`, backgroundSize: 'cover', opacity: 0.8 }} />
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              background: {
+                xs: 'linear-gradient(180deg, rgba(5,10,24,0.18) 0%, rgba(5,10,24,0.38) 28%, rgba(5,10,24,0.82) 58%, #050A18 78%, #050A18 100%)',
+                md: 'linear-gradient(105deg, #050A18 0%, #050A18 40%, rgba(5,10,24,0.88) 52%, rgba(5,10,24,0.35) 68%, transparent 82%)',
+              },
+            }}
+          />
         </Box>
 
         {/* Copy */}
         <Box
           sx={{
-            position: { xs: 'relative', md: 'absolute' },
-            inset: { md: 0 },
+            position: 'absolute',
+            inset: 0,
             zIndex: 2,
             display: 'flex',
-            alignItems: 'center',
-            bgcolor: { xs: '#050A18', md: 'transparent' },
+            alignItems: { xs: 'flex-end', md: 'center' },
+            bgcolor: 'transparent',
             pt: { xs: 5, md: 0 },
             pb: { xs: 5, md: 0 },
           }}

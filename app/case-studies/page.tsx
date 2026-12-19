@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import CaseStudiesContent from '@/components/pages/CaseStudiesContent';
 
 export const metadata: Metadata = {
-  title: 'Delivery Approach',
+  title: 'Case Studies',
   description:
-    'How ZeeShad delivers software engagements: written scope, milestones, ownership, and handover. Case studies published when clients approve.',
+    'Sample ZeeShad case studies for layout and review. Names, quotes, and results on this page are dummy placeholders.',
   alternates: { canonical: '/case-studies' },
   openGraph: {
-    title: 'Delivery Approach | ZeeShad',
+    title: 'Case Studies | ZeeShad',
     description:
-      'How ZeeShad delivers software engagements. Case studies published when clients approve.',
+      'Sample ZeeShad case studies for layout and review. Names, quotes, and results are dummy placeholders.',
     url: '/case-studies',
   },
 };

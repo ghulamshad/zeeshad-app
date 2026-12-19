@@ -39,9 +39,9 @@ export const HOME_HERO = {
 } as const;
 
 export const HOME_HERO_TAGS = [
-  { label: 'One channel', href: '/services/one-channel' },
-  { label: 'Combined channels', href: '/services/combined-channels' },
-  { label: 'Full handoff', href: '/services/full-handoff' },
+  { label: 'Digital Marketing', href: '/services/digital-marketing' },
+  { label: 'Digital Solutions', href: '/services/digital-solutions' },
+  { label: 'Business Consultancy', href: '/services/business-consultancy' },
   { label: 'See the process', href: '/approach' },
 ] as const;
 
@@ -288,8 +288,8 @@ export const ENTERPRISE_PAGE = {
 } as const;
 
 export const CASE_STUDIES_INTRO = {
-  headline: 'Delivery you can evaluate—without invented proof.',
-  body: `${POSITIONING} Approved case studies are published here when clients permit it. Until then, this page shows how we deliver, so you can judge the approach.`,
+  headline: 'Sample case studies for layout and review.',
+  body: `${POSITIONING} The studies on this page are dummy placeholders. Names, quotes, and results are not real client work.`,
 } as const;
 
 /** Live proof from ZeeShad_Website.pdf (named accounts with spend attached). */
@@ -310,24 +310,21 @@ export const PROOF_RECOGNITIONS = [
 
 export const PROOF_TESTIMONIALS = [
   {
-    quote:
-      'Vibe Metal runs Google Ads with us on $1,500 a month of ad spend: 25 to 35 inbound calls a day and 5 to 8 qualified quote requests a day.',
-    name: 'Vibe Metal',
-    role: 'US metal supply and fabrication',
-    result: 'Under $10 per qualified lead',
+    quote: 'This is placeholder quote text for a dummy retail website testimonial.',
+    name: 'Sample Client A',
+    role: 'Retail, dummy account',
+    result: 'Sample result placeholder',
   },
   {
-    quote:
-      'Ascent Innovations: $1,600 of Google Ads spend over three months produced 46 qualified leads for a Microsoft Dynamics partner.',
-    name: 'Ascent Innovations',
-    role: 'B2B software',
-    result: 'About $35 per qualified lead',
+    quote: 'This is placeholder quote text for a dummy B2B campaign testimonial.',
+    name: 'Sample Client C',
+    role: 'B2B services, dummy account',
+    result: 'Sample result placeholder',
   },
   {
-    quote:
-      'Dr Shahrukh Memon clinic: PKR 25,000 Meta Ads spend produced 150+ WhatsApp conversations and 50+ qualified patients booked.',
-    name: 'Dr Shahrukh Memon',
-    role: 'Aesthetic clinic',
-    result: 'About PKR 500 per patient',
+    quote: 'This is placeholder quote text for a dummy clinic booking testimonial.',
+    name: 'Sample Client B',
+    role: 'Healthcare, dummy account',
+    result: 'Sample result placeholder',
   },
 ] as const;
