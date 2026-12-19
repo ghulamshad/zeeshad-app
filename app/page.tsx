@@ -149,12 +149,11 @@ export default function Home() {
       <SecuritySection />
       {/* 10 Tech */}
       <TechCapabilitiesSection />
-      {/* 11 Global Presence — removed */}
-      {/* 12 FAQ */}
+      {/* 11 FAQ */}
       <Faq />
-      {/* 13 Contact CTA */}
+      {/* 12 Contact CTA */}
       <DiscoverySection />
-      {/* 14 removed */}
+      {/* 13 removed */}
       <Footer />
     </main>
   );

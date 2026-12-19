@@ -68,7 +68,7 @@ export const INSPIRED_HERO = {
   h1Words: ['Software', 'Websites', 'Marketing'],
   body: 'Creating innovative, high-impact web-design and digital solutions that accelerate growth and redefine your business online',
   cta: { label: 'Schedule a Call', href: '/contact' },
-  videoSrc: '/videos/hero.mp4',
+  videoSrc: '/videos/hero-showreel.mp4',
 } as const;
 
 export const INSPIRED_STATS = {
