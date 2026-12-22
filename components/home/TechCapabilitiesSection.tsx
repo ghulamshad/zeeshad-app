@@ -48,7 +48,7 @@ export default function TechCapabilitiesSection() {
               <Box sx={{ position: 'relative', width: 48, height: 48, mx: 'auto', mb: 1.25 }}>
                 <Image src={item.icon} alt={item.name} fill unoptimized style={{ objectFit: 'contain' }} />
               </Box>
-              <Typography sx={{ fontFamily: WS.fontBody, fontWeight: 600, fontSize: '13px', color: WS.ink }}>{item.name}</Typography>
+              <Typography sx={{ fontFamily: WS.fontBody, fontWeight: 600, fontSize: { xs: '12px', sm: '13px' }, color: WS.ink, lineHeight: 1.3, wordBreak: 'break-word' }}>{item.name}</Typography>
             </Box>
           ))}
         </Box>

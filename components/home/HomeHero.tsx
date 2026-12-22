@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { NorthEast, KeyboardArrowDown } from '@mui/icons-material';
 import { ASSETS, INSPIRED_HERO } from '@/lib/content/inspiredHome';
 
-const PLAYBACK_RATE = 2;
+const PLAYBACK_RATE = 1;
 
 function applyPlaybackRate(video: HTMLVideoElement) {
   if (video.playbackRate !== PLAYBACK_RATE) {
@@ -68,7 +68,7 @@ export default function HomeHero() {
 
   return (
     <Box component="section" className="zs-home-hero" sx={{ position: 'relative', bgcolor: '#050A18', overflow: 'hidden' }}>
-      <Box sx={{ position: 'relative', minHeight: { xs: 640, sm: 700, md: 'min(92vh, 900px)' }, overflow: 'hidden' }}>
+      <Box sx={{ position: 'relative', minHeight: { xs: 'min(640px, calc(100svh - 106px))', sm: 700, md: 'min(92vh, 900px)' }, overflow: 'hidden' }}>
         {/* Hero video */}
         <Box
           sx={{
@@ -159,7 +159,7 @@ export default function HomeHero() {
                 sx={{
                   fontFamily: 'var(--font-manrope), Manrope, sans-serif',
                   fontWeight: 800,
-                  fontSize: { xs: '2rem', sm: '2.55rem', md: '3.15rem' },
+                  fontSize: { xs: '1.7rem', sm: '2.55rem', md: '3.15rem' },
                   letterSpacing: '-0.035em',
                   lineHeight: 1.08,
                   color: '#fff',
@@ -172,8 +172,8 @@ export default function HomeHero() {
                   sx={{
                     color: '#2457F5',
                     display: 'inline-block',
-                    minWidth: '9.5ch',
-                    whiteSpace: 'nowrap',
+                    minWidth: { xs: 0, sm: '9.5ch' },
+                    whiteSpace: { xs: 'normal', sm: 'nowrap' },
                   }}
                 >
                   {typedWord}
@@ -209,6 +209,7 @@ export default function HomeHero() {
                 sx={{
                   px: 3,
                   py: 1.45,
+                  width: { xs: '100%', sm: 'auto' },
                   borderRadius: 999,
                   fontWeight: 700,
                   textTransform: 'none',

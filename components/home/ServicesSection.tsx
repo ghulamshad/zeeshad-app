@@ -140,7 +140,7 @@ export default function ServicesSection() {
                           position: 'relative',
                           display: 'inline-block',
                           mt: '-8px',
-                          mr: '28px',
+                          mr: { xs: '12px', md: '28px' },
                           flexShrink: 0,
                           '&::before': {
                             content: 'counter(service-counter) ". "',
@@ -189,7 +189,7 @@ export default function ServicesSection() {
                         </Box>
                         <Box
                           sx={{
-                            maxHeight: isActive ? 80 : 0,
+                            maxHeight: isActive ? { xs: 168, md: 80 } : 0,
                             overflow: 'hidden',
                             opacity: isActive ? 1 : 0,
                             transition: 'max-height 0.3s ease, opacity 0.2s ease',
@@ -202,7 +202,7 @@ export default function ServicesSection() {
                               lineHeight: '24px',
                               color: WS.white,
                               maxWidth: 465,
-                              pr: 6,
+                              pr: { xs: 0, md: 6 },
                             }}
                           >
                             {item.body}

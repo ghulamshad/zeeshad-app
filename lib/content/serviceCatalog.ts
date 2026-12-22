@@ -28,7 +28,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     heroBody:
       'Social, content, email, performance, and paid search planned as one marketing system. Each channel has a clear job, a written scope, and reporting you can read.',
     image: `${UP}/2025/10/digital-mark-img.png`,
-    metaTitle: 'Digital Marketing Services | ZeeShad',
+    metaTitle: 'Digital Marketing Services',
     metaDescription:
       'Social media, content, email, performance, and pay-per-click advertising for businesses that need visibility, enquiries, and booked work.',
     points: [
@@ -47,7 +47,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'We plan the calendar, write and design the posts, publish on the agreed channels, and run paid social when the scope includes ads. You approve the plan and see what went live.',
         image: `${UP}/2025/10/digital-mark-img.png`,
-        metaTitle: 'Social Media Marketing | ZeeShad',
+        metaTitle: 'Social Media Marketing',
         metaDescription:
           'Social media planning, content, publishing, and paid social for businesses that need a consistent presence and clearer enquiries.',
         points: [
@@ -66,7 +66,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'We write and structure content for the website, campaigns, and follow-up. Each piece has a job: rank, educate, or move a lead to the next step.',
         image: '/images/brand/studio-desk.jpg',
-        metaTitle: 'Content Marketing | ZeeShad',
+        metaTitle: 'Content Marketing',
         metaDescription:
           'Website copy, articles, and campaign content written to explain the offer, support search, and help sales conversations.',
         points: [
@@ -85,7 +85,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'We set up the list, write the sequence, and send campaigns that match the offer. New enquiries get a follow-up path instead of sitting in an inbox.',
         image: '/images/ai/customer.jpg',
-        metaTitle: 'Email Marketing | ZeeShad',
+        metaTitle: 'Email Marketing',
         metaDescription:
           'Email sequences and campaigns that follow up leads, support launches, and keep customers informed.',
         points: [
@@ -103,8 +103,8 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Paid campaigns judged on the number that matters.',
         heroBody:
           'Performance marketing here means ads, landing paths, and tracking set up against a target such as cost per lead or booked jobs. We review the numbers and change what is not working.',
-        image: '/images/FacebookAds.png',
-        metaTitle: 'Performance Marketing | ZeeShad',
+        image: '/images/brand/hero-atmosphere.jpg',
+        metaTitle: 'Performance Marketing',
         metaDescription:
           'Performance marketing with paid campaigns, tracking, and weekly adjustments against leads, bookings, and cost.',
         points: [
@@ -123,7 +123,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'We build search and paid campaigns around the queries that match the offer, send that traffic to a matching page, and report spend, clicks, and leads.',
         image: '/images/FacebookAds.png',
-        metaTitle: 'Pay Per Click Advertising | ZeeShad',
+        metaTitle: 'Pay Per Click Advertising',
         metaDescription:
           'Pay-per-click advertising for search and paid campaigns, with matching landing pages and reporting on spend and leads.',
         points: [
@@ -143,8 +143,8 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     hero: 'Digital solutions built around the way the business works.',
     heroBody:
       'Websites, mobile apps, and custom software scoped in writing, built in milestones, and handed over with the accounts and files in your name.',
-    image: `${UP}/2025/10/web-development-img.webp`,
-    metaTitle: 'Digital Solutions | ZeeShad',
+    image: '/images/brand/hero-atmosphere.jpg',
+    metaTitle: 'Digital Solutions',
     metaDescription:
       'Website development, mobile app development, and custom software solutions scoped around how the business actually works.',
     points: [
@@ -163,7 +163,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'We design and build business websites with clear pages, mobile layouts, and a contact path. The site is set up so your team can update the content that changes.',
         image: `${UP}/2025/10/web-development-img.webp`,
-        metaTitle: 'Website Development | ZeeShad',
+        metaTitle: 'Website Development',
         metaDescription:
           'Business website development with clear pages, mobile layouts, and a simple path for visitors to enquire.',
         points: [
@@ -182,7 +182,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'We plan the first release around the core tasks, design the screens, and build an app your users can actually complete those tasks in. Later features wait until the first version is in use.',
         image: `${UP}/2025/10/mobile-app-dev.webp`,
-        metaTitle: 'Mobile App Development | ZeeShad',
+        metaTitle: 'Mobile App Development',
         metaDescription:
           'Mobile app development for customer and staff apps, scoped to the first release and built in reviewable milestones.',
         points: [
@@ -201,7 +201,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         heroBody:
           'When spreadsheets and generic tools slow the work down, we scope a custom system: the data, the roles, the screens, and the handover. You review working software at each milestone.',
         image: '/images/brand/systems-modules.jpg',
-        metaTitle: 'Custom Software Solutions | ZeeShad',
+        metaTitle: 'Custom Software Solutions',
         metaDescription:
           'Custom software solutions and internal tools scoped around the business process, delivered in milestones with a clear handover.',
         points: [
@@ -222,7 +222,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     heroBody:
       'A standalone advisory engagement for scope, priorities, and the next step. Use it when the business needs a clear plan before hiring a build or a marketing team.',
     image: '/images/ai/handshake.jpg',
-    metaTitle: 'Business Consultancy | ZeeShad',
+    metaTitle: 'Business Consultancy',
     metaDescription:
       'Standalone business consultancy on scope, priorities, and the next step before a website, software, or marketing engagement starts.',
     points: [

@@ -15,9 +15,9 @@ export const COMPANY = {
   legalName: 'ZeeShad (Private) Limited',
   shortName: 'ZeeShad',
   email: 'info@zeeshad.com',
-  phoneDisplay: '+92 304 0058323',
-  phoneTel: '+923040058323',
-  whatsappUrl: 'https://wa.me/923040058323',
+  phoneDisplay: '+1 (718) 650-8588',
+  phoneTel: '+17186508588',
+  whatsappUrl: 'https://wa.me/17186508588',
   addressLines: [
     'D-17 Ground Floor, Gulistan Society',
     'Quaidabad, Karachi, Pakistan',
@@ -222,7 +222,7 @@ export const NAV_PRIMARY = [
   { href: '/approach', label: 'Approach' },
   { href: '/why-zeeshad', label: 'Why ZeeShad' },
   { href: '/about', label: 'About' },
-  { href: '/resources', label: 'Resources' },
+  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 
@@ -232,14 +232,14 @@ export const HEADER_NAV = [
   { id: 'services', label: 'Services', href: '/services', mega: null },
   { id: 'products', label: 'Products', href: '/products', mega: null },
   { id: 'case-studies', label: 'Case Studies', href: '/#portfolio', mega: null },
-  { id: 'blog', label: 'Blog', href: '/resources', mega: null },
+  { id: 'blog', label: 'Blog', href: '/blog', mega: null },
 ] as const;
 
 export const HEADER_COMPANY_LINKS = [
   { href: '/about', title: 'About ZeeShad', desc: 'Software, web design, branding, SEO, and digital marketing' },
   { href: '/approach', title: 'Approach', desc: 'Scope, setup, execute, report' },
   { href: '/why-zeeshad', title: 'Why ZeeShad', desc: 'The option between hiring and an agency' },
-  { href: '/resources', title: 'Resources', desc: 'Guides, case studies and news' },
+  { href: '/blog', title: 'Blog', desc: 'Notes on marketing, websites, and software' },
   { href: '/privacy', title: 'Privacy', desc: 'What the site collects and why' },
   { href: '/contact', title: 'Contact', desc: 'Book a scoping call' },
 ] as const;

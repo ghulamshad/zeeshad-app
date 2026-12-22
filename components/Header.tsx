@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -14,22 +14,29 @@ import {
   ListItemButton,
   ListItemText,
   Stack,
+  Collapse,
+  Typography,
 } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Close, NorthEast } from '@mui/icons-material';
+import { Menu, Close, NorthEast, KeyboardArrowDown, ExpandMore } from '@mui/icons-material';
 import { HEADER_CTAS, HEADER_NAV } from '@/lib/content/site';
+import { SERVICE_GROUPS } from '@/lib/content/serviceCatalog';
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const closeTimer = useRef<number | null>(null);
 
   useEffect(() => {
     setMobileOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
   }, [pathname]);
 
-  // Clear sticky MUI/devtools scroll locks so the homepage never freezes.
   useEffect(() => {
     const unlock = () => {
       if (document.body.style.overflow === 'hidden' && !mobileOpen) {
@@ -42,6 +49,14 @@ export default function Header() {
     return () => window.clearTimeout(t);
   }, [pathname, mobileOpen]);
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setServicesOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const isActive = useCallback(
     (href: string) => {
       if (href.startsWith('/#')) return pathname === '/';
@@ -50,6 +65,16 @@ export default function Header() {
     },
     [pathname]
   );
+
+  const openServices = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServices = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setServicesOpen(false), 140);
+  };
 
   const discoveryCta = (
     <Button
@@ -77,6 +102,26 @@ export default function Header() {
     </Button>
   );
 
+  const navLinkSx = (active: boolean) =>
+    ({
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 0.35,
+      textDecoration: 'none',
+      textTransform: 'uppercase',
+      fontWeight: 600,
+      fontSize: '0.875rem',
+      letterSpacing: '0.02em',
+      color: active ? 'primary.main' : '#505050',
+      py: 1,
+      border: 0,
+      bgcolor: 'transparent',
+      cursor: 'pointer',
+      fontFamily: 'inherit',
+      transition: 'color 0.15s',
+      '&:hover': { color: 'primary.main' },
+    }) as const;
+
   return (
     <>
       <AppBar
@@ -89,9 +134,10 @@ export default function Header() {
           backdropFilter: 'blur(12px)',
           color: '#4B5565',
           borderBottom: '1px solid rgba(227,231,239,0.9)',
+          overflow: 'visible',
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth="lg" sx={{ overflow: 'visible' }}>
           <Toolbar
             disableGutters
             sx={{
@@ -99,6 +145,7 @@ export default function Header() {
               py: { xs: 1.5, lg: 0 },
               gap: 2,
               justifyContent: 'space-between',
+              overflow: 'visible',
             }}
           >
             <Box
@@ -141,7 +188,7 @@ export default function Header() {
             <Box
               component="nav"
               aria-label="Primary"
-              sx={{ display: { xs: 'none', lg: 'block' }, flexGrow: 1 }}
+              sx={{ display: { xs: 'none', lg: 'block' }, flexGrow: 1, overflow: 'visible' }}
             >
               <Box
                 component="ul"
@@ -157,25 +204,39 @@ export default function Header() {
               >
                 {HEADER_NAV.map((item) => {
                   const active = isActive(item.href);
+                  if (item.id === 'services') {
+                    return (
+                      <Box
+                        component="li"
+                        key={item.id}
+                        sx={{ listStyle: 'none', position: 'relative' }}
+                        onMouseEnter={openServices}
+                        onMouseLeave={scheduleCloseServices}
+                      >
+                        <Box
+                          component={Link}
+                          href={item.href}
+                          aria-expanded={servicesOpen}
+                          aria-haspopup="true"
+                          aria-controls="services-mega-menu"
+                          onFocus={openServices}
+                          sx={navLinkSx(active || servicesOpen)}
+                        >
+                          {item.label}
+                          <KeyboardArrowDown
+                            sx={{
+                              fontSize: 18,
+                              transform: servicesOpen ? 'rotate(180deg)' : 'none',
+                              transition: 'transform 0.15s',
+                            }}
+                          />
+                        </Box>
+                      </Box>
+                    );
+                  }
                   return (
                     <Box component="li" key={item.id} sx={{ listStyle: 'none' }}>
-                      <Box
-                        component={Link}
-                        href={item.href}
-                        sx={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          textDecoration: 'none',
-                          textTransform: 'uppercase',
-                          fontWeight: 600,
-                          fontSize: '0.875rem',
-                          letterSpacing: '0.02em',
-                          color: active ? 'primary.main' : '#505050',
-                          py: 1,
-                          transition: 'color 0.15s',
-                          '&:hover': { color: 'primary.main' },
-                        }}
-                      >
+                      <Box component={Link} href={item.href} sx={navLinkSx(active)}>
                         {item.label}
                       </Box>
                     </Box>
@@ -229,6 +290,116 @@ export default function Header() {
             </IconButton>
           </Toolbar>
         </Container>
+
+        <Box
+            id="services-mega-menu"
+            hidden={!servicesOpen}
+            onMouseEnter={openServices}
+            onMouseLeave={scheduleCloseServices}
+            sx={{
+              display: { xs: 'none', lg: servicesOpen ? 'block' : 'none' },
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: '100%',
+              bgcolor: '#FFFFFF',
+              borderBottom: '1px solid #E3E7EF',
+              boxShadow: '0 18px 40px rgba(11,19,36,0.08)',
+            }}
+          >
+            <Container maxWidth="lg" sx={{ py: 3.5 }}>
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: '1.2fr 1fr 0.9fr 0.95fr',
+                  gap: 3,
+                  alignItems: 'stretch',
+                }}
+              >
+                {SERVICE_GROUPS.map((group) => (
+                  <Box key={group.slug}>
+                    <Box
+                      component={Link}
+                      href={group.href}
+                      sx={{
+                        display: 'inline-block',
+                        mb: 1.5,
+                        color: '#FF5900',
+                        fontWeight: 800,
+                        fontSize: '0.78rem',
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        textDecoration: 'none',
+                        '&:hover': { color: '#2457F5' },
+                      }}
+                    >
+                      {group.title}
+                    </Box>
+                    {group.children.length > 0 ? (
+                      <Stack spacing={0.85}>
+                        {group.children.map((child) => (
+                          <Box
+                            key={child.slug}
+                            component={Link}
+                            href={child.href}
+                            sx={{
+                              color: '#0B1324',
+                              textDecoration: 'none',
+                              fontSize: '0.92rem',
+                              fontWeight: 600,
+                              lineHeight: 1.4,
+                              '&:hover': { color: '#2457F5' },
+                            }}
+                          >
+                            {child.title}
+                          </Box>
+                        ))}
+                      </Stack>
+                    ) : (
+                      <Typography sx={{ color: '#4B5565', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: 220 }}>
+                        {group.body}
+                      </Typography>
+                    )}
+                  </Box>
+                ))}
+                <Box
+                  sx={{
+                    bgcolor: '#0B1324',
+                    color: '#fff',
+                    borderRadius: 3,
+                    p: 2.5,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    minHeight: 180,
+                  }}
+                >
+                  <Box>
+                    <Typography sx={{ fontWeight: 800, fontSize: '1.05rem', mb: 1, color: '#fff' }}>
+                      Let&apos;s discuss your project
+                    </Typography>
+                    <Typography sx={{ color: 'rgba(255,255,255,0.72)', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                      Tell us the service you need. We reply with a written next step.
+                    </Typography>
+                  </Box>
+                  <Button
+                    component={Link}
+                    href="/contact"
+                    variant="contained"
+                    endIcon={<NorthEast sx={{ fontSize: 14 }} />}
+                    sx={{
+                      mt: 2,
+                      alignSelf: 'flex-start',
+                      bgcolor: '#2457F5',
+                      '&:hover': { bgcolor: '#FF5900' },
+                    }}
+                  >
+                    Hire Us
+                  </Button>
+                </Box>
+              </Box>
+            </Container>
+          </Box>
       </AppBar>
 
       <Drawer
@@ -238,12 +409,10 @@ export default function Header() {
         onClose={() => setMobileOpen(false)}
         ModalProps={{
           keepMounted: true,
-          // Prevent MUI from leaving body { overflow: hidden } after close —
-          // that freezes the whole homepage so sections never scroll into view.
           disableScrollLock: true,
         }}
         PaperProps={{
-          sx: { width: { xs: 320, sm: 360 }, bgcolor: '#F5F5F5' },
+          sx: { width: { xs: 'min(320px, 100%)', sm: 360 }, maxWidth: '100%', bgcolor: '#F5F5F5' },
         }}
         sx={{ display: { lg: 'none' } }}
       >
@@ -268,25 +437,114 @@ export default function Header() {
           </IconButton>
         </Box>
         <List component="nav" aria-label="Mobile navigation" sx={{ px: 1.5 }}>
-          {HEADER_NAV.map((item) => (
-            <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
-              <ListItemButton
-                component={Link}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                sx={{ borderRadius: 2 }}
-              >
-                <ListItemText
-                  primary={item.label}
-                  primaryTypographyProps={{
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    fontSize: '0.85rem',
-                  }}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
+          {HEADER_NAV.map((item) => {
+            if (item.id === 'services') {
+              return (
+                <Box key={item.id} sx={{ mb: 0.5 }}>
+                  <ListItem disablePadding>
+                    <ListItemButton
+                      onClick={() => setMobileServicesOpen((open) => !open)}
+                      aria-expanded={mobileServicesOpen}
+                      sx={{ borderRadius: 2 }}
+                    >
+                      <ListItemText
+                        primary={item.label}
+                        primaryTypographyProps={{
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          fontSize: '0.85rem',
+                        }}
+                      />
+                      <ExpandMore
+                        sx={{
+                          transform: mobileServicesOpen ? 'rotate(180deg)' : 'none',
+                          transition: 'transform 0.15s',
+                        }}
+                      />
+                    </ListItemButton>
+                  </ListItem>
+                  <Collapse in={mobileServicesOpen} timeout="auto" unmountOnExit>
+                    <Box sx={{ pl: 1.5, pr: 1, pb: 1 }}>
+                      <Box
+                        component={Link}
+                        href="/services"
+                        onClick={() => setMobileOpen(false)}
+                        sx={{
+                          display: 'block',
+                          py: 0.85,
+                          color: '#2457F5',
+                          fontWeight: 700,
+                          fontSize: '0.82rem',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        All services
+                      </Box>
+                      {SERVICE_GROUPS.map((group) => (
+                        <Box key={group.slug} sx={{ mb: 1.25 }}>
+                          <Box
+                            component={Link}
+                            href={group.href}
+                            onClick={() => setMobileOpen(false)}
+                            sx={{
+                              display: 'block',
+                              py: 0.6,
+                              color: '#FF5900',
+                              fontWeight: 800,
+                              fontSize: '0.75rem',
+                              letterSpacing: '0.06em',
+                              textTransform: 'uppercase',
+                              textDecoration: 'none',
+                            }}
+                          >
+                            {group.title}
+                          </Box>
+                          {group.children.map((child) => (
+                            <Box
+                              key={child.slug}
+                              component={Link}
+                              href={child.href}
+                              onClick={() => setMobileOpen(false)}
+                              sx={{
+                                display: 'block',
+                                py: 0.55,
+                                pl: 0.5,
+                                color: '#0B1324',
+                                fontWeight: 600,
+                                fontSize: '0.88rem',
+                                textDecoration: 'none',
+                              }}
+                            >
+                              {child.title}
+                            </Box>
+                          ))}
+                        </Box>
+                      ))}
+                    </Box>
+                  </Collapse>
+                </Box>
+              );
+            }
+            return (
+              <ListItem key={item.id} disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton
+                  component={Link}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  sx={{ borderRadius: 2 }}
+                >
+                  <ListItemText
+                    primary={item.label}
+                    primaryTypographyProps={{
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      fontSize: '0.85rem',
+                    }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            );
+          })}
         </List>
         <Stack spacing={1.25} sx={{ p: 2.5 }}>
           <Button

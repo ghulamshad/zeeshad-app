@@ -12,7 +12,9 @@ import { WS, wsCommonBtnSx, wsH2LightSx, wsToptitleSx } from '@/lib/wsDesign';
 export default function StoriesSection() {
   const scroller = useRef<HTMLDivElement>(null);
   const scrollBy = (dir: -1 | 1) => {
-    scroller.current?.scrollBy({ left: dir * 400, behavior: 'smooth' });
+    const card = scroller.current?.firstElementChild as HTMLElement | undefined;
+    const amount = (card?.offsetWidth ?? 320) + 20;
+    scroller.current?.scrollBy({ left: dir * amount, behavior: 'smooth' });
   };
 
   return (

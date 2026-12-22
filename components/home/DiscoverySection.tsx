@@ -62,7 +62,7 @@ export default function DiscoverySection() {
                 </Typography>
               </Box>
 
-              <Box sx={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: { xs: 3, md: 3.5 } }}>
+              <Box sx={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: { xs: 2.5, md: 3.5 } }}>
                 {INSPIRED_CONTACT.stats.map((s) => (
                   <Box key={s.label} sx={{ display: 'flex', gap: 1.75, alignItems: 'flex-start' }}>
                     <Box sx={{ position: 'relative', width: { xs: 44, md: 52 }, height: { xs: 44, md: 52 }, flexShrink: 0, mt: 0.25, filter: 'brightness(0) invert(1)' }}>

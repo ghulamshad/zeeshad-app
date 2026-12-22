@@ -58,8 +58,8 @@ export default function Faq() {
             }}
           />
         </Box>
-        <Box sx={{ maxHeight: open ? 260 : 0, overflow: 'hidden', transition: 'max-height 0.28s ease' }}>
-          <Typography sx={{ fontFamily: WS.fontBody, color: WS.slate, lineHeight: 1.75, pt: 1.5, pb: 0.5, pr: 4, fontSize: '16px' }}>
+        <Box sx={{ maxHeight: open ? { xs: 480, md: 280 } : 0, overflow: 'hidden', transition: 'max-height 0.28s ease' }}>
+          <Typography sx={{ fontFamily: WS.fontBody, color: WS.slate, lineHeight: 1.75, pt: 1.5, pb: 0.5, pr: { xs: 0, md: 4 }, fontSize: '16px' }}>
             {item.a}
           </Typography>
         </Box>

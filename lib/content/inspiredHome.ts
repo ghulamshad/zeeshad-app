@@ -52,7 +52,7 @@ export const INSPIRED_NAV = [
   { id: 'services', label: 'Services', href: '/services' },
   { id: 'solutions', label: 'Solutions', href: '/approach' },
   { id: 'case-studies', label: 'Case Studies', href: '/#portfolio' },
-  { id: 'blog', label: 'Blog', href: '/resources' },
+  { id: 'blog', label: 'Blog', href: '/blog' },
 ] as const;
 
 export const INSPIRED_NAV_CTA = { label: 'Hire Us', href: '/contact' } as const;

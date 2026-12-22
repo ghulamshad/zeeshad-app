@@ -6,6 +6,7 @@ import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
 import MarketingClosing from '@/components/pages/MarketingClosing';
 import { ABOUT_PAGE, HQ, SCOPING_CTA } from '@/lib/content/marketing';
+import { COMPANY } from '@/lib/content/site';
 
 const cardSx = {
   p: 3,
@@ -98,7 +99,7 @@ export default function AboutMarketingContent() {
                 </Box>
               </Typography>
               <Typography sx={{ color: 'text.secondary' }}>
-                <Box component={Link} href={`tel:${HQ.phone.replace(/\s/g, '')}`} sx={{ color: 'primary.main' }}>
+                <Box component={Link} href={`tel:${COMPANY.phoneTel}`} sx={{ color: 'primary.main' }}>
                   {HQ.phone}
                 </Box>
               </Typography>

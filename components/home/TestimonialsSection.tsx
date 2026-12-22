@@ -11,7 +11,9 @@ import { WS, wsBodySx, wsH2Sx, wsToptitleSx } from '@/lib/wsDesign';
 export default function TestimonialsSection() {
   const scroller = useRef<HTMLDivElement>(null);
   const scrollBy = (dir: -1 | 1) => {
-    scroller.current?.scrollBy({ left: dir * 490, behavior: 'smooth' });
+    const card = scroller.current?.firstElementChild as HTMLElement | undefined;
+    const amount = card?.offsetWidth ?? 320;
+    scroller.current?.scrollBy({ left: dir * amount, behavior: 'smooth' });
   };
 
   return (
@@ -85,7 +87,7 @@ export default function TestimonialsSection() {
               key={t.name}
               sx={{
                 flex: '0 0 auto',
-                width: { xs: '88%', sm: 460, md: 490 },
+                width: { xs: '100%', sm: 460, md: 490 },
                 scrollSnapAlign: 'start',
                 px: { xs: 1, md: '14px' },
                 py: '30px',
@@ -97,7 +99,7 @@ export default function TestimonialsSection() {
                 sx={{
                   m: 0,
                   position: 'relative',
-                  p: { xs: '22px 22px 90px', md: '26px 30px 110px' },
+                  p: { xs: '20px 18px 108px', md: '26px 30px 110px' },
                   borderRadius: '20px',
                   bgcolor: WS.white,
                   boxShadow: '0 10px 18px rgba(54,116,185,0.18)',
@@ -110,7 +112,7 @@ export default function TestimonialsSection() {
                   sx={{
                     position: 'relative',
                     zIndex: 1,
-                    pr: { xs: '100px', md: '240px' },
+                    pr: { xs: 0, md: '240px' },
                     height: { md: 280 },
                     display: 'flex',
                     flexDirection: 'column',
@@ -175,10 +177,10 @@ export default function TestimonialsSection() {
                 <Box
                   sx={{
                     position: 'absolute',
-                    bottom: { xs: -36, md: -49 },
-                    right: { xs: -70, md: -95 },
-                    width: { xs: 220, md: 328 },
-                    height: { xs: 220, md: 328 },
+                    bottom: { xs: -28, md: -49 },
+                    right: { xs: -24, md: -95 },
+                    width: { xs: 112, md: 328 },
+                    height: { xs: 112, md: 328 },
                     borderRadius: '50%',
                     overflow: 'hidden',
                     zIndex: 2,

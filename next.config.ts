@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: '/services/combined-channels', destination: '/services', permanent: true },
       { source: '/services/full-handoff', destination: '/services', permanent: true },
       { source: '/solutions', destination: '/products', permanent: true },
+      { source: '/resources', destination: '/blog', permanent: true },
     ];
   },
   async headers() {

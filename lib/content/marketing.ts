@@ -27,7 +27,7 @@ export const HQ = {
   legalName: 'ZeeShad (Private) Limited',
   blurb: POSITIONING,
   address: 'D-17 Ground Floor, Gulistan Society, Quaidabad, Karachi, Pakistan',
-  phone: '+92 304 0058323',
+  phone: '+1 (718) 650-8588',
   email: 'info@zeeshad.com',
   site: 'zeeshad.com',
 } as const;
@@ -132,13 +132,38 @@ export const SERVICE_TIERS = [
 ] as const;
 
 export const SERVICES_OVERVIEW = {
-  hero: 'Digital marketing, digital solutions, and business consultancy.',
-  body: `${POSITIONING} Start with digital marketing, digital solutions, or standalone business consultancy. Each service has its own page, a written scope, and a clear next step.`,
-  metaTitle: 'Digital Marketing, Digital Solutions, and Consultancy | ZeeShad',
+  hero: 'Comprehensive Digital Marketing and Solutions for Your Business',
+  body: 'We offer complete digital solutions to help businesses grow, scale, and succeed online. Our services include digital marketing, website development, mobile app development, custom software, and business consultancy. From building websites and apps to improving visibility and driving targeted traffic, we focus on strategies tailored to your goals. Whether you are a startup or an established brand, we provide reliable and scalable digital solutions that help you stand out.',
+  metaTitle: 'Digital Marketing, Digital Solutions, and Consultancy Services',
   metaDescription:
     'Digital marketing, website and app development, custom software, and business consultancy for businesses in the US and worldwide.',
+  whyTitle: 'Why choose services from ZeeShad?',
+  whyBody:
+    'Services give businesses an edge over the competition. Outsourced digital work improves efficiency and builds trust with customers and clients. Each engagement can be tailored to the goals you actually need to hit.',
+  contactTitle: 'Have a project in mind? Feel free to contact us and say hello.',
+  contactBody:
+    'We are happy to answer questions and help you decide which of our services best fit your needs.',
   priceNote: 'Prices assume $499 per channel. Confirm the figure; it appears on every service page.',
 } as const;
+
+export const SERVICE_CARD_COPY: Record<string, string> = {
+  'website-development':
+    'We create fast, modern, and user-friendly websites tailored to your business needs, ensuring a strong online presence and smooth performance.',
+  'mobile-app-development':
+    'From idea to launch, we build sleek, secure, and scalable mobile apps designed for a seamless user experience.',
+  'custom-software-solutions':
+    'Custom software solutions built to improve workflows, automate processes, and help your business operate smarter and more efficiently.',
+  'social-media-marketing':
+    'Boost your brand with engaging social media strategies that increase followers, build trust, and drive meaningful customer interactions.',
+  'content-marketing':
+    'Increase visibility and reach more customers with content that explains the offer, supports search, and helps long-term online growth.',
+  'digital-marketing':
+    'Campaigns across social, content, email, performance, and paid search, planned as one system with a written scope and reporting you can read.',
+  'digital-solutions':
+    'Websites, mobile apps, and custom software scoped in writing, built in milestones, and handed over with the accounts and files in your name.',
+  'business-consultancy':
+    'Standalone advisory on scope, priorities, and the next step before any build or campaign starts.',
+};
 
 export const ONE_CHANNEL_PAGE = {
   whyTitle: 'The fastest way to find out if we are worth it',

@@ -73,7 +73,7 @@ export default function Home() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+92-304-0058323',
+      telephone: '+1-718-650-8588',
       email: COMPANY.email,
       contactType: 'sales',
       areaServed: 'US',
