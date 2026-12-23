@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Reveal } from '@/components/Motion';
 import { ASSETS, INSPIRED_CASES } from '@/lib/content/inspiredHome';
+import { PUBLISHED_CASE_STUDIES } from '@/lib/content/caseStudies';
 import { WS, wsCommonBtnSx, wsH2LightSx, wsToptitleSx } from '@/lib/wsDesign';
 
 export default function StoriesSection() {
@@ -79,10 +80,11 @@ export default function StoriesSection() {
               px: { xs: 2, lg: 0 },
             }}
           >
-            {INSPIRED_CASES.items.map((item) => (
+            {PUBLISHED_CASE_STUDIES.map((study) => (
               <Box
-                key={item.title}
-                component="article"
+                key={study.slug}
+                component={Link}
+                href={`/case-studies/${study.slug}`}
                 sx={{
                   flex: '0 0 auto',
                   width: { xs: '85%', sm: 360, md: 400 },
@@ -91,12 +93,13 @@ export default function StoriesSection() {
                   overflow: 'hidden',
                   bgcolor: 'rgba(255,255,255,0.04)',
                   border: '1px solid rgba(255,255,255,0.12)',
+                  textDecoration: 'none',
                   transition: 'transform 0.25s ease',
                   '&:hover': { transform: 'translateY(-6px)', '& img': { transform: 'scale(1.05)' } },
                 }}
               >
                 <Box sx={{ position: 'relative', height: { xs: 210, md: 250 }, overflow: 'hidden' }}>
-                  <Image src={item.image} alt={item.title} fill unoptimized sizes="400px" style={{ objectFit: 'cover', transition: 'transform 0.4s ease' }} />
+                  <Image src={study.image} alt={study.clientLabel} fill unoptimized sizes="400px" style={{ objectFit: 'cover', transition: 'transform 0.4s ease' }} />
                   <Box sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 45%, rgba(0,16,36,0.9) 100%)' }} />
                 </Box>
                 <Box sx={{ p: 2.75 }}>
@@ -110,7 +113,10 @@ export default function StoriesSection() {
                       color: WS.white,
                     }}
                   >
-                    {item.title}
+                    {study.headline}
+                  </Typography>
+                  <Typography sx={{ mt: 0.75, color: 'rgba(255,255,255,0.72)', fontSize: '0.9rem' }}>
+                    {study.clientLabel}
                   </Typography>
                 </Box>
               </Box>

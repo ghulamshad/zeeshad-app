@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { PRODUCTS } from '@/lib/content/site';
 import { ALL_SERVICE_PAGES } from '@/lib/content/serviceCatalog';
 import { BLOG_POSTS } from '@/lib/content/blog';
+import { PUBLISHED_CASE_STUDIES } from '@/lib/content/caseStudies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://zeeshad.com').replace(/\/$/, '');
@@ -51,5 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...serviceRoutes, ...blogRoutes];
+  const caseStudyRoutes: MetadataRoute.Sitemap = PUBLISHED_CASE_STUDIES.map((study) => ({
+    url: `${baseUrl}/case-studies/${study.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...serviceRoutes, ...blogRoutes, ...caseStudyRoutes];
 }

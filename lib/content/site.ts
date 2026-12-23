@@ -288,8 +288,8 @@ export const ENTERPRISE_PAGE = {
 } as const;
 
 export const CASE_STUDIES_INTRO = {
-  headline: 'Sample case studies for layout and review.',
-  body: `${POSITIONING} The studies on this page are dummy placeholders. Names, quotes, and results are not real client work.`,
+  headline: 'Real campaigns. Measurable growth.',
+  body: 'These case studies cover paid ads, social, SEO, email, and creative work for hospitality, e-commerce, B2B, apps, events, and merch brands.',
 } as const;
 
 /** Live proof from ZeeShad_Website.pdf (named accounts with spend attached). */

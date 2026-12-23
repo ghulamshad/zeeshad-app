@@ -90,8 +90,8 @@ export default function SecuritySection() {
 
       <Container maxWidth={false} sx={{ position: 'relative', zIndex: 1, maxWidth: 1164, px: { xs: 2, md: 1.5 } }}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '0.9fr 1.1fr' }, gap: { xs: 4, lg: 7 }, alignItems: 'center' }}>
-          <Box sx={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', minHeight: { xs: 380, md: 560 }, boxShadow: '0 30px 80px rgba(11,19,36,0.16)' }}>
-            <Image src={ASSETS.ceoPhoto} alt="Founder & CEO" fill unoptimized priority style={{ objectFit: 'cover', objectPosition: 'center top' }} />
+          <Box sx={{ position: 'relative', borderRadius: '20px', overflow: 'hidden', minHeight: { xs: 380, md: 560 }, bgcolor: '#fff', boxShadow: '0 30px 80px rgba(11,19,36,0.16)' }}>
+            <Image src={ASSETS.ceoPhoto} alt="Founder & CEO" fill unoptimized sizes="(max-width: 900px) 100vw, 480px" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
             <Box aria-hidden sx={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 60%, rgba(0,16,36,0.25) 100%)' }} />
           </Box>
 

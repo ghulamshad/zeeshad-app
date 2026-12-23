@@ -35,7 +35,7 @@ export const ASSETS = {
   arrowLeft: `${TH}/left-arrow.svg`,
   arrowRight: `${TH}/right-arrow.svg`,
   roiBg: `${TH}/our-intelligence-bg.webp`,
-  ceoPhoto: '/images/founder.png',
+  ceoPhoto: '/images/founder.jpeg',
   ceoShape1: `${TH}/ceo-shape1.svg`,
   ceoShape2: `${TH}/ceo-shape2.webp`,
   ceoBlur: `${TH}/ceoblurimg2.png`,
@@ -63,12 +63,25 @@ export const INSPIRED_ANNOUNCE = [
 ] as const;
 
 export const INSPIRED_HERO = {
-  h1: 'Transforming Ideas Into Cutting-Edge',
-  h1Accent: 'Digital Solutions',
-  h1Words: ['Software', 'Websites', 'Marketing'],
-  body: 'Creating innovative, high-impact web-design and digital solutions that accelerate growth and redefine your business online',
-  cta: { label: 'Schedule a Call', href: '/contact' },
-  videoSrc: '/videos/hero-showreel.mp4',
+  h1Lead: 'Your Digital Business Partner,',
+  h1Trust: 'Trusted by',
+  clients: '25+ Clients',
+  countries: '5 Countries!',
+  bodyBefore: 'For',
+  bodyDecade: 'nearly a decade',
+  bodyMid: 'we have helped businesses',
+  bodyGrow: 'grow online without relying on referrals',
+  bodyFrom: 'From',
+  bodyServices: 'website/app development to paid ads, social media, SEO and creative work',
+  bodyAfter: 'One team handles it all, and we treat your business',
+  bodyFamily: 'like family',
+  cta: { label: 'Schedule a Free Consultation', href: '/contact' },
+  videoSrc: '/videos/hero.mp4',
+  reviews: [
+    { src: '/images/brand/google-reviews.png', alt: 'Google Reviews', width: 300, height: 150 },
+    { src: '/images/brand/goodfirms.png', alt: 'GoodFirms 5.0', width: 808, height: 288 },
+    { src: '/images/brand/clutch.png', alt: 'Clutch', width: 250, height: 150 },
+  ],
 } as const;
 
 export const INSPIRED_STATS = {
@@ -156,40 +169,6 @@ export const INSPIRED_CASES = {
   eyebrow: 'case studies',
   title: 'Dive into Our Remarkable Portfolio',
   cta: { label: 'View All Case Studies', href: '/case-studies' },
-  items: [
-    {
-      title: 'Sample project: Retail website rebuild',
-      image: '/images/webdevelopment.png',
-    },
-    {
-      title: 'Sample project: Mobile booking app',
-      image: '/images/MobileApp.png',
-    },
-    {
-      title: 'Sample project: Paid social campaign',
-      image: '/images/FacebookAds.png',
-    },
-    {
-      title: 'Sample project: Brand studio refresh',
-      image: '/images/brand/studio-desk.jpg',
-    },
-    {
-      title: 'Sample project: Operations dashboard',
-      image: '/images/brand/systems-modules.jpg',
-    },
-    {
-      title: 'Sample project: AI support assistant',
-      image: '/images/ai/ai-work.jpg',
-    },
-    {
-      title: 'Sample project: Service business landing pages',
-      image: '/images/slide-1.png',
-    },
-    {
-      title: 'Sample project: Clinic appointment flow',
-      image: '/images/slide-2.png',
-    },
-  ],
 } as const;
 
 export const INSPIRED_TESTIMONIALS = {

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
@@ -14,7 +15,7 @@ export default function CaseStudiesContent() {
         <Box sx={{ bgcolor: 'background.paper', borderBottom: '1px solid', borderColor: 'divider' }}>
           <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
             <Typography variant="overline" sx={{ color: 'primary.main', mb: 1.5, display: 'block' }}>
-              Delivery
+              Case studies
             </Typography>
             <Typography
               variant="h1"
@@ -36,53 +37,61 @@ export default function CaseStudiesContent() {
 
         <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
           <Typography variant="h2" component="h2" sx={{ mb: 3, fontSize: '1.5rem' }}>
-            Sample case studies
+            Success stories
           </Typography>
-          {PUBLISHED_CASE_STUDIES.length === 0 ? (
-            <Box
-              sx={{
-                p: 3,
-                borderRadius: 3,
-                bgcolor: 'background.paper',
-                border: '1px solid',
-                borderColor: 'divider',
-                mb: 6,
-              }}
-            >
-              <Typography sx={{ fontWeight: 700, mb: 1 }}>No sample studies yet</Typography>
-              <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>
-                Dummy case studies will appear here when they are added.
-              </Typography>
-            </Box>
-          ) : (
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-                gap: 2.5,
-                mb: 6,
-              }}
-            >
-              {PUBLISHED_CASE_STUDIES.map((study) => (
-                <Box
-                  key={study.slug}
-                  sx={{
-                    p: 3,
-                    borderRadius: 3,
-                    bgcolor: 'background.paper',
-                    border: '1px solid',
-                    borderColor: 'divider',
-                  }}
-                >
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              gap: 2.5,
+              mb: 6,
+            }}
+          >
+            {PUBLISHED_CASE_STUDIES.map((study) => (
+              <Box
+                key={study.slug}
+                sx={{
+                  borderRadius: 3,
+                  bgcolor: 'background.paper',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  overflow: 'hidden',
+                }}
+              >
+                <Box sx={{ position: 'relative', height: { xs: 200, md: 230 } }}>
+                  <Image src={study.image} alt={study.clientLabel} fill unoptimized sizes="(max-width: 900px) 100vw, 50vw" style={{ objectFit: 'cover' }} />
+                </Box>
+                <Box sx={{ p: 3 }}>
                   <Typography variant="overline" sx={{ color: 'primary.main', mb: 1, display: 'block' }}>
-                    {study.industry}
+                    {study.industry} · {study.period}
                   </Typography>
                   <Typography variant="h3" component="h3" sx={{ fontSize: '1.25rem', mb: 1 }}>
+                    {study.headline}
+                  </Typography>
+                  <Typography sx={{ color: 'text.secondary', mb: 1.5, fontWeight: 700 }}>
                     {study.clientLabel}
                   </Typography>
                   <Typography sx={{ color: 'text.secondary', mb: 2, lineHeight: 1.65 }}>
                     {study.problem}
                   </Typography>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
+                    {study.metrics.slice(0, 3).map((metric) => (
+                      <Box
+                        key={`${study.slug}-${metric.label}`}
+                        sx={{
+                          px: 1.25,
+                          py: 0.6,
+                          borderRadius: 999,
+                          bgcolor: 'rgba(36,87,245,0.08)',
+                          color: 'primary.main',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                        }}
+                      >
+                        {metric.value} {metric.label}
+                      </Box>
+                    ))}
+                  </Box>
                   <Button
                     component={Link}
                     href={`/case-studies/${study.slug}`}
@@ -92,9 +101,9 @@ export default function CaseStudiesContent() {
                     Read case study
                   </Button>
                 </Box>
-              ))}
-            </Box>
-          )}
+              </Box>
+            ))}
+          </Box>
 
           <Typography variant="h2" component="h2" sx={{ mb: 3, fontSize: '1.5rem' }}>
             How we work

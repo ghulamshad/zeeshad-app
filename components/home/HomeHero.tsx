@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Box, Container, Typography, Button } from '@mui/material';
+import Image from 'next/image';
 import Link from 'next/link';
 import { NorthEast, KeyboardArrowDown } from '@mui/icons-material';
 import { ASSETS, INSPIRED_HERO } from '@/lib/content/inspiredHome';
@@ -14,52 +15,21 @@ function applyPlaybackRate(video: HTMLVideoElement) {
   }
 }
 
-function useTypedWord(words: readonly string[]) {
-  const [text, setText] = useState(words[0] ?? '');
+const highlightSx = {
+  background: 'linear-gradient(90deg, #7AD4E8 0%, #4DA3FF 48%, #7AD4E8 100%)',
+  backgroundClip: 'text',
+  WebkitBackgroundClip: 'text',
+  color: 'transparent',
+  WebkitTextFillColor: 'transparent',
+} as const;
 
-  useEffect(() => {
-    if (!words.length) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let wordIndex = 0;
-    let count = words[0].length;
-    let deleting = false;
-    let timer = 0;
-
-    const tick = () => {
-      const word = words[wordIndex];
-      if (!deleting) {
-        count += 1;
-        setText(word.slice(0, count));
-        if (count >= word.length) {
-          deleting = true;
-          timer = window.setTimeout(tick, 1400);
-          return;
-        }
-        timer = window.setTimeout(tick, 85);
-        return;
-      }
-      count -= 1;
-      setText(word.slice(0, Math.max(count, 0)));
-      if (count <= 0) {
-        deleting = false;
-        wordIndex = (wordIndex + 1) % words.length;
-        timer = window.setTimeout(tick, 280);
-        return;
-      }
-      timer = window.setTimeout(tick, 45);
-    };
-
-    timer = window.setTimeout(tick, 1100);
-    return () => window.clearTimeout(timer);
-  }, [words]);
-
-  return text;
-}
+const accentSx = {
+  ...highlightSx,
+  fontWeight: 700,
+} as const;
 
 export default function HomeHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const typedWord = useTypedWord(INSPIRED_HERO.h1Words);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -68,8 +38,15 @@ export default function HomeHero() {
 
   return (
     <Box component="section" className="zs-home-hero" sx={{ position: 'relative', bgcolor: '#050A18', overflow: 'hidden' }}>
-      <Box sx={{ position: 'relative', minHeight: { xs: 'min(640px, calc(100svh - 106px))', sm: 700, md: 'min(92vh, 900px)' }, overflow: 'hidden' }}>
-        {/* Hero video */}
+      <Box
+        sx={{
+          position: 'relative',
+          minHeight: { xs: 'calc(100svh - 106px)', lg: 'calc(100svh - 132px)' },
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
         <Box
           sx={{
             position: 'absolute',
@@ -121,12 +98,59 @@ export default function HomeHero() {
           </Box>
         </Box>
 
-        {/* Decorative layers */}
         <Box aria-hidden sx={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none' }}>
-          <Box sx={{ position: 'absolute', inset: 0, backgroundImage: `url(${ASSETS.heroGrid})`, backgroundSize: 'cover', opacity: { xs: 0.22, md: 0.35 }, maskImage: { xs: 'linear-gradient(180deg,transparent 0%,#000 55%)', md: 'linear-gradient(90deg,#000 30%,transparent 72%)' } }} />
-          <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', left: 0, top: 0, width: '58%', height: '100%', backgroundImage: `url(${ASSETS.heroHalf})`, backgroundSize: 'cover', backgroundPosition: 'left center', opacity: 0.9 }} />
-          <Box sx={{ position: 'absolute', left: { xs: '10%', md: '35%' }, top: { xs: '8%', md: '10%' }, width: { xs: 240, md: 420 }, height: { xs: 160, md: 280 }, backgroundImage: `url(${ASSETS.heroGlow})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat', opacity: { xs: 0.35, md: 0.55 } }} />
-          <Box sx={{ position: 'absolute', left: 0, top: 0, right: { xs: 0, md: '40%' }, height: 70, backgroundImage: `url(${ASSETS.heroTopGrad})`, backgroundSize: 'cover', opacity: 0.8 }} />
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              backgroundImage: `url(${ASSETS.heroGrid})`,
+              backgroundSize: 'cover',
+              opacity: { xs: 0.22, md: 0.35 },
+              maskImage: {
+                xs: 'linear-gradient(180deg,transparent 0%,#000 55%)',
+                md: 'linear-gradient(90deg,#000 30%,transparent 72%)',
+              },
+            }}
+          />
+          <Box
+            sx={{
+              display: { xs: 'none', md: 'block' },
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              width: '58%',
+              height: '100%',
+              backgroundImage: `url(${ASSETS.heroHalf})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'left center',
+              opacity: 0.9,
+            }}
+          />
+          <Box
+            sx={{
+              position: 'absolute',
+              left: { xs: '10%', md: '35%' },
+              top: { xs: '8%', md: '10%' },
+              width: { xs: 240, md: 420 },
+              height: { xs: 160, md: 280 },
+              backgroundImage: `url(${ASSETS.heroGlow})`,
+              backgroundSize: 'contain',
+              backgroundRepeat: 'no-repeat',
+              opacity: { xs: 0.35, md: 0.55 },
+            }}
+          />
+          <Box
+            sx={{
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              right: { xs: 0, md: '40%' },
+              height: 70,
+              backgroundImage: `url(${ASSETS.heroTopGrad})`,
+              backgroundSize: 'cover',
+              opacity: 0.8,
+            }}
+          />
           <Box
             sx={{
               position: 'absolute',
@@ -139,67 +163,139 @@ export default function HomeHero() {
           />
         </Box>
 
-        {/* Copy */}
         <Box
           sx={{
-            position: 'absolute',
-            inset: 0,
+            position: 'relative',
             zIndex: 2,
-            display: 'flex',
-            alignItems: { xs: 'flex-end', md: 'center' },
-            bgcolor: 'transparent',
-            pt: { xs: 5, md: 0 },
-            pb: { xs: 5, md: 0 },
+            width: '100%',
+            px: { xs: 2, sm: 3, md: 4 },
+            py: { xs: 3.5, sm: 4.5, md: 5 },
           }}
         >
-          <Container maxWidth="lg" sx={{ position: 'relative' }}>
-            <Box sx={{ maxWidth: { md: 560 } }}>
+          <Container maxWidth="lg" disableGutters>
+            <Box sx={{ maxWidth: { xs: '100%', md: 760 }, textAlign: 'left' }}>
               <Typography
                 component="h1"
                 sx={{
                   fontFamily: 'var(--font-manrope), Manrope, sans-serif',
                   fontWeight: 800,
-                  fontSize: { xs: '1.7rem', sm: '2.55rem', md: '3.15rem' },
-                  letterSpacing: '-0.035em',
-                  lineHeight: 1.08,
+                  fontSize: { xs: '1.55rem', sm: '2rem', md: '2.45rem' },
+                  letterSpacing: '-0.03em',
+                  lineHeight: 1.12,
                   color: '#fff',
-                  mb: 2,
+                  mb: { xs: 1.25, md: 1.5 },
+                  textShadow: '0 8px 28px rgba(0,0,0,0.45)',
                 }}
               >
-                {INSPIRED_HERO.h1}{' '}
-                <Box
-                  component="span"
-                  sx={{
-                    color: '#2457F5',
-                    display: 'inline-block',
-                    minWidth: { xs: 0, sm: '9.5ch' },
-                    whiteSpace: { xs: 'normal', sm: 'nowrap' },
-                  }}
-                >
-                  {typedWord}
+                {INSPIRED_HERO.h1Lead}
+                <Box component="span" sx={{ display: 'block' }}>
+                  {INSPIRED_HERO.h1Trust}{' '}
+                  <Box component="span" sx={highlightSx}>
+                    {INSPIRED_HERO.clients}
+                  </Box>{' '}
+                  in{' '}
                   <Box
                     component="span"
-                    aria-hidden
                     sx={{
+                      color: '#fff',
+                      whiteSpace: 'nowrap',
                       display: 'inline-block',
-                      width: '2px',
-                      height: '0.85em',
-                      ml: '2px',
-                      bgcolor: '#2457F5',
-                      verticalAlign: '-0.05em',
-                      animation: 'zs-caret 0.9s step-end infinite',
-                      '@keyframes zs-caret': {
-                        '0%, 100%': { opacity: 1 },
-                        '50%': { opacity: 0 },
-                      },
+                      backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(
+                        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 14" preserveAspectRatio="none"><path d="M3.2 8.1c18.4-2.8 31.6 2.1 49.8-.6 17.6-2.6 33.4 1.9 51.2-.3 16.8-2.1 31.4 1.7 52.4-.8" fill="none" stroke="#8BE0F0" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+                      )}")`,
+                      backgroundRepeat: 'no-repeat',
+                      backgroundPosition: 'left calc(100% - 1px)',
+                      backgroundSize: '100% 0.38em',
+                      pb: '0.16em',
                     }}
-                  />
+                  >
+                    {INSPIRED_HERO.countries}
+                  </Box>
                 </Box>
               </Typography>
 
-              <Typography sx={{ color: 'rgba(255,255,255,0.72)', fontSize: { xs: '1rem', md: '1.08rem' }, lineHeight: 1.7, mb: 3.5, maxWidth: 500 }}>
-                {INSPIRED_HERO.body}
+              <Typography
+                sx={{
+                  color: 'rgba(255,255,255,0.92)',
+                  fontSize: { xs: '0.92rem', sm: '1rem', md: '1.05rem' },
+                  lineHeight: { xs: 1.55, md: 1.6 },
+                  maxWidth: 640,
+                  mb: { xs: 2, md: 2.5 },
+                  textShadow: '0 6px 20px rgba(0,0,0,0.35)',
+                }}
+              >
+                {INSPIRED_HERO.bodyBefore}{' '}
+                <Box component="span" sx={accentSx}>
+                  {INSPIRED_HERO.bodyDecade}
+                </Box>{' '}
+                {INSPIRED_HERO.bodyMid}{' '}
+                <Box component="span" sx={accentSx}>
+                  {INSPIRED_HERO.bodyGrow}
+                </Box>
+                {'. '}
+                {INSPIRED_HERO.bodyFrom}{' '}
+                <Box component="span" sx={accentSx}>
+                  {INSPIRED_HERO.bodyServices}
+                </Box>
+                {'. '}
+                {INSPIRED_HERO.bodyAfter}{' '}
+                <Box component="span" sx={accentSx}>
+                  {INSPIRED_HERO.bodyFamily}
+                </Box>
+                {'.'}
               </Typography>
+
+              <Box
+                sx={{
+                  display: 'flex',
+                  width: { xs: '100%', sm: 'fit-content' },
+                  maxWidth: '100%',
+                  alignItems: 'center',
+                  justifyContent: { xs: 'space-between', sm: 'flex-start' },
+                  flexWrap: 'nowrap',
+                  gap: { xs: 0.75, sm: 2 },
+                  mb: { xs: 2.25, md: 2.75 },
+                  px: { xs: 1, sm: 2 },
+                  py: { xs: 1, sm: 1.15 },
+                  borderRadius: 2.5,
+                  bgcolor: 'transparent',
+                  backdropFilter: 'blur(18px)',
+                  WebkitBackdropFilter: 'blur(18px)',
+                  border: '1px solid rgba(255, 255, 255, 0.16)',
+                  boxShadow: 'none',
+                }}
+              >
+                {INSPIRED_HERO.reviews.map((review) => (
+                  <Box
+                    key={review.src}
+                    sx={{
+                      position: 'relative',
+                      height: { xs: 32, sm: 40, md: 44 },
+                      width: {
+                        xs: review.alt.startsWith('GoodFirms') ? 96 : 70,
+                        sm: review.alt.startsWith('GoodFirms') ? 128 : 92,
+                        md: review.alt.startsWith('GoodFirms') ? 142 : 102,
+                      },
+                      flex: { xs: '1 1 0', sm: '0 0 auto' },
+                      minWidth: 0,
+                      maxWidth: {
+                        xs: review.alt.startsWith('GoodFirms') ? 112 : 84,
+                        sm: 'none',
+                      },
+                      bgcolor: 'transparent',
+                    }}
+                  >
+                    <Image
+                      src={review.src}
+                      alt={review.alt}
+                      fill
+                      unoptimized
+                      sizes="160px"
+                      style={{ objectFit: 'contain', objectPosition: 'left center' }}
+                    />
+                  </Box>
+                ))}
+              </Box>
 
               <Button
                 component={Link}
@@ -207,9 +303,11 @@ export default function HomeHero() {
                 variant="contained"
                 endIcon={<NorthEast sx={{ fontSize: 16 }} />}
                 sx={{
-                  px: 3,
+                  mt: '20px',
+                  px: { xs: 2.5, sm: 3.25 },
                   py: 1.45,
                   width: { xs: '100%', sm: 'auto' },
+                  maxWidth: { xs: 320, sm: 'none' },
                   borderRadius: 999,
                   fontWeight: 700,
                   textTransform: 'none',
@@ -236,7 +334,7 @@ export default function HomeHero() {
             writingMode: 'vertical-rl',
             alignItems: 'center',
             gap: 1,
-            color: 'rgba(255,255,255,0.75)',
+            color: '#fff',
             fontSize: '0.7rem',
             fontWeight: 700,
             letterSpacing: '0.18em',

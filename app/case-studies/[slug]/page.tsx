@@ -14,12 +14,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const study = PUBLISHED_CASE_STUDIES.find((item) => item.slug === slug);
   if (!study) return { title: 'Case study' };
   return {
-    title: `${study.clientLabel} sample case study`,
-    description: study.problem,
+    title: `${study.clientLabel} case study`,
+    description: study.headline,
     alternates: { canonical: `/case-studies/${study.slug}` },
     openGraph: {
-      title: `${study.clientLabel} sample case study | ZeeShad`,
-      description: study.problem,
+      title: `${study.clientLabel} case study | ZeeShad`,
+      description: study.headline,
       url: `/case-studies/${study.slug}`,
     },
   };
