@@ -54,7 +54,7 @@ export default function StandTodaySection() {
           }}
         >
           {/* Left: 2×2 card grid */}
-          <Box sx={{ width: { lg: '55%' }, px: { lg: '29px' }, position: 'relative' }}>
+          <Box sx={{ width: { lg: '55%' }, px: { lg: '29px' }, position: 'relative', order: { xs: 2, lg: 1 } }}>
             <Box aria-hidden component="img" src={ASSETS.statsOval} alt="" sx={{ position: 'absolute', right: -10, bottom: -20, width: 210, opacity: 0.3, pointerEvents: 'none', display: { xs: 'none', md: 'block' } }} />
             <Box
               sx={{

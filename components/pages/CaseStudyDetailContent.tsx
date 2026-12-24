@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import type { CaseStudy } from '@/lib/content/caseStudies';
 
 export default function CaseStudyDetailContent({ study }: { study: CaseStudy }) {
@@ -70,10 +71,10 @@ export default function CaseStudyDetailContent({ study }: { study: CaseStudy }) 
 
         <Container maxWidth="md" sx={{ pb: { xs: 7, md: 10 } }}>
           {[
-            { title: 'Scope', body: study.scope },
-            { title: 'Role', body: study.role },
-            { title: 'Solution', body: study.solution },
-            { title: 'Approach', body: study.approach },
+            { title: 'What we ran', body: study.scope },
+            { title: 'Our part', body: study.role },
+            { title: 'What changed', body: study.solution },
+            { title: 'How we did it', body: study.approach },
           ].map((block) => (
             <Box key={block.title} sx={{ mb: 4 }}>
               <Typography variant="h2" component="h2" sx={{ fontSize: '1.25rem', mb: 1 }}>
@@ -84,7 +85,7 @@ export default function CaseStudyDetailContent({ study }: { study: CaseStudy }) 
           ))}
 
           <Typography variant="h2" component="h2" sx={{ fontSize: '1.25rem', mb: 1.5 }}>
-            Results
+            What came back
           </Typography>
           <Box component="ul" sx={{ pl: 2.5, mb: 4, color: 'text.secondary' }}>
             {study.results.map((result) => (
@@ -128,9 +129,9 @@ export default function CaseStudyDetailContent({ study }: { study: CaseStudy }) 
           ) : null}
 
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
-            <Button component={Link} href={study.ctaHref} variant="contained" endIcon={<ArrowForward />}>
+            <ConsultButton variant="contained" endIcon={<ArrowForward />}>
               {study.ctaLabel}
-            </Button>
+            </ConsultButton>
             <Button component={Link} href={study.relatedServiceHref} variant="outlined">
               Related service
             </Button>

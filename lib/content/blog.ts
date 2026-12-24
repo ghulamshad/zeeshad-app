@@ -28,7 +28,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: '2026-12-12',
     dateLabel: 'December 12, 2026',
     category: 'Digital Marketing',
-    image: '/images/uploads/2025/10/digital-mark-img.png',
+    image: '/images/photos/digital-marketing.jpg',
     body: [
       'A marketing scope should fit on one page. If it needs a deck, the work is not clear yet.',
       'Start with the number that needs to move: enquiries, booked calls, or cost per lead. Then name the channels, the weekly output, and what you will see every Friday.',
@@ -92,7 +92,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: '2026-11-18',
     dateLabel: 'November 18, 2026',
     category: 'Mobile App Development',
-    image: '/images/MobileApp.png',
+    image: '/images/photos/mobile-app.jpg',
     body: [
       'A first release should complete a short list of tasks. Extra features wait until those tasks work on a real phone.',
       'Write the user, the task, and the success check for each screen. That list is the scope.',
@@ -108,7 +108,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     date: '2026-11-10',
     dateLabel: 'November 10, 2026',
     category: 'Pay Per Click Advertising',
-    image: '/images/slide-1.png',
+    image: '/images/photos/ppc-alt.jpg',
     body: [
       'The ad makes a promise. The page has to keep it in the first screen, with the same offer and a clear next step.',
       'Send each campaign to a page built for that query or audience. A homepage asks the visitor to start the search again.',

@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
-import { Box, Container, Typography, Button } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
+import ConsultButton from '@/components/consult/ConsultButton';
 import { CLOSING_BLOCK, SCOPING_CTA } from '@/lib/content/marketing';
 
 export default function MarketingClosing() {
@@ -27,14 +27,9 @@ export default function MarketingClosing() {
         >
           {CLOSING_BLOCK.body}
         </Typography>
-        <Button
-          component={Link}
-          href={SCOPING_CTA.href}
-          variant="contained"
-          endIcon={<ArrowForward />}
-        >
+        <ConsultButton variant="contained" endIcon={<ArrowForward />}>
           {SCOPING_CTA.label}
-        </Button>
+        </ConsultButton>
       </Container>
     </Box>
   );

@@ -5,8 +5,8 @@ import Image from 'next/image';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
-import { CASE_STUDIES_INTRO, DELIVERY_STEPS, HOW_WE_WORK } from '@/lib/content/site';
-import { PUBLISHED_CASE_STUDIES } from '@/lib/content/caseStudies';
+import ConsultButton from '@/components/consult/ConsultButton';
+import { CASE_STUDIES_PAGE, PUBLISHED_CASE_STUDIES } from '@/lib/content/caseStudies';
 
 export default function CaseStudiesContent() {
   return (
@@ -27,17 +27,17 @@ export default function CaseStudiesContent() {
                 maxWidth: 720,
               }}
             >
-              {CASE_STUDIES_INTRO.headline}
+              {CASE_STUDIES_PAGE.headline}
             </Typography>
-            <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', maxWidth: 640, lineHeight: 1.7 }}>
-              {CASE_STUDIES_INTRO.body}
+            <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', maxWidth: 680, lineHeight: 1.7 }}>
+              {CASE_STUDIES_PAGE.body}
             </Typography>
           </Container>
         </Box>
 
         <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
           <Typography variant="h2" component="h2" sx={{ mb: 3, fontSize: '1.5rem' }}>
-            Success stories
+            {CASE_STUDIES_PAGE.storiesTitle}
           </Typography>
           <Box
             sx={{
@@ -98,7 +98,7 @@ export default function CaseStudiesContent() {
                     endIcon={<ArrowForward />}
                     sx={{ px: 0, fontWeight: 700 }}
                   >
-                    Read case study
+                    Read the story
                   </Button>
                 </Box>
               </Box>
@@ -106,7 +106,7 @@ export default function CaseStudiesContent() {
           </Box>
 
           <Typography variant="h2" component="h2" sx={{ mb: 3, fontSize: '1.5rem' }}>
-            How we work
+            {CASE_STUDIES_PAGE.processTitle}
           </Typography>
           <Box
             sx={{
@@ -116,7 +116,7 @@ export default function CaseStudiesContent() {
               mb: 6,
             }}
           >
-            {HOW_WE_WORK.map((item) => (
+            {CASE_STUDIES_PAGE.process.map((item, i) => (
               <Box
                 key={item.title}
                 sx={{
@@ -127,48 +127,18 @@ export default function CaseStudiesContent() {
                   borderColor: 'divider',
                 }}
               >
+                <Typography sx={{ color: 'primary.main', fontWeight: 800, mb: 1, fontSize: '0.8rem' }}>
+                  0{i + 1}
+                </Typography>
                 <Typography sx={{ fontWeight: 700, mb: 1 }}>{item.title}</Typography>
                 <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{item.line}</Typography>
               </Box>
             ))}
           </Box>
 
-          <Typography variant="h2" component="h2" sx={{ mb: 3, fontSize: '1.5rem' }}>
-            Delivery process
-          </Typography>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr 1fr' },
-              gap: 2,
-              mb: 6,
-            }}
-          >
-            {DELIVERY_STEPS.map((step, i) => (
-              <Box
-                key={step.title}
-                sx={{
-                  p: 2.5,
-                  borderRadius: 2.5,
-                  bgcolor: 'background.paper',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                }}
-              >
-                <Typography sx={{ color: 'primary.main', fontWeight: 800, mb: 1, fontSize: '0.8rem' }}>
-                  0{i + 1}
-                </Typography>
-                <Typography sx={{ fontWeight: 700, mb: 0.75 }}>{step.title}</Typography>
-                <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                  {step.line}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-
-          <Button component={Link} href="/contact" variant="contained" endIcon={<ArrowForward />}>
-            Discuss Your Project
-          </Button>
+          <ConsultButton variant="contained" endIcon={<ArrowForward />}>
+            Talk about your project
+          </ConsultButton>
         </Container>
       </Box>
     </SiteChrome>

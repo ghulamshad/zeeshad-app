@@ -3,6 +3,7 @@ import { Inter, Inter_Tight, Manrope, Poppins } from "next/font/google";
 import Script from "next/script";
 import ThemeProvider from "@/components/ThemeProvider";
 import ReduxProvider from "@/components/ReduxProvider";
+import { ConsultProvider } from "@/components/consult/ConsultContext";
 import "./globals.css";
 
 const inter = Inter({
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
     "ERP",
     "SaaS",
     "ZeeShad",
-    "ZeeShad Desk",
+    "School Management System",
   ],
   authors: [{ name: "ZeeShad (Private) Limited" }],
   creator: "ZeeShad (Private) Limited",
@@ -86,10 +87,10 @@ export const metadata: Metadata = {
       "Enterprise software, AI and digital transformation from ZeeShad (Private) Limited.",
     images: [
       {
-        url: "/images/brand/hero-atmosphere.jpg",
+        url: "/images/photos/about-hero.jpg",
         width: 1200,
         height: 630,
-        alt: "ZeeShad enterprise software and AI",
+        alt: "ZeeShad team planning digital work",
       },
     ],
   },
@@ -100,7 +101,7 @@ export const metadata: Metadata = {
       "Enterprise software, AI and digital transformation from ZeeShad (Private) Limited.",
     images: [
       {
-        url: "/images/brand/hero-atmosphere.jpg",
+        url: "/images/photos/about-hero.jpg",
         width: 1200,
         height: 630,
         alt: "ZeeShad",
@@ -133,7 +134,9 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ReduxProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <ConsultProvider>{children}</ConsultProvider>
+          </ThemeProvider>
         </ReduxProvider>
         <Script id="gtag-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];

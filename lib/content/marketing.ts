@@ -132,8 +132,8 @@ export const SERVICE_TIERS = [
 ] as const;
 
 export const SERVICES_OVERVIEW = {
-  hero: 'Comprehensive Digital Marketing and Solutions for Your Business',
-  body: 'We offer complete digital solutions to help businesses grow, scale, and succeed online. Our services include digital marketing, website development, mobile app development, custom software, and business consultancy. From building websites and apps to improving visibility and driving targeted traffic, we focus on strategies tailored to your goals. Whether you are a startup or an established brand, we provide reliable and scalable digital solutions that help you stand out.',
+  hero: 'Marketing, websites, apps, and software from one team.',
+  body: 'If you need ads that bring in enquiries, a site that works, an app, or software built around how you already operate, we can take that on. Tell us the problem and we will say which piece fits.',
   metaTitle: 'Digital Marketing, Digital Solutions, and Consultancy Services',
   metaDescription:
     'Digital marketing, website and app development, custom software, and business consultancy for businesses in the US and worldwide.',
@@ -504,47 +504,128 @@ export const WHY_PAGE = {
 
 export const ABOUT_PAGE = {
   eyebrow: 'About Us',
-  hero: 'Software, design, and marketing from one team',
-  body: 'We are a digital agency for business owners, founders, and leadership teams in the United States and worldwide. Custom software, web design, branding, SEO, and digital marketing sit with the same people, so the product you launch is the one customers can find and buy.',
-  metaTitle: 'About Us',
+  hero: 'About Us',
+  body: 'ZeeShad is a digital solutions company that helps businesses grow online. We build websites, mobile apps, and custom software, and we run digital marketing that is meant to show up as real, measurable results.',
+  intro:
+    'Developers, designers, and marketers work as one team. We use current tools to build fast, secure, easy-to-use products. The work is the website or the app, and the experience around it: a brand people trust, pages people can use, and growth you can check.',
+  metaTitle: 'About ZeeShad | Web, App and Digital Marketing',
   metaDescription:
-    'A digital agency for business owners and companies in the US and worldwide. Software, web design, branding, SEO, and digital marketing from one team.',
-  storyTitle: 'Our story',
-  storyLead:
-    'We started because the website, the brand, and the marketing were being handed to different people, and the customer fell through the gap. Today we keep that work in one place.',
+    'ZeeShad helps businesses grow with website development, mobile apps, custom software, and digital marketing. One team, from Karachi, working with clients in the US and worldwide.',
+  whyTitle: 'Why Choose Us',
+  whyBody:
+    'We combine skill, care, and follow-through. Every project is shaped around the business goal, with clear communication, dates we write down, and support after launch. You get a team that stays with the work until it is doing its job.',
+  storyTitle: 'Dedicated to delivering excellence',
+  storyLead: 'Everyone has a story. Here is ours.',
   story: [
     {
-      title: 'The gap',
-      body: 'A business owner would hire one person to build the site, another to design the brand, and a third to run the ads. Each piece looked finished. The number in the middle did not move.',
+      title: 'The Beginning',
+      body: 'ZeeShad started with a clear aim: help brands grow through smart digital work, and turn ideas into websites, apps, and campaigns that actually move the business.',
     },
     {
-      title: 'One scope',
-      body: 'We put software, web design, branding, SEO, and marketing on a single written scope. You see the work, the dates, and the price before anything is invoiced.',
+      title: 'Our Mission',
+      body: 'We plan the work, build it, and measure it. Strategy, design, development, and marketing sit together so the result is something you can see in enquiries, sales, and day-to-day operations.',
     },
     {
-      title: 'The same team, after launch',
-      body: 'The people who build the product stay on it when the traffic starts. Every Friday you get what shipped and what came in, in writing.',
+      title: 'Going Global',
+      body: 'Today we work with clients in the United States and worldwide, from a team based in Karachi. The same people handle the build and the growth work, so the product and the marketing stay in step.',
+    },
+    {
+      title: 'Future Goals',
+      body: 'We keep improving how we build and market, take on new markets, and stay useful to businesses that want digital work they can rely on.',
     },
   ],
-  whyTitle: 'Why clients stay',
-  values: [
+  proofTitle: 'Trusted by businesses worldwide',
+  proofBody:
+    'Owners come to ZeeShad for websites, apps, software, and marketing they can follow. These are the numbers we stand behind: clients, retention, and work delivered.',
+  stats: [
+    { value: '25+', label: 'Clients Worldwide' },
+    { value: '+10', label: 'Professionals' },
+    { value: '98%', label: 'Retention Rate' },
+    { value: '+40', label: 'Projects Executed' },
+  ],
+  servicesTitle: 'Services',
+  services: [
     {
-      title: 'One partner, not five vendors',
-      body: 'Brand, build, and acquisition are planned together. You are not translating the same brief to a new freelancer every month.',
+      title: 'Website Development',
+      href: '/services/website-development',
+      image: '/images/photos/website-development.jpg',
+      body: 'We create fast, modern, and user-friendly websites tailored to your business needs, with a strong online presence and smooth performance.',
     },
     {
-      title: 'Close to the work',
-      body: 'From the first call to delivery, a named lead stays on the account and replies within one business day, Monday to Friday.',
+      title: 'Mobile App Development',
+      href: '/services/mobile-app-development',
+      image: '/images/photos/mobile-app.jpg',
+      body: 'From idea to launch, we build secure, scalable mobile apps designed for a clear experience on Android and iOS.',
     },
     {
-      title: 'Numbers you can open',
-      body: 'The target lives in your own accounts. We report what you can check, not a slide you have to take on trust.',
+      title: 'E-commerce Development',
+      href: '/services/website-development',
+      image: '/images/photos/ecommerce.jpg',
+      body: 'We develop online stores with product management, a simple checkout path, and a shopping experience built to support sales.',
     },
     {
-      title: 'The work stays yours',
-      body: 'Code, files, ad accounts, and logins are in your name. We keep the relationship by doing the work, not by holding the keys.',
+      title: 'Software Development',
+      href: '/services/custom-software-solutions',
+      image: '/images/photos/custom-software.jpg',
+      body: 'Custom software built to improve workflows, automate processes, and help the business operate with less friction.',
+    },
+    {
+      title: 'SEO Services',
+      href: '/services/content-marketing',
+      image: '/images/photos/seo.jpg',
+      body: 'We help more of the right people find you, with content and search work that supports rankings, traffic, and long-term growth.',
+    },
+    {
+      title: 'Social Media Marketing',
+      href: '/services/social-media-marketing',
+      image: '/images/case-studies/sharma-1.webp',
+      body: 'Social media that keeps the brand visible, builds trust, and starts conversations with the people you want to reach.',
     },
   ],
+  features: [
+    {
+      title: 'Responsive Design',
+      body: 'Your website adapts to phone, tablet, and desktop, so the experience stays clear on every screen.',
+    },
+    {
+      title: 'Powerful Customization',
+      body: 'Layouts, features, and content stay flexible, so the site can match the brand and change as the business grows.',
+    },
+    {
+      title: 'SEO-Friendly Coding',
+      body: 'Clean, fast page structure helps search visibility, loading speed, and the overall performance of the site.',
+    },
+    {
+      title: 'Bespoke Design',
+      body: 'The design is made for your brand, so the business looks distinct and the pages support the work you actually sell.',
+    },
+  ],
+  teamTitle: 'We are a professional digital team',
+  teamBody:
+    'Welcome to ZeeShad, a full-service digital agency for businesses that want websites, apps, software, and marketing handled in one place. The team is here to help you grow, with work that is clear, reliable, and built around the business.',
+  teamLeadTitle: 'A team built on experience',
+  founderName: 'Founder & CEO',
+  founderRole: 'ZeeShad',
+  founderBody:
+    'The founder sets the direction of the company and stays close to the work. Clients know the team for communication, follow-through, and putting real care into each project. From the first conversation to launch, the aim is the same: understand the business, then deliver digital work that helps it grow.',
+  industriesTitle: 'Digital work for the businesses we serve',
+  industries: [
+    'Healthcare',
+    'E-commerce',
+    'Restaurants',
+    'Real Estate',
+    'Education',
+    'Fitness',
+    'Professional services',
+    'Retail',
+    'Apps',
+    'Home services',
+    'Hospitality',
+    'Local business',
+  ],
+  contactTitle: 'Have a project in mind? Feel free to contact us and say hello.',
+  contactBody:
+    'We are happy to answer questions and help you decide which of our services best fit your needs.',
   placeTitle: 'Karachi, working with the US and the world',
   placeBody:
     'We are headquartered in Karachi, Pakistan. Our clients are business owners and companies in the United States and worldwide. Calls for US clients are booked in US business hours, and the work is in English and in writing.',

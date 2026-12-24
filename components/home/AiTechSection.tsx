@@ -2,9 +2,9 @@
 
 import { Box, Container, Typography } from '@mui/material';
 import { Star } from '@mui/icons-material';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Reveal } from '@/components/Motion';
+import { ConsultCta } from '@/components/consult/ConsultButton';
 import { ASSETS, INSPIRED_AI, INSPIRED_STATS } from '@/lib/content/inspiredHome';
 import { WS, wsCommonBtnSx, wsH2Sx, wsToptitleSx } from '@/lib/wsDesign';
 
@@ -93,7 +93,7 @@ export default function AiTechSection() {
                 boxShadow: '0 24px 60px rgba(15,23,42,0.14)',
               }}
             >
-              <Image src={ASSETS.aiMain} alt="" fill unoptimized style={{ objectFit: 'cover' }} />
+              <Image src={ASSETS.aiMain} alt="AI assistant helping with business chat" fill unoptimized style={{ objectFit: 'cover' }} />
             </Box>
             <Box
               aria-hidden
@@ -171,7 +171,7 @@ export default function AiTechSection() {
               }}
             >
               <Box sx={{ position: 'relative', height: { xs: 96, md: 116 }, borderRadius: '12px', overflow: 'hidden' }}>
-                <Image src={ASSETS.aiSmall} alt="Artificial intelligence" fill unoptimized style={{ objectFit: 'cover', objectPosition: '72% center' }} />
+                <Image src={ASSETS.aiSmall} alt="Team reviewing work on a computer" fill unoptimized style={{ objectFit: 'cover', objectPosition: '72% center' }} />
               </Box>
               <Typography sx={{ fontFamily: WS.fontBody, textAlign: 'center', fontWeight: 700, fontSize: { xs: '0.92rem', md: '1rem' }, color: '#334155', py: 1 }}>
                 <Box component="span" sx={{ color: WS.cyan, fontWeight: 800 }}>
@@ -221,16 +221,16 @@ export default function AiTechSection() {
                     },
                   }}
                 >
-                  <Box component={Link} href="/contact" sx={{ color: 'inherit', textDecoration: 'none', '&:hover': { color: WS.orange } }}>
+                  <Box component="span" sx={{ color: 'inherit' }}>
                     {b}
                   </Box>
                 </Box>
               ))}
             </Box>
-            <Box component={Link} href={INSPIRED_AI.cta.href} sx={wsCommonBtnSx}>
+            <ConsultCta sx={wsCommonBtnSx}>
               {INSPIRED_AI.cta.label}
               <Box component="img" src={ASSETS.btnArrow} alt="" />
-            </Box>
+            </ConsultCta>
           </Reveal>
         </Box>
       </Container>

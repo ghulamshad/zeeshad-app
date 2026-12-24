@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowForward } from '@mui/icons-material';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import { PROBLEM_PATHWAYS } from '@/lib/content/solutions';
+import ConsultButton from '@/components/consult/ConsultButton';
 
 export default function ProblemPathways() {
   return (
@@ -106,15 +107,13 @@ export default function ProblemPathways() {
         </Stagger>
 
         <Box sx={{ mt: 4 }}>
-          <Button
-            component={Link}
-            href="/contact"
+          <ConsultButton
             variant="contained"
             endIcon={<ArrowForward />}
             sx={{ px: 3, py: 1.4 }}
           >
             Book a discovery conversation
-          </Button>
+          </ConsultButton>
         </Box>
       </Container>
     </Box>

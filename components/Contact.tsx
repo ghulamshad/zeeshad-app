@@ -30,7 +30,8 @@ import type { ContactFormState } from '@/store/slices/contactSlice';
 import { validateEmail } from '@/lib/utils';
 import { SERVICE_SELECT_OPTIONS } from '@/lib/content/solutions';
 import { COMPANY } from '@/lib/content/site';
-import { CALENDLY_URL, CONTACT_PAGE } from '@/lib/content/marketing';
+import { CONTACT_PAGE } from '@/lib/content/marketing';
+import { useConsult } from '@/components/consult/ConsultContext';
 
 type ContactProps = {
   /** When true, render the form card only (no contact-info column or page chrome) */
@@ -39,6 +40,7 @@ type ContactProps = {
 
 export default function Contact({ embedded = false }: ContactProps) {
   const dispatch = useAppDispatch();
+  const { openConsult } = useConsult();
   const searchParams = useSearchParams();
   const { form, isSubmitting, submitStatus, error } = useAppSelector((state) => state.contact);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ContactFormState, string>>>({});
@@ -326,7 +328,7 @@ export default function Contact({ embedded = false }: ContactProps) {
         </Button>
         <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
           {CONTACT_PAGE.formNote}{' '}
-          <MuiLink href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+          <MuiLink component="button" type="button" onClick={openConsult} sx={{ verticalAlign: 'baseline' }}>
             Pick a time
           </MuiLink>
           .

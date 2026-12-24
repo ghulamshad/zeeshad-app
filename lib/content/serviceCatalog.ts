@@ -16,8 +16,6 @@ export type ServiceGroup = ServicePage & {
   children: readonly ServicePage[];
 };
 
-const UP = '/images/uploads';
-
 export const SERVICE_GROUPS: readonly ServiceGroup[] = [
   {
     slug: 'digital-marketing',
@@ -27,7 +25,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     hero: 'Digital marketing that brings in the right enquiries.',
     heroBody:
       'Social, content, email, performance, and paid search planned as one marketing system. Each channel has a clear job, a written scope, and reporting you can read.',
-    image: `${UP}/2025/10/digital-mark-img.png`,
+    image: '/images/photos/digital-marketing.jpg',
     metaTitle: 'Digital Marketing Services',
     metaDescription:
       'Social media, content, email, performance, and pay-per-click advertising for businesses that need visibility, enquiries, and booked work.',
@@ -46,7 +44,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Social media that keeps the brand in front of buyers.',
         heroBody:
           'We plan the calendar, write and design the posts, publish on the agreed channels, and run paid social when the scope includes ads. You approve the plan and see what went live.',
-        image: `${UP}/2025/10/digital-mark-img.png`,
+        image: '/images/photos/social-media.jpg',
         metaTitle: 'Social Media Marketing',
         metaDescription:
           'Social media planning, content, publishing, and paid social for businesses that need a consistent presence and clearer enquiries.',
@@ -65,7 +63,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Content that explains the offer and supports the sale.',
         heroBody:
           'We write and structure content for the website, campaigns, and follow-up. Each piece has a job: rank, educate, or move a lead to the next step.',
-        image: '/images/brand/studio-desk.jpg',
+        image: '/images/photos/content-marketing.jpg',
         metaTitle: 'Content Marketing',
         metaDescription:
           'Website copy, articles, and campaign content written to explain the offer, support search, and help sales conversations.',
@@ -84,7 +82,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Email that follows up while the lead is still warm.',
         heroBody:
           'We set up the list, write the sequence, and send campaigns that match the offer. New enquiries get a follow-up path instead of sitting in an inbox.',
-        image: '/images/ai/customer.jpg',
+        image: '/images/photos/email-marketing.jpg',
         metaTitle: 'Email Marketing',
         metaDescription:
           'Email sequences and campaigns that follow up leads, support launches, and keep customers informed.',
@@ -103,7 +101,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Paid campaigns judged on the number that matters.',
         heroBody:
           'Performance marketing here means ads, landing paths, and tracking set up against a target such as cost per lead or booked jobs. We review the numbers and change what is not working.',
-        image: '/images/brand/hero-atmosphere.jpg',
+        image: '/images/photos/performance-marketing.jpg',
         metaTitle: 'Performance Marketing',
         metaDescription:
           'Performance marketing with paid campaigns, tracking, and weekly adjustments against leads, bookings, and cost.',
@@ -122,7 +120,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Pay-per-click ads aimed at people already searching.',
         heroBody:
           'We build search and paid campaigns around the queries that match the offer, send that traffic to a matching page, and report spend, clicks, and leads.',
-        image: '/images/FacebookAds.png',
+        image: '/images/photos/ppc-advertising.jpg',
         metaTitle: 'Pay Per Click Advertising',
         metaDescription:
           'Pay-per-click advertising for search and paid campaigns, with matching landing pages and reporting on spend and leads.',
@@ -143,7 +141,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     hero: 'Digital solutions built around the way the business works.',
     heroBody:
       'Websites, mobile apps, and custom software scoped in writing, built in milestones, and handed over with the accounts and files in your name.',
-    image: '/images/brand/hero-atmosphere.jpg',
+    image: '/images/photos/digital-solutions.jpg',
     metaTitle: 'Digital Solutions',
     metaDescription:
       'Website development, mobile app development, and custom software solutions scoped around how the business actually works.',
@@ -162,7 +160,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Websites that explain the offer and make enquiry simple.',
         heroBody:
           'We design and build business websites with clear pages, mobile layouts, and a contact path. The site is set up so your team can update the content that changes.',
-        image: `${UP}/2025/10/web-development-img.webp`,
+        image: '/images/photos/website-development.jpg',
         metaTitle: 'Website Development',
         metaDescription:
           'Business website development with clear pages, mobile layouts, and a simple path for visitors to enquire.',
@@ -181,7 +179,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Mobile apps scoped to the jobs that matter first.',
         heroBody:
           'We plan the first release around the core tasks, design the screens, and build an app your users can actually complete those tasks in. Later features wait until the first version is in use.',
-        image: `${UP}/2025/10/mobile-app-dev.webp`,
+        image: '/images/photos/mobile-app.jpg',
         metaTitle: 'Mobile App Development',
         metaDescription:
           'Mobile app development for customer and staff apps, scoped to the first release and built in reviewable milestones.',
@@ -200,7 +198,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         hero: 'Custom software for the process the business already runs.',
         heroBody:
           'When spreadsheets and generic tools slow the work down, we scope a custom system: the data, the roles, the screens, and the handover. You review working software at each milestone.',
-        image: '/images/brand/systems-modules.jpg',
+        image: '/images/photos/custom-software.jpg',
         metaTitle: 'Custom Software Solutions',
         metaDescription:
           'Custom software solutions and internal tools scoped around the business process, delivered in milestones with a clear handover.',
@@ -221,7 +219,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     hero: 'Business consultancy before the build or campaign starts.',
     heroBody:
       'A standalone advisory engagement for scope, priorities, and the next step. Use it when the business needs a clear plan before hiring a build or a marketing team.',
-    image: '/images/ai/handshake.jpg',
+    image: '/images/photos/consultancy.jpg',
     metaTitle: 'Business Consultancy',
     metaDescription:
       'Standalone business consultancy on scope, priorities, and the next step before a website, software, or marketing engagement starts.',

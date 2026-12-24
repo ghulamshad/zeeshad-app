@@ -1,9 +1,9 @@
 'use client';
 
 import { Box, Container, Typography } from '@mui/material';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
+import { ConsultCta } from '@/components/consult/ConsultButton';
 import { ASSETS, INSPIRED_ROI } from '@/lib/content/inspiredHome';
 import { WS, wsCommonBtnSx, wsH2Sx, wsToptitleSx } from '@/lib/wsDesign';
 
@@ -178,9 +178,7 @@ export default function DeliveryCompareSection() {
         </Box>
 
         <Box sx={{ textAlign: 'center', mt: { xs: 3.5, md: '48px' } }}>
-          <Box
-            component={Link}
-            href={INSPIRED_ROI.cta.href}
+          <ConsultCta
             sx={{
               ...wsCommonBtnSx,
               width: { xs: '100%', sm: 'auto' },
@@ -193,7 +191,7 @@ export default function DeliveryCompareSection() {
           >
             {INSPIRED_ROI.cta.label}
             <Box component="img" src={ASSETS.btnArrow} alt="" />
-          </Box>
+          </ConsultCta>
         </Box>
       </Container>
     </Box>

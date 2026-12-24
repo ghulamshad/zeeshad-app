@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import MarketingClosing from '@/components/pages/MarketingClosing';
 import { RESOURCES_PAGE, SCOPING_CTA } from '@/lib/content/marketing';
 
@@ -93,9 +93,9 @@ export default function ResourcesContent() {
             <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{RESOURCES_PAGE.note}</Typography>
           </Box>
 
-          <Button component={Link} href={SCOPING_CTA.href} variant="contained" endIcon={<ArrowForward />}>
+          <ConsultButton variant="contained" endIcon={<ArrowForward />}>
             {SCOPING_CTA.label}
-          </Button>
+          </ConsultButton>
         </Container>
 
         <MarketingClosing />

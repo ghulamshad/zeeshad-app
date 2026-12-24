@@ -2,10 +2,11 @@
 
 import { Container, Box, Typography, Button, Stack } from '@mui/material';
 import Link from 'next/link';
-import { ArrowForward, Launch } from '@mui/icons-material';
+import { ArrowForward } from '@mui/icons-material';
 import { Reveal, Stagger, StaggerItem } from '@/components/Motion';
 import { MARKETING_TEASER } from '@/lib/content/solutions';
 import { PRODUCTS } from '@/lib/content/site';
+import ConsultButton from '@/components/consult/ConsultButton';
 
 export default function Products() {
   return (
@@ -40,9 +41,7 @@ export default function Products() {
               <Typography sx={{ color: 'text.secondary', mb: 3.5, fontSize: '1.05rem', maxWidth: 480 }}>
                 {MARKETING_TEASER.line}
               </Typography>
-              <Button
-                component={Link}
-                href="/contact?interest=Digital%20marketing"
+              <ConsultButton
                 variant="contained"
                 endIcon={<ArrowForward />}
                 sx={{
@@ -51,7 +50,7 @@ export default function Products() {
                 }}
               >
                 Discuss marketing work
-              </Button>
+              </ConsultButton>
             </Reveal>
 
             <Stagger>
@@ -105,10 +104,10 @@ export default function Products() {
               Products
             </Typography>
             <Typography variant="h2" component="h2" sx={{ mb: 1.5, maxWidth: 640 }}>
-              Live products and delivery frameworks—labelled honestly
+              Software solutions built for daily operations
             </Typography>
             <Typography sx={{ color: 'text.secondary', mb: 4, maxWidth: 560 }}>
-              Commercial products you can open today, plus internal frameworks used on custom builds.
+              School, ERP/POS, hospital, CRM, gym, and social media systems from ZeeShad.
             </Typography>
           </Reveal>
 
@@ -133,9 +132,6 @@ export default function Products() {
                   flexDirection: 'column',
                 }}
               >
-                <Typography variant="overline" sx={{ color: 'products.main', mb: 1, display: 'block' }}>
-                  {product.status}
-                </Typography>
                 <Typography variant="h3" component="h3" sx={{ mb: 1.25, fontSize: '1.2rem' }}>
                   {product.name}
                 </Typography>
@@ -149,28 +145,8 @@ export default function Products() {
                     endIcon={<ArrowForward sx={{ fontSize: 16 }} />}
                     sx={{ color: 'products.main', fontWeight: 700, px: 0, alignSelf: 'flex-start' }}
                   >
-                    Product details
+                    {product.ctaLabel}
                   </Button>
-                  {product.href ? (
-                    <Button
-                      component="a"
-                      href={product.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      endIcon={<Launch sx={{ fontSize: 16 }} />}
-                      sx={{ color: 'text.secondary', fontWeight: 600, px: 0, alignSelf: 'flex-start' }}
-                    >
-                      {product.ctaLabel}
-                    </Button>
-                  ) : (
-                    <Button
-                      component={Link}
-                      href={product.ctaHref}
-                      sx={{ color: 'text.secondary', fontWeight: 600, px: 0, alignSelf: 'flex-start' }}
-                    >
-                      {product.ctaLabel}
-                    </Button>
-                  )}
                 </Stack>
               </Box>
             ))}

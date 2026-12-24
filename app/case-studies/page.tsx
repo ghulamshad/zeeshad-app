@@ -4,12 +4,12 @@ import CaseStudiesContent from '@/components/pages/CaseStudiesContent';
 export const metadata: Metadata = {
   title: 'Case Studies',
   description:
-    'ZeeShad case studies with campaign results for hospitality, e-commerce, B2B, apps, events, and merch brands.',
+    'Campaign stories from ZeeShad: what the client needed, what we ran, and the numbers that followed.',
   alternates: { canonical: '/case-studies' },
   openGraph: {
     title: 'Case Studies | ZeeShad',
     description:
-      'ZeeShad case studies with campaign results for hospitality, e-commerce, B2B, apps, events, and merch brands.',
+      'Campaign stories from ZeeShad: what the client needed, what we ran, and the numbers that followed.',
     url: '/case-studies',
   },
 };

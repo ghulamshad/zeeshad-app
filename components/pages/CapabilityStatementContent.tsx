@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import { COMPANY, POSITIONING } from '@/lib/content/site';
 
 /**
@@ -43,14 +44,9 @@ export default function CapabilityStatementContent() {
             with a brief or RFP summary.
           </Typography>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-            <Button
-              component={Link}
-              href="/contact?interest=Enterprise%20%2F%20government%20inquiry"
-              variant="contained"
-              endIcon={<ArrowForward />}
-            >
+            <ConsultButton variant="contained" endIcon={<ArrowForward />}>
               Request a Proposal
-            </Button>
+            </ConsultButton>
             <Button component={Link} href="/enterprise-government" variant="outlined">
               Back to enterprise pathway
             </Button>

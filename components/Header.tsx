@@ -23,9 +23,11 @@ import { usePathname } from 'next/navigation';
 import { Menu, Close, NorthEast, KeyboardArrowDown, ExpandMore } from '@mui/icons-material';
 import { HEADER_CTAS, HEADER_NAV } from '@/lib/content/site';
 import { SERVICE_GROUPS } from '@/lib/content/serviceCatalog';
+import { useConsult } from '@/components/consult/ConsultContext';
 
 export default function Header() {
   const pathname = usePathname();
+  const { openConsult } = useConsult();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -78,12 +80,13 @@ export default function Header() {
 
   const discoveryCta = (
     <Button
-      component={Link}
-      href={HEADER_CTAS.primary.href}
       variant="contained"
       size="small"
       endIcon={<NorthEast sx={{ fontSize: 14 }} />}
-      onClick={() => setMobileOpen(false)}
+      onClick={() => {
+        setMobileOpen(false);
+        openConsult();
+      }}
       sx={{
         fontSize: '0.8125rem',
         fontWeight: 700,
@@ -383,10 +386,9 @@ export default function Header() {
                     </Typography>
                   </Box>
                   <Button
-                    component={Link}
-                    href="/contact"
                     variant="contained"
                     endIcon={<NorthEast sx={{ fontSize: 14 }} />}
+                    onClick={() => openConsult()}
                     sx={{
                       mt: 2,
                       alignSelf: 'flex-start',
@@ -558,11 +560,12 @@ export default function Header() {
             {HEADER_CTAS.secondary.label}
           </Button>
           <Button
-            component={Link}
-            href={HEADER_CTAS.primary.href}
             variant="contained"
             fullWidth
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              setMobileOpen(false);
+              openConsult();
+            }}
             sx={{ textTransform: 'none', fontWeight: 700, borderRadius: 1, py: 1.1 }}
           >
             {HEADER_CTAS.primary.label}

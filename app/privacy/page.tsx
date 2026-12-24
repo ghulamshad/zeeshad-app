@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
-import { Container, Box, Typography, Button } from '@mui/material';
+import { Container, Box, Typography } from '@mui/material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import { HQ, PRIVACY_PAGE, SCOPING_CTA } from '@/lib/content/marketing';
 
 export default function PrivacyPage() {
@@ -44,9 +44,9 @@ export default function PrivacyPage() {
             ))}
           </Box>
 
-          <Button component={Link} href={SCOPING_CTA.href} variant="contained" sx={{ mt: 4 }}>
+          <ConsultButton variant="contained" sx={{ mt: 4 }}>
             {SCOPING_CTA.label}
-          </Button>
+          </ConsultButton>
         </Container>
       </Box>
     </SiteChrome>

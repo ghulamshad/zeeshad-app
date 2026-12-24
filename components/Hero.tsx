@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowForward } from '@mui/icons-material';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HOME_HERO, HOW_WE_WORK, SOLUTION_PILLARS } from '@/lib/content/site';
+import ConsultButton from '@/components/consult/ConsultButton';
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -88,16 +89,14 @@ export default function Hero() {
               {HOME_HERO.body}
             </Typography>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mb: 4 }}>
-              <Button
-                component={Link}
-                href={HOME_HERO.primaryCta.href}
+              <ConsultButton
                 variant="contained"
                 size="large"
                 endIcon={<ArrowForward />}
                 sx={{ px: 3.25, py: 1.55, fontSize: '1rem' }}
               >
                 {HOME_HERO.primaryCta.label}
-              </Button>
+              </ConsultButton>
               <Button
                 component={Link}
                 href={HOME_HERO.secondaryCta.href}

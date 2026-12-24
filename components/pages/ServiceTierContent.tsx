@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
-import { Box, Container, Typography, Button } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import MarketingClosing from '@/components/pages/MarketingClosing';
 import {
   SCOPING_CTA,
@@ -56,9 +56,9 @@ export default function ServiceTierContent({ tier }: ServiceTierContentProps) {
               {tier.heroBody}
             </Typography>
             <Typography sx={{ fontWeight: 600, mb: 3 }}>{tier.fee}</Typography>
-            <Button component={Link} href={SCOPING_CTA.href} variant="contained" endIcon={<ArrowForward />}>
+            <ConsultButton variant="contained" endIcon={<ArrowForward />}>
               {SCOPING_CTA.label}
-            </Button>
+            </ConsultButton>
           </Container>
         </Box>
 
@@ -67,15 +67,9 @@ export default function ServiceTierContent({ tier }: ServiceTierContentProps) {
           {tier.slug === 'combined-channels' ? <CombinedSections /> : null}
           {tier.slug === 'full-handoff' ? <FullHandoffSections /> : null}
 
-          <Button
-            component={Link}
-            href={SCOPING_CTA.href}
-            variant="contained"
-            endIcon={<ArrowForward />}
-            sx={{ mt: 2 }}
-          >
+          <ConsultButton variant="contained" endIcon={<ArrowForward />} sx={{ mt: 2 }}>
             {SCOPING_CTA.label}
-          </Button>
+          </ConsultButton>
         </Container>
 
         <MarketingClosing />

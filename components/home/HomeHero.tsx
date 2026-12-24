@@ -3,9 +3,9 @@
 import { useEffect, useRef } from 'react';
 import { Box, Container, Typography, Button } from '@mui/material';
 import Image from 'next/image';
-import Link from 'next/link';
 import { NorthEast, KeyboardArrowDown } from '@mui/icons-material';
 import { ASSETS, INSPIRED_HERO } from '@/lib/content/inspiredHome';
+import { useConsult } from '@/components/consult/ConsultContext';
 
 const PLAYBACK_RATE = 1;
 
@@ -30,6 +30,7 @@ const accentSx = {
 
 export default function HomeHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const { openConsult } = useConsult();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -79,6 +80,7 @@ export default function HomeHero() {
                 objectFit: 'cover',
                 display: 'block',
                 pointerEvents: 'none',
+                opacity: { xs: 0.1, md: 1 },
               },
             }}
           >
@@ -156,8 +158,12 @@ export default function HomeHero() {
               position: 'absolute',
               inset: 0,
               background: {
-                xs: 'linear-gradient(180deg, rgba(5,10,24,0.18) 0%, rgba(5,10,24,0.38) 28%, rgba(5,10,24,0.82) 58%, #050A18 78%, #050A18 100%)',
+                xs: 'linear-gradient(180deg, rgba(5,10,24,0.72) 0%, rgba(5,10,24,0.82) 42%, rgba(5,10,24,0.94) 100%)',
                 md: 'linear-gradient(105deg, #050A18 0%, #050A18 40%, rgba(5,10,24,0.88) 52%, rgba(5,10,24,0.35) 68%, transparent 82%)',
+              },
+              boxShadow: {
+                xs: 'inset 0 0 120px rgba(0,0,0,0.72), inset 0 40px 80px rgba(5,10,24,0.55)',
+                md: 'none',
               },
             }}
           />
@@ -179,7 +185,7 @@ export default function HomeHero() {
                 sx={{
                   fontFamily: 'var(--font-manrope), Manrope, sans-serif',
                   fontWeight: 800,
-                  fontSize: { xs: '1.55rem', sm: '2rem', md: '2.45rem' },
+                  fontSize: { xs: 'clamp(1.32rem, 6.35vw, 1.55rem)', sm: '2rem', md: '2.45rem' },
                   letterSpacing: '-0.03em',
                   lineHeight: 1.12,
                   color: '#fff',
@@ -187,13 +193,17 @@ export default function HomeHero() {
                   textShadow: '0 8px 28px rgba(0,0,0,0.45)',
                 }}
               >
-                {INSPIRED_HERO.h1Lead}
-                <Box component="span" sx={{ display: 'block' }}>
+                <Box component="span" sx={{ display: { xs: 'block', md: 'inline' }, whiteSpace: { xs: 'nowrap', md: 'normal' } }}>
+                  {INSPIRED_HERO.h1Lead}
+                </Box>{' '}
+                <Box component="span" sx={{ display: { xs: 'block', md: 'inline' }, whiteSpace: { xs: 'nowrap', md: 'normal' } }}>
                   {INSPIRED_HERO.h1Trust}{' '}
                   <Box component="span" sx={highlightSx}>
                     {INSPIRED_HERO.clients}
                   </Box>{' '}
-                  in{' '}
+                  in
+                </Box>{' '}
+                <Box component="span" sx={{ display: { xs: 'block', md: 'inline' } }}>
                   <Box
                     component="span"
                     sx={{
@@ -298,8 +308,7 @@ export default function HomeHero() {
               </Box>
 
               <Button
-                component={Link}
-                href={INSPIRED_HERO.cta.href}
+                onClick={openConsult}
                 variant="contained"
                 endIcon={<NorthEast sx={{ fontSize: 16 }} />}
                 sx={{
@@ -331,6 +340,7 @@ export default function HomeHero() {
             right: 18,
             top: '50%',
             transform: 'translateY(-50%)',
+            flexDirection: 'column',
             writingMode: 'vertical-rl',
             alignItems: 'center',
             gap: 1,
@@ -344,9 +354,10 @@ export default function HomeHero() {
           }}
         >
           Scroll down
-          <KeyboardArrowDown sx={{ fontSize: 18, transform: 'rotate(90deg)' }} />
+          <KeyboardArrowDown sx={{ fontSize: 18, writingMode: 'horizontal-tb' }} />
         </Box>
       </Box>
     </Box>
   );
 }
+

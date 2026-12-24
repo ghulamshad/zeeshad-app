@@ -1,91 +1,141 @@
 'use client';
 
 import Link from 'next/link';
-import { Box, Container, Typography, Button, Stack } from '@mui/material';
-import { ArrowBack, ArrowForward, Launch } from '@mui/icons-material';
+import { Box, Container, Typography, Button } from '@mui/material';
+import { ArrowForward, CheckCircle } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
-import { POSITIONING, type ProductRecord } from '@/lib/content/site';
+import ConsultButton from '@/components/consult/ConsultButton';
+import PageHero from '@/components/pages/PageHero';
+import ProductClosing from '@/components/pages/ProductClosing';
+import type { ProductRecord } from '@/lib/content/products';
+
+const cardSx = {
+  p: { xs: 2.5, md: 3 },
+  borderRadius: 3,
+  bgcolor: '#fff',
+  border: '1px solid #E3E7EF',
+  height: '100%',
+} as const;
 
 export default function ProductDetailContent({ product }: { product: ProductRecord }) {
   return (
     <SiteChrome>
       <Box component="main" id="main-content" sx={{ bgcolor: 'background.default' }}>
-        <Container maxWidth="md" sx={{ py: { xs: 6, md: 9 } }}>
-          <Button component={Link} href="/products" startIcon={<ArrowBack />} sx={{ mb: 3, px: 0 }}>
-            All products
-          </Button>
-          <Typography variant="overline" sx={{ color: 'products.main', mb: 1.5, display: 'block' }}>
-            {product.status}
+        <PageHero
+          title={product.hero}
+          body={product.purpose}
+          image={product.image}
+          imageAlt={product.name}
+          imageFit="contain"
+          actions={
+            <>
+              <ConsultButton variant="contained" endIcon={<ArrowForward />}>
+                Book a Demo!
+              </ConsultButton>
+              <Button
+                component={Link}
+                href="/products"
+                variant="outlined"
+                sx={{
+                  borderColor: 'rgba(255,255,255,0.35)',
+                  color: '#fff',
+                  '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.06)' },
+                }}
+              >
+                All products
+              </Button>
+            </>
+          }
+        />
+
+        <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
+          <Typography sx={{ color: 'text.secondary', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: 860 }}>
+            {product.intro}
           </Typography>
-          <Typography
-            variant="h1"
+        </Container>
+
+        <Container maxWidth="lg" sx={{ pb: { xs: 7, md: 10 } }}>
+          <Typography variant="overline" sx={{ color: '#FF5900', display: 'block', mb: 1 }}>
+            Benefits
+          </Typography>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.6rem', md: '2rem' }, mb: 4, maxWidth: 760 }}>
+            {product.benefitsTitle}
+          </Typography>
+          <Box
             sx={{
-              fontSize: { xs: '2rem', md: '2.5rem' },
-              fontWeight: 800,
-              letterSpacing: '-0.03em',
-              mb: 2,
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+              gap: 2.5,
             }}
           >
-            {product.name}
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', mb: 2, lineHeight: 1.75 }}>
-            {POSITIONING}
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', fontSize: '1.1rem', mb: 3, lineHeight: 1.75 }}>
-            {product.purpose}
-          </Typography>
-          <Typography sx={{ mb: 1, fontWeight: 700 }}>Intended customer</Typography>
-          <Typography sx={{ color: 'text.secondary', mb: 4, lineHeight: 1.7 }}>{product.customer}</Typography>
-
-          <Typography sx={{ mb: 2, fontWeight: 700 }}>Key capabilities</Typography>
-          <Box component="ul" sx={{ m: 0, mb: 4, pl: 2.5 }}>
-            {product.features.map((f) => (
-              <Box component="li" key={f} sx={{ mb: 1, color: 'text.secondary', lineHeight: 1.6 }}>
-                {f}
+            {product.benefits.map((item) => (
+              <Box key={item.title} sx={cardSx}>
+                <Typography sx={{ fontWeight: 800, mb: 1.25, fontSize: '1.08rem' }}>{item.title}</Typography>
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{item.body}</Typography>
               </Box>
             ))}
           </Box>
-
-          {product.status.includes('framework') && (
-            <Box
-              sx={{
-                p: 2.5,
-                mb: 4,
-                borderRadius: 2,
-                bgcolor: 'background.paper',
-                border: '1px solid',
-                borderColor: 'divider',
-              }}
-            >
-              <Typography sx={{ fontSize: '0.95rem', color: 'text.secondary', lineHeight: 1.65 }}>
-                This is an internal delivery framework used on client engagements. It is not offered as
-                a public SaaS subscription.
-              </Typography>
-            </Box>
-          )}
-
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-            {product.href ? (
-              <Button
-                component="a"
-                href={product.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="contained"
-                endIcon={<Launch />}
-              >
-                {product.ctaLabel}
-              </Button>
-            ) : (
-              <Button component={Link} href={product.ctaHref} variant="contained" endIcon={<ArrowForward />}>
-                {product.ctaLabel}
-              </Button>
-            )}
-            <Button component={Link} href="/contact" variant="outlined">
-              Discuss Your Project
-            </Button>
-          </Stack>
         </Container>
+
+        <Box sx={{ bgcolor: '#fff', borderTop: '1px solid #E3E7EF', borderBottom: '1px solid #E3E7EF' }}>
+          <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+            <Typography variant="h2" sx={{ fontSize: { xs: '1.6rem', md: '2rem' }, mb: 3, maxWidth: 760 }}>
+              {product.challengesTitle}
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, maxWidth: 860 }}>
+              {product.challenges.map((item) => (
+                <Box key={item} sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start' }}>
+                  <CheckCircle sx={{ color: '#2457F5', fontSize: 20, mt: '2px' }} />
+                  <Typography sx={{ color: '#0B1324', lineHeight: 1.65 }}>{item}</Typography>
+                </Box>
+              ))}
+            </Box>
+          </Container>
+        </Box>
+
+        <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+          <Typography variant="overline" sx={{ color: '#FF5900', display: 'block', mb: 1 }}>
+            Features
+          </Typography>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.6rem', md: '2rem' }, mb: 4, maxWidth: 760 }}>
+            {product.featuresTitle}
+          </Typography>
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' },
+              gap: 2.5,
+            }}
+          >
+            {product.features.map((feature, index) => (
+              <Box key={feature.title} sx={cardSx}>
+                <Typography sx={{ color: '#2457F5', fontWeight: 800, fontSize: '0.85rem', mb: 1.25 }}>
+                  {String(index + 1).padStart(2, '0')}
+                </Typography>
+                <Typography sx={{ fontWeight: 800, mb: 1.25, fontSize: '1.08rem' }}>{feature.title}</Typography>
+                <Typography sx={{ color: 'text.secondary', lineHeight: 1.65 }}>{feature.body}</Typography>
+              </Box>
+            ))}
+          </Box>
+        </Container>
+
+        {product.closingTitle && product.closingBody ? (
+          <Box sx={{ bgcolor: 'background.paper', borderTop: '1px solid', borderColor: 'divider' }}>
+            <Container maxWidth="lg" sx={{ py: { xs: 7, md: 9 } }}>
+              <Typography variant="h2" sx={{ fontSize: { xs: '1.6rem', md: '2rem' }, mb: 2 }}>
+                {product.closingTitle}
+              </Typography>
+              <Typography sx={{ color: 'text.secondary', fontSize: '1.05rem', lineHeight: 1.75, maxWidth: 860 }}>
+                {product.closingBody}
+              </Typography>
+            </Container>
+          </Box>
+        ) : null}
+
+        <ProductClosing
+          title={`See ${product.name} in a live demo.`}
+          body="Call ZeeShad to talk through the product, or drop an inquiry and we will reply with the next step."
+        />
       </Box>
     </SiteChrome>
   );

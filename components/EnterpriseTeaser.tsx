@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowForward } from '@mui/icons-material';
 import { Reveal } from '@/components/Motion';
 import { ENTERPRISE_PAGE } from '@/lib/content/site';
+import ConsultButton from '@/components/consult/ConsultButton';
 
 export default function EnterpriseTeaser() {
   return (
@@ -48,9 +49,9 @@ export default function EnterpriseTeaser() {
                 >
                   Enterprise pathway
                 </Button>
-                <Button component={Link} href="/contact?interest=Enterprise%20%2F%20government%20inquiry" variant="outlined">
+                <ConsultButton variant="outlined">
                   Request a Proposal
-                </Button>
+                </ConsultButton>
               </Stack>
             </Box>
             <Box

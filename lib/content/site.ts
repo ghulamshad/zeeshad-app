@@ -117,77 +117,8 @@ export const SOLUTION_PILLARS = [
   },
 ] as const;
 
-export type ProductStatus =
-  | 'Commercial product'
-  | 'Available for demonstration'
-  | 'Pilot / beta'
-  | 'Internal delivery framework'
-  | 'Concept / prototype';
-
-export type ProductRecord = {
-  slug: string;
-  name: string;
-  status: ProductStatus;
-  purpose: string;
-  customer: string;
-  features: string[];
-  href?: string;
-  ctaLabel: string;
-  ctaHref: string;
-};
-
-/** Only verified public products and honestly labelled frameworks */
-export const PRODUCTS: ProductRecord[] = [
-  {
-    slug: 'zeeshad-desk',
-    name: 'ZeeShad Desk',
-    status: 'Commercial product',
-    purpose:
-      'A browser-based desk for trading houses: follow-ups, quotes, yard stock, deliveries and invoices in Pakistani rupees.',
-    customer: 'Owners and sales heads of trading houses that quote, keep a yard, and invoice in rupees.',
-    features: [
-      'Follow-ups on the account',
-      'Quote to order to delivery to invoice',
-      'Stock and books from the same records',
-      'Company subscription with roles',
-    ],
-    href: 'https://desk.zeeshad.com/',
-    ctaLabel: 'Open ZeeShad Desk',
-    ctaHref: 'https://desk.zeeshad.com/',
-  },
-  {
-    slug: 'z-erp-framework',
-    name: 'Z-ERP',
-    status: 'Internal delivery framework',
-    purpose:
-      'An internal ERP delivery framework used on client projects for finance, inventory, HR and reporting modules. Not a public SaaS product.',
-    customer: 'Clients engaging ZeeShad for a custom ERP-style build.',
-    features: [
-      'Financial management modules',
-      'Inventory building blocks',
-      'HR and payroll patterns',
-      'Reporting tailored per engagement',
-    ],
-    ctaLabel: 'Discuss an ERP build',
-    ctaHref: '/contact?interest=Custom%20software',
-  },
-  {
-    slug: 'z-pos-framework',
-    name: 'Z-POS',
-    status: 'Internal delivery framework',
-    purpose:
-      'A POS-oriented delivery framework adapted for retail and hospitality projects. Not a public SaaS product.',
-    customer: 'Retail and hospitality operators needing counter sales tied to inventory.',
-    features: [
-      'Sales processing patterns',
-      'Inventory hooks',
-      'Payment integration patterns',
-      'Multi-location patterns',
-    ],
-    ctaLabel: 'Discuss a POS build',
-    ctaHref: '/contact?interest=Custom%20software',
-  },
-];
+export type { ProductRecord } from '@/lib/content/products';
+export { PRODUCTS } from '@/lib/content/products';
 
 export const DELIVERY_STEPS = [
   {
@@ -222,7 +153,6 @@ export const NAV_PRIMARY = [
   { href: '/approach', label: 'Approach' },
   { href: '/why-zeeshad', label: 'Why ZeeShad' },
   { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ] as const;
 
@@ -231,15 +161,13 @@ export const HEADER_NAV = [
   { id: 'about', label: 'About', href: '/about', mega: null },
   { id: 'services', label: 'Services', href: '/services', mega: null },
   { id: 'products', label: 'Products', href: '/products', mega: null },
-  { id: 'case-studies', label: 'Case Studies', href: '/#portfolio', mega: null },
-  { id: 'blog', label: 'Blog', href: '/blog', mega: null },
+  { id: 'case-studies', label: 'Case Studies', href: '/case-studies', mega: null },
 ] as const;
 
 export const HEADER_COMPANY_LINKS = [
   { href: '/about', title: 'About ZeeShad', desc: 'Software, web design, branding, SEO, and digital marketing' },
   { href: '/approach', title: 'Approach', desc: 'Scope, setup, execute, report' },
   { href: '/why-zeeshad', title: 'Why ZeeShad', desc: 'The option between hiring and an agency' },
-  { href: '/blog', title: 'Blog', desc: 'Notes on marketing, websites, and software' },
   { href: '/privacy', title: 'Privacy', desc: 'What the site collects and why' },
   { href: '/contact', title: 'Contact', desc: 'Book a scoping call' },
 ] as const;

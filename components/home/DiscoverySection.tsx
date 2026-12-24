@@ -1,17 +1,15 @@
 'use client';
 
-import { useState } from 'react';
 import { Box, Container, Typography, Link as MuiLink, Button } from '@mui/material';
 import Image from 'next/image';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { ASSETS, INSPIRED_CONTACT } from '@/lib/content/inspiredHome';
 import { COMPANY } from '@/lib/content/site';
-import { SCOPING_QUIZ } from '@/lib/content/scopingQuiz';
-import ScopingCallModal from '@/components/home/ScopingCallModal';
+import { useConsult } from '@/components/consult/ConsultContext';
 import { WS, wsH2LightSx } from '@/lib/wsDesign';
 
 export default function DiscoverySection() {
-  const [open, setOpen] = useState(false);
+  const { openConsult } = useConsult();
 
   return (
     <Box
@@ -119,14 +117,14 @@ export default function DiscoverySection() {
                 Get Started
               </Typography>
               <Typography sx={{ fontFamily: WS.fontDisplay, fontWeight: 700, fontSize: { xs: '1.55rem', md: '28px' }, color: WS.ink, mb: 1, letterSpacing: '-0.02em' }}>
-                Ready to book your scoping call?
+                Ready for a live consultation?
               </Typography>
               <Typography sx={{ fontFamily: WS.fontBody, color: WS.slate, mb: 3, lineHeight: 1.7, fontSize: '16px', maxWidth: 420 }}>
-                Tell us a bit about yourself in a short guided popup — we&apos;ll qualify the fit and schedule a focused call.
+                Answer a few questions about the business, then pick a time. We meet on Google Meet and the invite lands in your inbox.
               </Typography>
 
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, mb: 3.5 }}>
-                {['What describes you best', 'What you need help with', 'Your timeline & contact details'].map((line, i) => (
+                {['Where the business stands today', 'What ZeeShad should take on', 'A live time on Google Calendar'].map((line, i) => (
                   <Box key={line} sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
                     <Box
                       sx={{
@@ -154,7 +152,7 @@ export default function DiscoverySection() {
               </Box>
 
               <Button
-                onClick={() => setOpen(true)}
+                onClick={openConsult}
                 variant="contained"
                 endIcon={<ArrowForwardRoundedIcon />}
                 sx={{
@@ -162,7 +160,7 @@ export default function DiscoverySection() {
                   fontFamily: WS.fontBody,
                   fontWeight: 700,
                   fontSize: '16px',
-                  textTransform: 'capitalize',
+                  textTransform: 'none',
                   bgcolor: WS.cyan,
                   color: WS.white,
                   borderRadius: '100px',
@@ -172,7 +170,7 @@ export default function DiscoverySection() {
                   '&:hover': { bgcolor: WS.orange, boxShadow: 'none' },
                 }}
               >
-                {SCOPING_QUIZ.ctaOpen}
+                Schedule a Free Consultation
               </Button>
 
               <Typography component="div" sx={{ fontFamily: WS.fontBody, color: WS.slate, fontSize: '14px', mt: 3, lineHeight: 1.6 }}>
@@ -189,8 +187,6 @@ export default function DiscoverySection() {
           </Box>
         </Box>
       </Container>
-
-      <ScopingCallModal open={open} onClose={() => setOpen(false)} />
     </Box>
   );
 }

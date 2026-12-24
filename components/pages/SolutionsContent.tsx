@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Box, Container, Typography, Button, Stack } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import { SOLUTION_PILLARS } from '@/lib/content/site';
 import { SOLUTION_SERVICES, SOLUTIONS_HERO } from '@/lib/content/solutions';
 
@@ -32,9 +33,9 @@ export default function SolutionsContent() {
               {SOLUTIONS_HERO.subhead}
             </Typography>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-              <Button component={Link} href="/contact" variant="contained" endIcon={<ArrowForward />}>
+              <ConsultButton variant="contained" endIcon={<ArrowForward />}>
                 {SOLUTIONS_HERO.primaryCta}
-              </Button>
+              </ConsultButton>
               <Button component={Link} href="/products" variant="outlined">
                 {SOLUTIONS_HERO.secondaryCta}
               </Button>
@@ -101,16 +102,9 @@ export default function SolutionsContent() {
                   </Box>
                 ))}
               </Box>
-              <Button
-                component={Link}
-                href={`/contact?interest=${encodeURIComponent(
-                  pillar.slug === 'ai-automation' ? 'AI & automation' : 'Custom software'
-                )}`}
-                variant="contained"
-                endIcon={<ArrowForward />}
-              >
+              <ConsultButton variant="contained" endIcon={<ArrowForward />}>
                 Discuss Your Project
-              </Button>
+              </ConsultButton>
             </Box>
           ))}
 

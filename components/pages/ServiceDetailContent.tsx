@@ -6,6 +6,8 @@ import Image from 'next/image';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward, CheckCircle, ExpandMore } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
+import PageHero from '@/components/pages/PageHero';
 import { SCOPING_CTA } from '@/lib/content/marketing';
 import { COMPANY } from '@/lib/content/site';
 import { getServiceDetail } from '@/lib/content/serviceDetails';
@@ -43,102 +45,31 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
   return (
     <SiteChrome>
       <Box component="main" id="main-content" sx={{ bgcolor: '#F5F7FB' }}>
-        <Box
-          sx={{
-            position: 'relative',
-            overflow: 'hidden',
-            bgcolor: '#0B1324',
-            color: '#fff',
-          }}
-        >
-          <Box
-            aria-hidden
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'radial-gradient(circle at 85% 20%, rgba(36,87,245,0.38), transparent 32%), radial-gradient(circle at 10% 90%, rgba(255,89,0,0.22), transparent 28%)',
-            }}
-          />
-          <Container maxWidth="lg" sx={{ position: 'relative', py: { xs: 7, md: 10 } }}>
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', md: '1.05fr 0.95fr' },
-                gap: { xs: 4, md: 6 },
-                alignItems: 'center',
-              }}
-            >
-              <Box>
-                <Typography
-                  variant="overline"
-                  sx={{ color: '#FF5900', mb: 1.5, display: 'block', letterSpacing: '0.12em' }}
-                >
-                  {group && !isParent ? (
-                    <Box component={Link} href={group.href} sx={{ color: 'inherit', textDecoration: 'none' }}>
-                      {group.title}
-                    </Box>
-                  ) : (
-                    'Services'
-                  )}
-                </Typography>
-                <Typography
-                  variant="h1"
-                  sx={{
-                    fontSize: { xs: '2rem', md: '3rem' },
-                    fontWeight: 800,
-                    letterSpacing: '-0.03em',
-                    mb: 2,
-                    color: '#fff',
-                    maxWidth: 640,
-                  }}
-                >
-                  {hero}
-                </Typography>
-                <Typography sx={{ color: 'rgba(255,255,255,0.76)', fontSize: '1.05rem', maxWidth: 560, mb: 3.5, lineHeight: 1.75 }}>
-                  {heroBody}
-                </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
-                  <Button component={Link} href={SCOPING_CTA.href} variant="contained" endIcon={<ArrowForward />}>
-                    {SCOPING_CTA.label}
-                  </Button>
-                  <Button
-                    component={Link}
-                    href="/services"
-                    variant="outlined"
-                    sx={{
-                      borderColor: 'rgba(255,255,255,0.35)',
-                      color: '#fff',
-                      '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.06)' },
-                    }}
-                  >
-                    All services
-                  </Button>
-                </Box>
-              </Box>
-              <Box
+        <PageHero
+          title={hero}
+          body={heroBody}
+          image={service.image}
+          imageAlt={service.title}
+          actions={
+            <>
+              <ConsultButton variant="contained" endIcon={<ArrowForward />}>
+                {SCOPING_CTA.label}
+              </ConsultButton>
+              <Button
+                component={Link}
+                href="/services"
+                variant="outlined"
                 sx={{
-                  position: 'relative',
-                  width: '100%',
-                  height: { xs: 240, md: 380 },
-                  borderRadius: 4,
-                  overflow: 'hidden',
-                  boxShadow: '0 24px 60px rgba(0,0,0,0.35)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderColor: 'rgba(255,255,255,0.35)',
+                  color: '#fff',
+                  '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.06)' },
                 }}
               >
-                <Image
-                  src={service.image}
-                  alt={service.title}
-                  fill
-                  unoptimized
-                  sizes="(max-width: 900px) 100vw, 560px"
-                  style={{ objectFit: 'cover' }}
-                />
-              </Box>
-            </Box>
-          </Container>
-        </Box>
+                All services
+              </Button>
+            </>
+          }
+        />
 
         {detail ? (
           <>
@@ -420,9 +351,9 @@ export default function ServiceDetailContent({ service }: ServiceDetailContentPr
                 </Typography>
               </Box>
             </Box>
-            <Button component={Link} href="/contact" variant="contained" endIcon={<ArrowForward />}>
+            <ConsultButton variant="contained" endIcon={<ArrowForward />}>
               Contact us
-            </Button>
+            </ConsultButton>
           </Container>
         </Box>
       </Box>

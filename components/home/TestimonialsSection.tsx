@@ -99,13 +99,13 @@ export default function TestimonialsSection() {
                 sx={{
                   m: 0,
                   position: 'relative',
-                  p: { xs: '20px 18px 108px', md: '26px 30px 110px' },
+                  p: { xs: '20px 18px 196px', md: '26px 30px 110px' },
                   borderRadius: '20px',
                   bgcolor: WS.white,
                   boxShadow: '0 10px 18px rgba(54,116,185,0.18)',
                   overflow: 'hidden',
                   height: '100%',
-                  minHeight: { xs: 320, md: 370 },
+                  minHeight: { xs: 400, md: 370 },
                 }}
               >
                 <Box
@@ -177,16 +177,16 @@ export default function TestimonialsSection() {
                 <Box
                   sx={{
                     position: 'absolute',
-                    bottom: { xs: -28, md: -49 },
-                    right: { xs: -24, md: -95 },
-                    width: { xs: 112, md: 328 },
-                    height: { xs: 112, md: 328 },
+                    bottom: { xs: 18, md: -49 },
+                    right: { xs: 18, md: -95 },
+                    width: { xs: 168, md: 328 },
+                    height: { xs: 168, md: 328 },
                     borderRadius: '50%',
                     overflow: 'hidden',
                     zIndex: 2,
                   }}
                 >
-                  <Image src={t.image} alt={t.name} fill unoptimized sizes="328px" style={{ objectFit: 'cover' }} />
+                  <Image src={t.image} alt={t.name} fill unoptimized sizes="(max-width: 900px) 168px, 328px" style={{ objectFit: 'cover', objectPosition: 'center top' }} />
                 </Box>
               </Box>
             </Box>

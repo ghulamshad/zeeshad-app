@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowForward } from '@mui/icons-material';
 import { motion, useReducedMotion } from 'framer-motion';
 import { CTA_BAND } from '@/lib/content/solutions';
+import ConsultButton from '@/components/consult/ConsultButton';
 
 export default function CTASection() {
   const reduce = useReducedMotion();
@@ -70,16 +71,14 @@ export default function CTASection() {
               justifyContent="center"
               alignItems="center"
             >
-              <Button
-                component={Link}
-                href="/contact"
+              <ConsultButton
                 variant="contained"
                 size="large"
                 endIcon={<ArrowForward />}
                 sx={{ px: 3.5, py: 1.6 }}
               >
                 {CTA_BAND.primary}
-              </Button>
+              </ConsultButton>
               <Button
                 component={Link}
                 href="/solutions"

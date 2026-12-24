@@ -29,6 +29,31 @@ export type CaseStudy = {
 
 const IMG = '/images/case-studies';
 
+export const CASE_STUDIES_PAGE = {
+  headline: 'The work, and what came back.',
+  body: 'These are campaigns we ran for real businesses. Some needed bookings. Some needed walk-ins, installs, or a sales pipeline. Below is what they asked for, what we ran, and the numbers that followed.',
+  storiesTitle: 'Client stories',
+  processTitle: 'How a campaign usually runs',
+  process: [
+    {
+      title: 'Start with the offer',
+      line: 'We sit with the business, look at who already buys, and agree the number that matters: bookings, leads, installs, or sales.',
+    },
+    {
+      title: 'Put it in front of the right people',
+      line: 'Ads, social, search, or email, depending on where those buyers already spend time. Creative follows the offer, not a template.',
+    },
+    {
+      title: 'Stay with them after the click',
+      line: 'A first visit is rarely the sale. We keep the follow-up going with the site, email, and the next post or ad.',
+    },
+    {
+      title: 'Read the numbers and adjust',
+      line: 'We watch what came in, cut what is wasting spend, and put more behind what is actually bringing people through the door.',
+    },
+  ],
+} as const;
+
 export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'sicily-artists-retreats',
@@ -38,18 +63,18 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'Hospitality and art retreats',
     period: '2023 – 2025',
     problem:
-      'Sicily Artists Retreats needed more workshop registrations from artists around the world, and a steadier way to stay in touch with people who showed interest.',
+      'The retreats were good. The problem was getting artists from other countries to hear about them, then book a workshop instead of just liking a photo.',
     scope: 'Facebook Ads, Instagram Ads, Google Ads, SEO, and email marketing.',
-    role: 'Campaign strategy, creative, SEO, and lead nurture',
+    role: 'We planned the campaigns, made the creative, handled SEO, and kept the follow-up going.',
     solution:
-      'Targeted campaigns put the art workshops in front of artists worldwide. SEO and email marketing kept interested artists engaged after the first click.',
+      'Artists started finding the workshops, registering, and coming back into the inbox after the first visit. The retreats became easier to find in the art community.',
     approach:
-      'We ran paid campaigns on Facebook, Instagram, and Google Ads to raise awareness of the workshops, then used SEO and email to nurture potential clients for the long term.',
+      'We ran Facebook, Instagram, and Google ads aimed at artists, then used SEO and email so people who showed interest did not disappear after one click.',
     results: [
-      '10x ROI',
-      '300 leads a month',
-      '5.6M+ impressions',
-      '2.4M+ reach',
+      '10x return on the ad spend',
+      'About 300 leads a month',
+      'More than 5.6 million impressions',
+      'More than 2.4 million people reached',
     ],
     metrics: [
       { value: '10x', label: 'ROI' },
@@ -64,7 +89,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
       attribution: 'Rosetta V., Founder & President, Sicily Artists Retreats',
     },
     relatedServiceHref: '/services/performance-marketing',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
   {
@@ -75,18 +100,18 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'Food and hospitality',
     period: '2020 – 2024',
     problem:
-      'Sharma Ethnic Cuisines needed more local awareness, more walk-in guests, and more online delivery orders.',
+      'The food was already there. What they needed was more people nearby who knew the place, walked in, and ordered delivery.',
     scope: 'Facebook Ads, Instagram Ads, Google Ads, organic social, and email marketing.',
-    role: 'Paid media, social content, and customer nurture',
+    role: 'We ran the ads, posted the menu content, and kept past customers in the loop.',
     solution:
-      'A campaign across Facebook, Instagram, and Google Ads showed off the menu, backed by organic social content and email marketing.',
+      'More locals found the restaurant, more people came through the door, and delivery orders went up. The Facebook and Instagram pages grew with them.',
     approach:
-      'Paid ads and organic social content highlighted the menu. Email marketing kept customers engaged while local awareness, foot traffic, and delivery orders grew.',
+      'The ads and posts showed the menu. Email kept regulars coming back while the paid work brought in new guests.',
     results: [
-      '15x ROI',
-      '450K footfall',
-      '40k on Facebook',
-      '20k on Instagram',
+      '15x return on the ad spend',
+      '450K visits through the door',
+      '40k followers on Facebook',
+      '20k followers on Instagram',
     ],
     metrics: [
       { value: '15x', label: 'ROI' },
@@ -101,7 +126,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
       attribution: 'Francesco C., Owner, Sharma Ethnic Cuisines',
     },
     relatedServiceHref: '/services/social-media-marketing',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
   {
@@ -112,17 +137,17 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'Mobile app growth',
     period: '2020 – 2023',
     problem:
-      'Status Saver needed more awareness, downloads, and retention for the WhatsApp status app.',
+      'Status Saver is a WhatsApp status app. People needed to hear about it, download it, and keep using it after the first open.',
     scope: 'Facebook Ads, Instagram, YouTube, influencer marketing, and SEO.',
-    role: 'Paid acquisition, influencer marketing, SEO, and community growth',
+    role: 'We handled paid installs, influencer work, SEO, and the social community around the app.',
     solution:
-      'Paid ads and influencer marketing on Facebook, Instagram, and YouTube raised awareness. Targeted campaigns and SEO lifted downloads and retention.',
+      'The app picked up a much larger audience, downloads climbed, and reviews piled up as more people kept it on their phones.',
     approach:
-      'We combined paid ads and influencer marketing to raise awareness, used targeted campaigns and SEO to grow installs and retention, and built a social community to keep the app top of mind.',
+      'Paid ads and influencers got the app in front of people. SEO and a social community helped those installs stick.',
     results: [
-      '10M+ installs',
-      '12x ROI',
-      '165K+ reviews',
+      'More than 10 million installs',
+      '12x return on the ad spend',
+      'More than 165K reviews',
     ],
     metrics: [
       { value: '10M+', label: 'Installs' },
@@ -136,7 +161,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
       attribution: 'Yolfrank A., CEO, Status Saver',
     },
     relatedServiceHref: '/services/performance-marketing',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
   {
@@ -147,18 +172,18 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'Luxury furniture and e-commerce',
     period: '2023 – 2026',
     problem:
-      'Dyag East needed to stand out as a premium source of authentic Chinese furniture and grow website traffic, sales, and awareness of its antique collection.',
+      'Dyag East sells authentic Chinese furniture, including rare antiques. They needed buyers to see the pieces as premium, then visit the site and purchase.',
     scope: 'Instagram Ads, Facebook Ads, Google Ads, and organic social.',
-    role: 'Paid media, brand storytelling, and organic social',
+    role: 'We ran the paid campaigns, shaped the brand story, and kept the organic posts going.',
     solution:
-      'Targeted ads positioned the furniture as a premium choice. Brand storytelling and organic social brought traffic to the website and grew sales.',
+      'The furniture started reading as a premium choice. Site traffic, sales, and awareness of the antique collection all moved up.',
     approach:
-      'We used highly targeted ads on Instagram, Facebook, and Google Ads, then supported the campaigns with brand storytelling and organic social media.',
+      'Targeted ads on Instagram, Facebook, and Google carried the offer. Storytelling and organic posts gave people a reason to stay and look closer.',
     results: [
-      '6x ROI',
-      '200 leads a month',
-      '10.6M+ impressions',
-      '0.2M+ reach',
+      '6x return on the ad spend',
+      'About 200 leads a month',
+      'More than 10.6 million impressions',
+      'More than 200K people reached',
     ],
     metrics: [
       { value: '6x', label: 'ROI' },
@@ -169,7 +194,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     image: `${IMG}/dyag-1.webp`,
     gallery: [`${IMG}/dyag-1.webp`, `${IMG}/dyag-2.webp`, `${IMG}/dyag-3.webp`, `${IMG}/dyag-4.webp`],
     relatedServiceHref: '/services/performance-marketing',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
   {
@@ -180,18 +205,18 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'B2B and industrial',
     period: '2020 – 2023',
     problem:
-      'Omni Steel Supply needed high-quality B2B leads and a stronger position as a trusted steel distributor.',
+      'Omni needed buyers who actually purchase steel, not random clicks. They also wanted to be the distributor people trusted when they searched.',
     scope: 'LinkedIn Ads, Google Ads, B2B content, and SEO.',
-    role: 'B2B campaign strategy, paid media, and SEO',
+    role: 'We built the B2B campaigns, wrote for that audience, and cleaned up the site for search.',
     solution:
-      'A LinkedIn and Google Ads strategy built for a B2B audience brought in high-quality leads and sales. Website SEO helped Omni rank for key industry terms.',
+      'Better leads started coming in, sales followed, and the site began ranking for the industry searches buyers actually use.',
     approach:
-      'We built targeted content and paid ads for the B2B audience, then optimized the website so it ranked for the searches buyers actually use.',
+      'LinkedIn and Google ads went after the B2B audience. The website was tuned so Omni showed up when those buyers looked.',
     results: [
-      '7x ROI',
-      '300 leads a month',
-      '10.6M+ impressions',
-      '0.2M+ reach',
+      '7x return on the ad spend',
+      'About 300 leads a month',
+      'More than 10.6 million impressions',
+      'More than 200K people reached',
     ],
     metrics: [
       { value: '7x', label: 'ROI' },
@@ -206,7 +231,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
       attribution: 'Joseph A., Director, Omni Steel Supply',
     },
     relatedServiceHref: '/services/pay-per-click-advertising',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
   {
@@ -217,17 +242,17 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'Photography and events',
     period: '2020 – 2023',
     problem:
-      'Precious Memories needed more wedding photography bookings and a wider audience for its event work.',
+      'The wedding work was strong. They needed more couples to see it, enquire, and actually book.',
     scope: 'Facebook Ads, Instagram, Pinterest, and email marketing.',
-    role: 'Paid social, organic content, and lead nurture',
+    role: 'We ran paid social, posted the photography, and followed up with leads by email.',
     solution:
-      'Paid campaigns and organic content on Facebook, Instagram, and Pinterest showcased the wedding photography and brought in more bookings.',
+      'More people saw the wedding work, more enquiries came in, and bookings turned into about €200k in revenue.',
     approach:
-      'We used social platforms to reach a broader audience, then nurtured leads with email marketing to raise conversion rates.',
+      'Facebook, Instagram, and Pinterest carried the photos. Email followed up with people who were interested but had not booked yet.',
     results: [
-      '€200k revenue',
-      '10x ROI',
-      '1M+ reach',
+      'About €200k in revenue',
+      '10x return on the ad spend',
+      'More than 1 million people reached',
     ],
     metrics: [
       { value: '€200k', label: 'Revenue' },
@@ -246,7 +271,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
       attribution: 'Philip B., Director, Precious Memories Ltd.',
     },
     relatedServiceHref: '/services/social-media-marketing',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
   {
@@ -257,17 +282,17 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     industry: 'Branding and merch',
     period: 'Merchandising campaign',
     problem:
-      'MTV needed a logo redesign for a T-shirt merchandise campaign that would land with a younger audience.',
+      'MTV needed a T-shirt campaign that felt current to a younger crowd, starting with the logo on the merch.',
     scope: 'Logo redesign, Instagram Ads, Facebook Ads, and T-shirt merch promotion.',
-    role: 'Brand design and paid social',
+    role: 'We redesigned the logo for the campaign and ran the paid social around the new designs.',
     solution:
-      'We redesigned the MTV logo for the merch campaign, then promoted the new designs with Instagram and Facebook ads aimed at MTV fans.',
+      'The new merch look got attention, fans saw the designs, and merchandise sales went up.',
     approach:
-      'The redesign focused on a youthful audience. Targeted ads then built buzz around the new designs and supported merchandise sales.',
+      'The redesign was built for a younger audience. Instagram and Facebook ads then pushed the shirts to MTV fans.',
     results: [
-      'Logo redesign for the merch campaign',
-      'Instagram and Facebook ads to MTV fans',
-      'Buzz around the new designs and higher merch sales',
+      'A new logo for the merch campaign',
+      'Instagram and Facebook ads aimed at MTV fans',
+      'More buzz around the designs, and higher merch sales',
     ],
     metrics: [
       { value: 'Logo', label: 'Redesign' },
@@ -277,7 +302,7 @@ export const PUBLISHED_CASE_STUDIES: CaseStudy[] = [
     image: `${IMG}/mtv-1.webp`,
     gallery: [`${IMG}/mtv-1.webp`, `${IMG}/mtv-2.webp`, `${IMG}/mtv-3.webp`, `${IMG}/mtv-4.webp`],
     relatedServiceHref: '/services/social-media-marketing',
-    ctaLabel: 'Discuss a similar project',
+    ctaLabel: 'Talk about a similar project',
     ctaHref: '/contact',
   },
 ];

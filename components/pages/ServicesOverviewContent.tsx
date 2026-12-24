@@ -5,10 +5,11 @@ import Image from 'next/image';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import MarketingClosing from '@/components/pages/MarketingClosing';
+import PageHero from '@/components/pages/PageHero';
 import { SCOPING_CTA, SERVICE_CARD_COPY, SERVICES_OVERVIEW } from '@/lib/content/marketing';
 import { SERVICE_GROUPS, type ServicePage } from '@/lib/content/serviceCatalog';
-import { BLOG_POSTS } from '@/lib/content/blog';
 import { COMPANY } from '@/lib/content/site';
 
 const cardSx = {
@@ -56,83 +57,41 @@ function ServiceCard({ service }: { service: ServicePage }) {
 }
 
 export default function ServicesOverviewContent() {
-  const latestPosts = BLOG_POSTS.slice(0, 3);
-
   return (
     <SiteChrome>
       <Box component="main" id="main-content" sx={{ bgcolor: 'background.default' }}>
-        <Box
-          sx={{
-            position: 'relative',
-            overflow: 'hidden',
-            bgcolor: '#0B1324',
-            color: '#fff',
-          }}
-        >
-          <Box
-            aria-hidden
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              background:
-                'radial-gradient(circle at 85% 20%, rgba(36,87,245,0.38), transparent 32%), radial-gradient(circle at 10% 90%, rgba(255,89,0,0.22), transparent 28%)',
-            }}
-          />
-          <Container maxWidth="lg" sx={{ position: 'relative', py: { xs: 7, md: 10 } }}>
+        <PageHero
+          title={SERVICES_OVERVIEW.hero}
+          body={SERVICES_OVERVIEW.body}
+          image="/images/photos/digital-solutions.jpg"
+          imageAlt="ZeeShad digital services"
+          chips={SERVICE_GROUPS.map((group) => (
             <Box
+              key={group.slug}
+              component={Link}
+              href={group.href}
               sx={{
-                display: 'grid',
-                gridTemplateColumns: { xs: '1fr', md: '1.1fr 0.9fr' },
-                gap: { xs: 4, md: 6 },
-                alignItems: 'center',
+                px: 1.35,
+                py: 0.7,
+                borderRadius: 999,
+                border: '1px solid rgba(255,255,255,0.16)',
+                color: 'rgba(255,255,255,0.9)',
+                textDecoration: 'none',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                bgcolor: 'rgba(255,255,255,0.05)',
+                '&:hover': { borderColor: '#7AD4E8', color: '#fff', bgcolor: 'rgba(122,212,232,0.12)' },
               }}
             >
-              <Box>
-                <Typography variant="overline" sx={{ color: '#FF5900', mb: 1.5, display: 'block' }}>
-                  Services
-                </Typography>
-                <Typography
-                  variant="h1"
-                  sx={{
-                    fontSize: { xs: '2rem', md: '3rem' },
-                    fontWeight: 800,
-                    letterSpacing: '-0.03em',
-                    mb: 2,
-                    color: '#fff',
-                    maxWidth: 720,
-                  }}
-                >
-                  {SERVICES_OVERVIEW.hero}
-                </Typography>
-                <Typography sx={{ color: 'rgba(255,255,255,0.76)', fontSize: '1.05rem', maxWidth: 640, lineHeight: 1.75, mb: 3 }}>
-                  {SERVICES_OVERVIEW.body}
-                </Typography>
-                <Button component={Link} href={SCOPING_CTA.href} variant="contained" endIcon={<ArrowForward />}>
-                  {SCOPING_CTA.label}
-                </Button>
-              </Box>
-              <Box
-                sx={{
-                  position: 'relative',
-                  width: '100%',
-                  height: { xs: 220, md: 340 },
-                  borderRadius: 4,
-                  overflow: 'hidden',
-                  boxShadow: '0 24px 60px rgba(0,0,0,0.35)',
-                }}
-              >
-                <Image
-                  src="/images/uploads/2025/10/web-development-img.webp"
-                  alt="ZeeShad digital services"
-                  fill
-                  unoptimized
-                  sizes="(max-width: 900px) 100vw, 520px"
-                  style={{ objectFit: 'cover' }}
-                />
-              </Box>
+              {group.title}
             </Box>
-          </Container>
-        </Box>
+          ))}
+          actions={
+            <ConsultButton variant="contained" endIcon={<ArrowForward />}>
+              {SCOPING_CTA.label}
+            </ConsultButton>
+          }
+        />
 
         <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
           {SERVICE_GROUPS.map((group) => {
@@ -212,7 +171,7 @@ export default function ServicesOverviewContent() {
                 }}
               >
                 <Image
-                  src="/images/ai/handshake.jpg"
+                  src="/images/photos/consultancy.jpg"
                   alt="ZeeShad team planning a client engagement"
                   fill
                   unoptimized
@@ -223,67 +182,6 @@ export default function ServicesOverviewContent() {
             </Box>
           </Container>
         </Box>
-
-        <Container maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: { xs: 'flex-start', sm: 'center' },
-              justifyContent: 'space-between',
-              gap: 2,
-              flexDirection: { xs: 'column', sm: 'row' },
-              mb: 3,
-            }}
-          >
-            <Typography variant="h2" sx={{ fontSize: { xs: '1.5rem', md: '1.85rem' } }}>
-              From the blog
-            </Typography>
-            <Button component={Link} href="/blog" variant="text" endIcon={<ArrowForward />}>
-              View all posts
-            </Button>
-          </Box>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-              gap: 3,
-              mb: 2,
-            }}
-          >
-            {latestPosts.map((post) => (
-              <Box key={post.slug} sx={cardSx}>
-                <Box sx={{ position: 'relative', width: '100%', height: 160 }}>
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 900px) 100vw, 360px"
-                    style={{ objectFit: 'cover' }}
-                  />
-                </Box>
-                <Box sx={{ p: 3, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                  <Typography sx={{ color: 'primary.main', fontSize: '0.8rem', fontWeight: 700, mb: 1 }}>
-                    {post.dateLabel}
-                  </Typography>
-                  <Typography sx={{ fontWeight: 800, mb: 1.25, fontSize: '1.05rem' }}>{post.title}</Typography>
-                  <Typography sx={{ color: 'text.secondary', mb: 2.5, lineHeight: 1.65, flexGrow: 1 }}>
-                    {post.excerpt}
-                  </Typography>
-                  <Button
-                    component={Link}
-                    href={`/blog/${post.slug}`}
-                    variant="outlined"
-                    endIcon={<ArrowForward />}
-                    sx={{ alignSelf: 'flex-start' }}
-                  >
-                    Read more
-                  </Button>
-                </Box>
-              </Box>
-            ))}
-          </Box>
-        </Container>
 
         <Box sx={{ bgcolor: '#0B1324', color: '#fff' }}>
           <Container maxWidth="lg" sx={{ py: { xs: 7, md: 9 } }}>
@@ -326,9 +224,9 @@ export default function ServicesOverviewContent() {
                 </Typography>
               </Box>
             </Box>
-            <Button component={Link} href="/contact" variant="contained" endIcon={<ArrowForward />}>
+            <ConsultButton variant="contained" endIcon={<ArrowForward />}>
               Contact us
-            </Button>
+            </ConsultButton>
           </Container>
         </Box>
 

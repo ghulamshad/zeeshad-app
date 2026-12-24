@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProductDetailContent from '@/components/pages/ProductDetailContent';
-import { PRODUCTS } from '@/lib/content/site';
+import { PRODUCTS } from '@/lib/content/products';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: 'Product' };
   return {
     title: product.name,
-    description: product.purpose,
+    description: product.intro,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title: `${product.name} | ZeeShad`,
-      description: product.purpose,
+      description: product.intro,
       url: `/products/${product.slug}`,
     },
   };

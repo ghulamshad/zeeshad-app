@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { Box, Container, Typography, Button } from '@mui/material';
+import { Box, Container, Typography } from '@mui/material';
 import { ArrowForward } from '@mui/icons-material';
 import SiteChrome from '@/components/SiteChrome';
+import ConsultButton from '@/components/consult/ConsultButton';
 import { CLIENTS, COMPANY, COMPANY_OVERVIEW } from '@/lib/content/site';
 
 export default function CompanyContent() {
@@ -140,9 +141,9 @@ export default function CompanyContent() {
             </Box>
           </Box>
 
-          <Button component={Link} href="/contact" variant="contained" endIcon={<ArrowForward />}>
+          <ConsultButton variant="contained" endIcon={<ArrowForward />}>
             Discuss Your Project
-          </Button>
+          </ConsultButton>
         </Container>
       </Box>
     </SiteChrome>
